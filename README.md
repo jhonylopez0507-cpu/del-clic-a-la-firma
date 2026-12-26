@@ -2,6 +2,8 @@
 
 ## Descripción del proyecto
 
+**Ver la tienda:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev
+
 Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y contratos en Word listos para llenar, y prepara compendios de leyes y una suscripción.
 
 Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Compruébalo. Fírmalo.", "Tu primera página web" y "Lo legal del freelance web". También seis documentos: contratos de página web, de arrendamiento, de servicios profesionales y de compraventa de auto, para la Ciudad de México y el Estado de México, y un convenio de confidencialidad y un aviso de privacidad para todo México. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
@@ -84,7 +86,7 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 
 ## Tecnologías principales
 
-HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Courier Prime) · Payhip y Mercado Pago para el cobro · Cloudflare Workers para la publicación
+HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Courier Prime) · Payhip y Mercado Pago para el cobro · Cloudflare Workers para la publicación · Cloudflare Web Analytics para contar las visitas
 
 ## Por qué es diferente
 

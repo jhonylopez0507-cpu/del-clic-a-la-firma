@@ -3,9 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // La tienda vive en Cloudflare: quien entra por la dirección anterior pasa a la nueva
+    if (location.hostname.endsWith('.github.io')) {
+      location.replace('https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/' + location.search + location.hash);
+    }
+  </script>
   <title>Del Clic a la Firma | Ebooks de derecho, web e inteligencia artificial</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <meta name="description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, y contratos listos para llenar, en español y para México.">
+  <link rel="canonical" href="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/">
+
+  <!-- Así se ve el enlace al compartirlo en WhatsApp o en redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Del Clic a la Firma">
+  <meta property="og:title" content="Del Clic a la Firma: papeles en regla, páginas en línea">
+  <meta property="og:description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, y contratos listos para llenar. Hechos para México.">
+  <meta property="og:url" content="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/">
+  <meta property="og:image" content="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Del Clic a la Firma, con tres de sus ebooks y el contrato de arrendamiento">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
@@ -699,7 +720,7 @@
         <h1 class="titulo-1 pagina__titulo" tabindex="-1">Avisos legales</h1>
         <article id="legal-privacidad">
           <h2 class="titulo-2 titulo-2--chico">Aviso de privacidad</h2>
-          <p style="margin-bottom:12px">Última actualización: 23 de diciembre de 2026.</p>
+          <p style="margin-bottom:12px">Última actualización: 26 de diciembre de 2026.</p>
           <p style="margin-bottom:12px"><strong>Responsable</strong></p>
           <p style="margin-bottom:12px">Jonathan Lopez, responsable de la tienda Del Clic a la Firma, con domicilio en Cerrada Juan de la Barrera Mz. 3 Lt. 22, Colonia Emiliano Zapata, La Paz, Estado de México, C.P. 56490, es quien trata tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Contacto: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>.</p>
           <p style="margin-bottom:12px"><strong>Datos que se recaban</strong></p>
@@ -714,7 +735,7 @@
           <p style="margin-bottom:12px"><strong>Con quién se comparten</strong></p>
           <p style="margin-bottom:12px">Con los proveedores que hacen posible la venta (servicio de pagos, entrega de archivos, hospedaje y facturación) y con las autoridades cuando la ley lo exija. No se venden.</p>
           <p style="margin-bottom:12px"><strong>Tu navegador</strong></p>
-          <p style="margin-bottom:12px">Tus favoritos se guardan en tu propio navegador y puedes borrarlos cuando quieras. La página carga tipografías de Google Fonts y está alojada con un tercero; ambos pueden recibir datos técnicos como tu dirección IP.</p>
+          <p style="margin-bottom:12px">Tus favoritos se guardan en tu propio navegador y puedes borrarlos cuando quieras. La página carga tipografías de Google Fonts y está alojada con un tercero; ambos pueden recibir datos técnicos como tu dirección IP. Las visitas se cuentan con Cloudflare Web Analytics; según Cloudflare, esa herramienta no recopila ni usa datos personales de los visitantes.</p>
           <p style="margin-bottom:12px"><strong>Derechos ARCO y límites al uso</strong></p>
           <p style="margin-bottom:12px">Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, revocar tu consentimiento o pedir que se limite su uso o divulgación. Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> con tu nombre, un medio para responderte, un documento que acredite tu identidad (o la representación), qué datos son y qué pides. La respuesta se te da en un máximo de 20 días hábiles y, si procede, se cumple en los 15 días hábiles siguientes. Es gratuito, salvo gastos de envío o reproducción. Si consideras que no se respetó tu derecho, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
           <p style="margin-bottom:12px"><strong>Cambios a este aviso</strong></p>
@@ -851,5 +872,6 @@
   <script src="js/utilidades.js?v=20261226" defer></script>
   <script src="js/app.js?v=20261226" defer></script>
   <script src="js/efectos.js?v=20261226" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54f48605f6f748f58bffc34a0dd0687d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
