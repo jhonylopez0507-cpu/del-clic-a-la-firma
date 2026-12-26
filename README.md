@@ -19,6 +19,7 @@ Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Co
 
 ```
 ├── index.html          Todas las pantallas y las plantillas
+├── 404.html            Aviso cuando una dirección no existe
 ├── css/styles.css      Estilos (primero celular, luego computadora)
 ├── css/efectos.css     Estilos del librero, los paneles y el pie
 ├── js/datos.js         Catálogo: aquí se agregan o cambian productos
@@ -28,7 +29,10 @@ Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Co
 ├── images/             Fotos y portadas
 ├── images/dentro/      Páginas de muestra de cada contrato
 ├── images/librero/     Portadas y lomos para el librero
-└── screenshots/        Capturas para este documento
+├── screenshots/        Capturas para este documento
+├── wrangler.jsonc      Configuración de Cloudflare
+├── .assetsignore       Lo que Cloudflare no publica
+└── _headers            Encabezados de seguridad
 ```
 
 **Capturas**
@@ -70,15 +74,17 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 
 **Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`.
 
+**Publicar cambios en CSS o JavaScript:** en `index.html`, cambia el número que va después de `?v=` en las seis líneas que cargan esos archivos. Así el navegador de quien ya visitó la tienda baja la versión nueva y no mezcla archivos viejos.
+
 **Quitar el movimiento:** borra en `index.html` la línea de `js/efectos.js`. La tienda funciona igual.
 
 **Importante:** los archivos que se venden (PDF y Word) nunca van en este repositorio, porque es público y cualquiera podría descargarlos sin pagar. Payhip los entrega después del pago.
 
-**Publicar:** GitHub Pages sirve para mostrar el proyecto, pero sus reglas no permiten usarlo para comercio electrónico. La tienda abierta al público debe estar en un hospedaje que permita uso comercial.
+**Publicar:** la tienda se publica con Cloudflare Workers, conectado a este repositorio. Cada `git push` actualiza la página. En `wrangler.jsonc` está el nombre del proyecto y en `.assetsignore`, lo que no se publica. GitHub Pages no sirve para la tienda, porque sus reglas no permiten el comercio electrónico.
 
 ## Tecnologías principales
 
-HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Courier Prime) · Payhip y Mercado Pago para el cobro
+HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Courier Prime) · Payhip y Mercado Pago para el cobro · Cloudflare Workers para la publicación
 
 ## Por qué es diferente
 

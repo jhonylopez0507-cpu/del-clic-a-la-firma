@@ -1,0 +1,14 @@
+// Configuración de Cloudflare: qué carpeta se publica
+{
+  "name": "del-clic-a-la-firma",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+
+  // Los archivos de la página están en la raíz.
+  // Lo que no debe publicarse está en .assetsignore
+  "assets": {
+    "directory": "./",
+    // Si la dirección no existe, se muestra 404.html
+    "not_found_handling": "404-page"
+  }
+}

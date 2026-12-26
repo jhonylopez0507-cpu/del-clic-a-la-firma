@@ -68,7 +68,7 @@ const PRODUCTOS = [
     tipo: "Ebook",
     categorias: ["ebooks", "ia"],
     titulo: "Imagínalo. Dilo. Y se hace.",
-    precio: 249,
+    precio: 149,
     enlacePago: "https://payhip.com/b/bPW9K", // venta real en Payhip
     formato: "PDF",
     paginas: "264",
@@ -92,7 +92,7 @@ const PRODUCTOS = [
     tipo: "Ebook",
     categorias: ["ebooks", "ia"],
     titulo: "Pídelo. Compruébalo. Fírmalo.",
-    precio: 299,
+    precio: 199,
     enlacePago: "https://payhip.com/b/RcB8k", // venta real en Payhip
     formato: "PDF",
     paginas: "251",
@@ -116,7 +116,7 @@ const PRODUCTOS = [
     tipo: "Ebook",
     categorias: ["ebooks", "desarrollo"],
     titulo: "Tu primera página web",
-    precio: 199,
+    precio: 149,
     enlacePago: "https://payhip.com/b/gfxB6", // venta real en Payhip
     formato: "PDF y ZIP",
     paginas: "270",
@@ -292,7 +292,7 @@ const PRODUCTOS = [
     tipo: "Contrato",
     categorias: ["contratos"],
     titulo: "Prestación de servicios profesionales",
-    precio: 149,
+    precio: 99,
     enlacePago: "https://payhip.com/b/SO5rN", // venta real en Payhip
     aplica: DOS_ENTIDADES,
     formato: "Word y PDF",

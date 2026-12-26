@@ -1,0 +1,17 @@
+# Lo que no se publica en la página (mismo formato que .gitignore)
+.git
+.vscode
+.wrangler
+node_modules
+screenshots
+wrangler.jsonc
+README.md
+.assetsignore
+.editorconfig
+.gitignore
+.prettierignore
+
+# Los archivos que se venden los entrega Payhip, nunca la página
+*.pdf
+*.docx
+*.zip
