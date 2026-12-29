@@ -1096,6 +1096,21 @@ aside.panel {
   background: #6b4226 url("../images/mesa.webp") 50% 50% / cover;
 }
 
+/* En los compendios van dos hojas: la guía y las leyes */
+.mesa--par {
+  display: grid;
+  gap: 26px;
+}
+
+@media (min-width: 901px) {
+  .mesa--par {
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    justify-content: center;
+    align-items: start;
+    padding-inline: clamp(16px, 4vw, 56px);
+  }
+}
+
 .hoja {
   width: 100%;
   max-width: 640px;

@@ -21,7 +21,7 @@ const estado = cargarEstado();
 const filtros = filtrosIniciales();
 
 function filtrosIniciales() {
-  return { texto: '', orden: 'recomendados', maximo: 300, mexico: false, entidades: false, word: false, hoy: false };
+  return { texto: '', orden: 'recomendados', maximo: 200, mexico: false, entidades: false, cdmx: false, word: false, hoy: false };
 }
 
 // Lee lo guardado en el navegador y descarta lo que ya no exista
@@ -100,10 +100,11 @@ function avisar(mensaje) {
   temporizador = setTimeout(() => caja.classList.remove('notificacion--visible'), 4000);
 }
 
-// Descripción corta: "Contrato, CDMX y Edomex" o "Ebook en PDF"
+// Descripción corta: "Contrato, CDMX y Edomex", "Ebook, solo CDMX" o "Ebook en PDF"
+const LUGAR_CORTO = { [DOS_ENTIDADES]: 'CDMX y Edomex', [SOLO_CDMX]: 'solo CDMX' };
 function tipoDe(producto) {
   if (!producto.aplica) return `${producto.tipo} en ${producto.formato}`;
-  return `${producto.tipo}, ${producto.aplica === DOS_ENTIDADES ? 'CDMX y Edomex' : 'todo México'}`;
+  return `${producto.tipo}, ${LUGAR_CORTO[producto.aplica] || 'todo México'}`;
 }
 
 const precioDe = (producto) => (producto.enPreparacion ? 'Próximamente' : formatoPeso(producto.precio));
@@ -181,6 +182,16 @@ function crearEnlacePago(producto, opciones) {
   return enlace;
 }
 
+// Abre en otra pestaña la muestra gratis (PDF) que está en Payhip. Solo la traen los libros
+function crearEnlaceMuestra(producto) {
+  const enlace = crear('a', 'boton boton--borde', 'Leer una muestra');
+  enlace.href = producto.enlacePago.replace('/b/', '/preview/');
+  enlace.target = '_blank';
+  enlace.rel = 'noopener';
+  enlace.setAttribute('aria-label', `Leer una muestra gratis de ${producto.titulo}. Se abre en otra pestaña`);
+  return enlace;
+}
+
 // Botón que abre un correo ya escrito para pedir aviso de un producto
 const enlaceCorreo = (asunto) => `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}`;
 
@@ -255,6 +266,16 @@ function crearMuestra(producto) {
   const hoja = crear('article', 'hoja');
   mesa.append(hoja);
 
+  const crearLista = (etiqueta, clase, renglones) => {
+    const lista = crear(etiqueta, clase);
+    lista.append(...renglones.map((partes) => {
+      const renglon = crear('li');
+      renglon.append(...partes);
+      return renglon;
+    }));
+    return lista;
+  };
+
   if (producto.muestra) {
     const clausula = crear('p');
     clausula.append(crear('strong', '', `${producto.muestra[0]} `), producto.muestra[1]);
@@ -267,15 +288,19 @@ function crearMuestra(producto) {
   }
 
   const esCompendio = producto.tipo === 'Compendio';
-  const encabezado = esCompendio ? producto.titulo : (producto.enPreparacion ? 'Lo que va a traer' : 'Índice');
-  const lista = crear(esCompendio ? 'ul' : 'ol', esCompendio ? 'hoja__leyes' : 'hoja__indice');
-  producto.partes.forEach(([corto, largo]) => {
-    const renglon = crear('li');
-    if (esCompendio) renglon.append(crear('span', '', largo), crear('b', '', corto));
-    else renglon.append(crear('b', '', corto), crear('span', '', largo));
-    lista.append(renglon);
-  });
-  hoja.append(crear('h3', 'hoja__titulo', encabezado), lista);
+  const encabezado = esCompendio ? 'Las leyes' : (producto.enPreparacion ? 'Lo que va a traer' : 'Índice');
+  hoja.append(crear('h3', 'hoja__titulo', encabezado), esCompendio
+    ? crearLista('ul', 'hoja__leyes', producto.partes.map(([corto, largo]) => [crear('span', '', largo), crear('b', '', corto)]))
+    : crearLista('ol', 'hoja__indice', producto.partes.map(([corto, largo]) => [crear('b', '', corto), crear('span', '', largo)])));
+
+  // Los compendios llevan otra hoja con los capítulos de su guía
+  if (producto.guia) {
+    const guia = crear('article', 'hoja');
+    guia.append(crear('h3', 'hoja__titulo', 'La guía'), crearLista('ol', 'hoja__indice',
+      producto.guia.map((titulo, i) => [crear('b', '', String(i + 1)), crear('span', '', titulo)])));
+    mesa.classList.add('mesa--par');
+    mesa.prepend(guia);
+  }
   return mesa;
 }
 
@@ -336,6 +361,7 @@ function pintarProducto(id) {
     acciones.push(crearAviso(producto, 'boton'));
   } else if (producto.enlacePago) {
     acciones.push(crearEnlacePago(producto, { clase: 'boton', simbolo: 'carrito', texto: 'Comprar ahora', ...datos }));
+    if (categoria !== 'contratos') acciones.push(crearEnlaceMuestra(producto));
   } else if (estado.carrito.includes(id)) {
     acciones.push(
       crearBoton({ clase: 'boton boton--verde', simbolo: 'ok', accion: 'ver-carrito', texto: 'Ver en el carrito', ...datos }),
@@ -385,20 +411,37 @@ function pintarProducto(id) {
     $('#producto-archivos').replaceChildren(...lineas(producto.archivos || ARCHIVOS_CONTRATO));
   }
 
-  const parecidos = PRODUCTOS.filter((otro) => otro.id !== id && otro.categorias.some((c) => producto.categorias.includes(c)));
-  pintarTarjetas($('#producto-relacionados'), parecidos.slice(0, 5));
+  // Primero los que indica su ficha y, si faltan, otros de su categoría
+  const parecidos = new Set([
+    ...(producto.relacionados || []).filter((otro) => porId.has(otro)).map((otro) => porId.get(otro)),
+    ...PRODUCTOS.filter((otro) => otro.categorias.some((c) => producto.categorias.includes(c))),
+  ]);
+  parecidos.delete(producto);
+  pintarTarjetas($('#producto-relacionados'), [...parecidos].slice(0, 5));
 }
 
+// El buscador compara el inicio de cada palabra, sin acentos ni plurales: "rentas" encuentra "rentar"
+const SIN_PESO = 'a al como con de del el en la las lo los mi o para por que se su tu un una y'.split(' ');
+const palabrasDe = (texto) => sinAcentos(texto).split(/[^a-z0-9]+/).filter(Boolean);
+
 function filtrar(categoria) {
-  const palabras = sinAcentos(filtros.texto.trim()).split(/\s+/).filter(Boolean);
+  const buscadas = palabrasDe(filtros.texto)
+    .filter((palabra) => !SIN_PESO.includes(palabra))
+    .map((palabra) => (palabra.length > 4 ? palabra.replace(/e?s$/, '') : palabra));
+  const dice = (texto) => {
+    const palabras = palabrasDe(texto);
+    return buscadas.every((buscada) => palabras.some((palabra) => palabra.startsWith(buscada)));
+  };
+  const lugares = [
+    filtros.mexico && 'Todo México', filtros.entidades && DOS_ENTIDADES, filtros.cdmx && SOLO_CDMX,
+  ].filter(Boolean);
   const lista = enCategoria(categoria).filter((p) => {
-    const texto = sinAcentos([p.titulo, p.tipo, p.descripcion, p.aplica || '', p.ley || '', ...p.partes.flat()].join(' '));
-    const porLugar = !(filtros.mexico || filtros.entidades)
-      || (filtros.mexico && p.aplica === 'Todo México')
-      || (filtros.entidades && p.aplica === DOS_ENTIDADES);
-    return palabras.every((palabra) => texto.includes(palabra))
+    const texto = [
+      p.titulo, p.tipo, p.descripcion, p.contiene, p.aplica, p.ley, p.busca, ...p.partes.flat(), ...(p.guia || []),
+    ].filter(Boolean).join(' ');
+    return dice(texto)
       && p.precio <= filtros.maximo
-      && porLugar
+      && (!lugares.length || lugares.includes(p.aplica))
       && (!filtros.word || p.formato.includes('Word'))
       && (!filtros.hoy || !p.enPreparacion);
   });
@@ -409,6 +452,7 @@ function filtrar(categoria) {
     az: (a, b) => a.titulo.localeCompare(b.titulo, 'es'),
   };
   if (ordenes[filtros.orden]) lista.sort(ordenes[filtros.orden]);
+  else if (buscadas.length) lista.sort((a, b) => dice(b.titulo) - dice(a.titulo)); // primero lo que lo dice en el título
   return lista;
 }
 
@@ -598,7 +642,7 @@ function pintar({ cambio = false } = {}) {
   $$('.vista').forEach((seccion) => mostrar(seccion, seccion.dataset.vista.split(' ').includes(ruta.vista)));
 
   const pintores = {
-    inicio: () => pintarTarjetas($('#inicio-destacados'), ['claude', 'abogados', 'primera', 'freelance', 'renta'].map((id) => porId.get(id))),
+    inicio: () => pintarTarjetas($('#inicio-destacados'), ['rentas', 'finiquito', 'claude', 'laboral', 'primera'].map((id) => porId.get(id))),
     tienda: () => pintarCatalogo(ruta),
     categoria: () => pintarCatalogo(ruta),
     producto: () => pintarProducto(ruta.dato),
@@ -606,7 +650,7 @@ function pintar({ cambio = false } = {}) {
     pago: pintarPago,
     listo: pintarListo,
     favoritos: pintarFavoritos,
-    autor: () => pintarTarjetas($('#autor-libros'), ['claude', 'abogados', 'primera', 'freelance'].map((id) => porId.get(id))),
+    autor: () => pintarTarjetas($('#autor-libros'), [...enCategoria('ebooks'), ...enCategoria('compendios')]),
     suscripcion: pintarSuscripcion,
     biblioteca: pintarBiblioteca,
   };
@@ -670,7 +714,7 @@ function quitarFiltros() {
   $('#busqueda').value = '';
   $('#filtro-precio').value = filtros.maximo;
   $('#orden').value = filtros.orden;
-  ['mexico', 'entidades', 'word', 'hoy'].forEach((nombre) => { $(`#filtro-${nombre}`).checked = false; });
+  ['mexico', 'entidades', 'cdmx', 'word', 'hoy'].forEach((nombre) => { $(`#filtro-${nombre}`).checked = false; });
 }
 
 const ACCIONES = {
@@ -810,7 +854,7 @@ $('#orden').addEventListener('change', (evento) => {
   filtros.orden = evento.target.value;
   pintar();
 });
-['mexico', 'entidades', 'word', 'hoy'].forEach((nombre) => {
+['mexico', 'entidades', 'cdmx', 'word', 'hoy'].forEach((nombre) => {
   $(`#filtro-${nombre}`).addEventListener('change', (evento) => {
     filtros[nombre] = evento.target.checked;
     pintar();
@@ -839,5 +883,7 @@ $$('[data-cuenta]').forEach((hueco) => {
   const hayVenta = productos.some((producto) => !producto.enPreparacion);
   hueco.textContent = hayVenta ? `${productos.length} ${hueco.dataset.unidad}` : 'Próximamente';
 });
+// "Disponible hoy" solo sirve mientras haya algo en preparación
+mostrar($('#filtro-hoy').closest('label'), PRODUCTOS.some((producto) => producto.enPreparacion));
 $('#inicio-muestra').append(crearMuestraRenta());
 pintar({ cambio: location.hash !== '' });

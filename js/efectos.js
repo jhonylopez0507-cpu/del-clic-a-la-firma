@@ -80,7 +80,7 @@
         if (target.matches('[data-sube]')) numerarRenglones(target);
         requestAnimationFrame(() => target.classList.add('se-ve'));
       });
-    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -9% 0px' }); // basta con que asome: la lista de la tienda es más alta que la pantalla
 
     $$('[data-sube], [data-aparece], [data-escalera], [data-foto], .pie__marca').forEach((elemento) => vigia.observe(elemento));
   }
@@ -96,15 +96,27 @@
     digital: { alto: 22.8, grueso: 4, color: '#651c22' },
     trabajo: { alto: 23.4, grueso: 3.7, color: '#1f3f30' },
     civil: { alto: 24, grueso: 4.4, color: '#1c2540' },
+    rentas: { alto: 20.8, grueso: 1.8, color: '#43297a' },
+    finiquito: { alto: 21.2, grueso: 1.9, color: '#c01d49' },
+    conductores: { alto: 20.4, grueso: 1.8, color: '#f06a1d' },
+    ianegocio: { alto: 21, grueso: 2.1, color: '#0b6e72' },
+    segunda: { alto: 21.6, grueso: 2.1, color: '#1f36c7' },
   };
   const CONTRATO = { alto: 21.4, grueso: 1.45, color: '#14213d' }; // portadocumentos de piel azul
 
-  // El orden en el librero. Entre libro y libro va un contrato
-  const ORDEN = ['claude', 'renta', 'abogados', 'servicios', 'primera', 'nda', 'digital', 'web', 'freelance', 'auto', 'trabajo', 'privacidad', 'civil'];
+  // El orden en el librero. Entre libro y libro van uno o más contratos
+  const ORDEN = [
+    'claude', 'renta', 'rentas', 'laboral', 'prestamo', 'finiquito', 'auto', 'ianegocio', 'socios', 'terminos',
+    'primera', 'web', 'trabajo', 'hogar', 'conductores', 'rentaauto', 'abogados', 'servicios', 'digital',
+    'privacidad', 'freelance', 'nda', 'segunda', 'cesion', 'local', 'obra', 'civil', 'promesa',
+  ];
 
   const ABIERTO = 17; // grados del tomo que está de frente (de lomo son 90)
   const ESPERA = 4200; // milisegundos que se queda cada libro
   const VUELTA = ORDEN.length;
+  const AIRE = 0.12; // espacio entre tomo y tomo
+  const LARGO = ORDEN.reduce((suma, id) => suma + (TOMOS[id] || CONTRATO).grueso + AIRE, 0); // de un juego, todos de lomo
+  const SOBRA = 8.5; // lo que suma el libro abierto, sin que se vean huecos en las orillas
   const enVuelta = (numero) => ((numero % VUELTA) + VUELTA) % VUELTA;
   const productoEn = (numero) => porId.get(ORDEN[enVuelta(numero)]);
 
@@ -157,7 +169,7 @@
     const sombraCentro = crear('div', 'librero__sombra librero__sombra--centro');
     riel.append(crear('div', 'librero__sombra librero__sombra--fila'), sombraCentro);
 
-    // Un juego son los 13 tomos. Si la mesa es muy ancha se pone otro para llenarla
+    // Un juego son todos los tomos. Si la mesa es más ancha que el juego, se pone otro para llenarla
     const tomos = [];
     let total = 0;
     function ponerJuego() {
@@ -188,9 +200,9 @@
       unidad = Math.max(6, Math.min(alto / 24, librero.clientWidth / (grande ? 40 : 27)));
       librero.style.setProperty('--base', `${base}px`);
       librero.style.setProperty('--u', `${unidad.toFixed(3)}px`);
-      if (tomos.length === VUELTA && librero.clientWidth / unidad > 42) {
+      if (tomos.length === VUELTA && librero.clientWidth / unidad > LARGO + SOBRA) {
         ponerJuego();
-        if (librero.classList.contains('librero--listo')) cargarTodo();
+        if (librero.classList.contains('librero--listo')) cargarLomos();
       }
       tomos.forEach((tomo) => {
         tomo.h = tomo.alto * unidad;
@@ -223,7 +235,7 @@
       fila.forEach((tomo) => {
         const aire = tomo.abierto * unidad * 1.7;
         tomo.x = x + aire + tomo.ocupa / 2;
-        x += tomo.ocupa + aire * 2 + unidad * 0.12;
+        x += tomo.ocupa + aire * 2 + unidad * AIRE;
       });
 
       // El centro va en el tomo de frente, o entre los dos que están girando
@@ -269,7 +281,7 @@
       return Promise.all(cerca.map((tomo) => cargarFoto($('.tomo__frente img', tomo.elemento))));
     }
 
-    const cargarTodo = () => tomos.forEach((tomo) => $$('img', tomo.elemento).forEach(cargarFoto));
+    const cargarLomos = () => Promise.all($$('.tomo__lomo img', riel).map(cargarFoto));
 
     function pintarFicha(lugar) {
       const producto = productoEn(lugar);
@@ -411,6 +423,7 @@
       toque.ultimo = evento.clientX;
       toque.cuando = ahora;
       posicion = toque.desde - recorrido / (unidad * 9);
+      cargarCerca(posicion);
       acomodar();
     });
     const soltar = (evento) => {
@@ -452,14 +465,13 @@
     pausar(pausado);
     posicion = quieto ? 0 : -7;
     medir();
-    const lomos = Promise.all($$('.tomo__lomo img', riel).map(cargarFoto));
+    const lomos = cargarLomos();
     const aTiempo = new Promise((listo) => { setTimeout(listo, 1600); });
     const portadas = quieto ? cargarCerca(0) : cargarCerca(-3, 4);
     Promise.race([Promise.all([lomos, portadas]), aTiempo]).then(() => {
       librero.classList.add('librero--listo');
       medir();
       girarHasta(0, { dura: 2300, arranque: true });
-      setTimeout(cargarTodo, 2600);
     });
   }
 
@@ -499,7 +511,7 @@
   function prepararExpedientes() {
     const noche = $('#noche');
     const lugar = $('#noche-columnas');
-    const contratos = ['renta', 'servicios', 'auto', 'nda', 'web', 'privacidad'].map((id) => porId.get(id));
+    const contratos = ['renta', 'laboral', 'prestamo', 'auto', 'local', 'servicios'].map((id) => porId.get(id));
 
     const crearExpediente = (producto) => {
       const enlace = crear('a', 'expediente');

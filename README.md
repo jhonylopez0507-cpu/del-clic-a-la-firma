@@ -4,19 +4,20 @@
 
 **Ver la tienda:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev
 
-Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y contratos en Word listos para llenar, y prepara compendios de leyes y una suscripción.
+Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks y compendios de leyes en PDF, y contratos en Word listos para llenar.
 
-Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Compruébalo. Fírmalo.", "Tu primera página web" y "Lo legal del freelance web". También seis documentos: contratos de página web, de arrendamiento, de servicios profesionales y de compraventa de auto, para la Ciudad de México y el Estado de México, y un convenio de confidencialidad y un aviso de privacidad para todo México. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
+Tiene 28 archivos a la venta: nueve ebooks, tres compendios de leyes con su guía, y dieciséis contratos, convenios y avisos. De estos últimos, siete sirven en todo México y nueve traen una versión para la Ciudad de México y otra para el Estado de México. El cobro y la entrega se hacen en Payhip, con Mercado Pago. La suscripción aparece como "Próximamente".
 
 ## Qué encontrarás aquí
 
-- Inicio con un librero en 3D: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
+- Inicio con un librero en 3D de 28 tomos: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
 - Títulos que suben, portadas que se inclinan y un panel de contratos que avanza a distinta velocidad.
 - Categorías, productos destacados y una muestra de contrato que se llena sola.
-- Tienda con búsqueda, filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
-- Página de cada producto, con su índice o sus cláusulas de muestra. Los contratos también enseñan cuatro páginas por dentro, la ley en que se basan y lo que se descarga.
+- Tienda con filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
+- Buscador que no distingue acentos ni plurales, reconoce otras palabras ("alquiler", "coche", "despido") y pone primero lo que lleva la palabra en el título.
+- Página de cada producto, con su índice o sus cláusulas de muestra y otros archivos relacionados. Los libros tienen un botón para leer una muestra gratis. Los contratos enseñan cuatro páginas por dentro, la ley en que se basan y lo que se descarga.
 - Botón "Comprar ahora" que lleva al pago seguro con tarjeta en Payhip.
-- Botón "Avísame" en lo que todavía no sale: abre un correo ya escrito.
+- Botón "Avísame" en la suscripción y en lo que todavía no sale: abre un correo ya escrito.
 - Favoritos, página del autor, nosotros y avisos legales.
 
 ```
@@ -51,6 +52,7 @@ Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Co
 - CSS con variables, Grid, Flexbox y media queries. Nombres de clase estilo BEM.
 - JavaScript sin librerías ni compilación.
 - Librero en 3D hecho con `perspective` y `rotateY` de CSS. JavaScript calcula el lugar y el giro de cada tomo, y acomoda sus tres caras por separado para que también se vea completo en Safari.
+- Las portadas del librero se cargan conforme se acercan, para no gastar datos de más.
 - Las animaciones usan `transform` y `opacity`, y se detienen cuando no se ven. Si el equipo pide "menos movimiento", la página se queda quieta.
 - Navegación por la dirección (`#tienda`, `#producto-claude`), así funciona el botón "Atrás".
 - Los favoritos se guardan con `localStorage`. Si el navegador lo bloquea, la tienda sigue funcionando.
@@ -73,8 +75,9 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 1. Crea el producto en Payhip y copia su enlace.
 2. En `js/datos.js`, busca el producto y borra la línea `enPreparacion: true,`.
 3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
+4. En `busca` pon otras palabras con que la gente lo puede buscar, y en `relacionados`, los `id` de cinco productos parecidos.
 
-**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`.
+**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`. Para que un producto nuevo salga en el librero, agrega su `id` en `ORDEN` y, si es un libro, sus medidas en `TOMOS`, en `js/efectos.js`.
 
 **Publicar cambios en CSS o JavaScript:** en `index.html`, cambia el número que va después de `?v=` en las seis líneas que cargan esos archivos. Así el navegador de quien ya visitó la tienda baja la versión nueva y no mezcla archivos viejos.
 
