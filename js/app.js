@@ -26,7 +26,7 @@ function filtrosIniciales() {
 
 // Lee lo guardado en el navegador y descarta lo que ya no exista
 function cargarEstado() {
-  const vacio = { carrito: [], favoritos: [], compras: [], suscripcion: null, pago: null };
+  const vacio = { carrito: [], favoritos: [], compras: [], pago: null };
   try {
     const guardado = JSON.parse(localStorage.getItem(CLAVE));
     if (!guardado) return vacio;
@@ -36,7 +36,6 @@ function cargarEstado() {
       carrito: validos(guardado.carrito).filter((id) => !porId.get(id).enPreparacion && !porId.get(id).enlacePago),
       favoritos: validos(guardado.favoritos),
       compras: Array.isArray(guardado.compras) ? guardado.compras.filter((c) => c && porId.has(c.id)) : [],
-      suscripcion: guardado.suscripcion || null,
       pago,
     };
   } catch (error) {
@@ -113,18 +112,23 @@ function precioDe(producto) {
   return esGratis(producto) ? 'Gratis' : formatoPeso(producto.precio);
 }
 const total = (ids) => ids.reduce((suma, id) => suma + porId.get(id).precio, 0);
+
+// El pase anual trae todo lo que esté a la venta, menos los ebooks
+const vieneEnPase = (producto) => producto.tipo !== 'Ebook' && !producto.enPreparacion;
+const sumaDelPase = () => total(PRODUCTOS.filter(vieneEnPase).map((producto) => producto.id));
+
 const enCategoria = (categoria) => PRODUCTOS.filter((p) => categoria === 'todo' || p.categorias.includes(categoria));
 
 /* ---------- 3. Pintar cada pantalla ---------- */
 const TITULOS = {
   inicio: 'Inicio', tienda: 'Tienda', categoria: 'Categoría', producto: 'Producto', carrito: 'Carrito',
   pago: 'Pago', listo: 'Tu compra', favoritos: 'Favoritos', autor: 'Autor', nosotros: 'Nosotros',
-  suscripcion: 'Suscripción', biblioteca: 'Mi biblioteca', legal: 'Avisos legales',
+  pase: 'Pase anual', biblioteca: 'Mi biblioteca', legal: 'Avisos legales',
 };
 
 // La dirección manda: "#producto-web" es la pantalla "producto" del id "web"
 function leerRuta() {
-  const [vista, dato = ''] = location.hash.slice(1).split('-');
+  const [vista, dato = ''] = location.hash.slice(1).replace(/^suscripcion$/, 'pase').split('-');
   if (!TITULOS[vista]) return { vista: 'inicio', dato: '' };
   if (vista === 'producto' && !porId.has(dato)) return { vista: 'tienda', dato: '' };
   if (vista === 'categoria' && !CATEGORIAS[dato]) return { vista: 'tienda', dato: '' };
@@ -205,6 +209,14 @@ function crearAviso(producto, clase) {
   return enlace;
 }
 
+// Lleva a comprar el pase en Payhip. Si todavía no tiene enlace, abre un correo para pedir aviso
+function crearBotonPase() {
+  const enlace = crear('a', 'boton', PASE.enlacePago ? 'Comprar el pase' : 'Avísame cuando abra');
+  enlace.href = PASE.enlacePago || enlaceCorreo('Avísame cuando abra el pase anual');
+  if (!PASE.enlacePago) enlace.dataset.avisar = '';
+  return enlace;
+}
+
 function pintarTarjetas(contenedor, productos) {
   contenedor.replaceChildren(...productos.map(crearTarjeta));
 }
@@ -236,10 +248,11 @@ function crearMuestraRenta() {
   const cifra = $('.hoja__cifra', muestra);
   const letra = $('.hoja__letra', muestra);
 
+  // El depósito es de un mes de renta, así que cambia con ella
   const escribir = () => {
     const numero = Number(monto.value.replace(/\D/g, '').slice(0, 7));
     cifra.textContent = `${formatoPeso(numero)}.00`;
-    letra.textContent = cantidadEnLetra(numero);
+    letra.textContent = `(${cantidadEnLetra(numero)})`;
   };
   monto.addEventListener('input', escribir);
   monto.addEventListener('change', () => {
@@ -247,6 +260,14 @@ function crearMuestraRenta() {
   });
   escribir();
   return muestra;
+}
+
+// Franja azul de la hoja, con su título
+function crearCabeza(titulo, detalle = '') {
+  const cabeza = crear('header', 'hoja__cabeza');
+  cabeza.append(crear('h3', 'hoja__titulo', titulo));
+  if (detalle) cabeza.append(crear('p', 'hoja__folio', detalle));
+  return cabeza;
 }
 
 /* Muestra de la página de producto, según el tipo */
@@ -282,7 +303,7 @@ function crearMuestra(producto) {
     const clausula = crear('p');
     clausula.append(crear('strong', '', `${producto.muestra[0]} `), producto.muestra[1]);
     hoja.append(
-      crear('h3', 'hoja__titulo', producto.titulo),
+      crearCabeza(producto.titulo, producto.aplica),
       clausula,
       crear('p', 'hoja__aviso', 'Es una muestra. El resto viene en tu archivo.'),
     );
@@ -291,14 +312,14 @@ function crearMuestra(producto) {
 
   const esCompendio = producto.tipo === 'Compendio';
   const encabezado = esCompendio ? 'Las leyes' : (producto.enPreparacion ? 'Lo que va a traer' : 'Índice');
-  hoja.append(crear('h3', 'hoja__titulo', encabezado), esCompendio
+  hoja.append(crearCabeza(encabezado), esCompendio
     ? crearLista('ul', 'hoja__leyes', producto.partes.map(([corto, largo]) => [crear('span', '', largo), crear('b', '', corto)]))
     : crearLista('ol', 'hoja__indice', producto.partes.map(([corto, largo]) => [crear('b', '', corto), crear('span', '', largo)])));
 
   // Los compendios llevan otra hoja con los capítulos de su guía
   if (producto.guia) {
     const guia = crear('article', 'hoja');
-    guia.append(crear('h3', 'hoja__titulo', 'La guía'), crearLista('ol', 'hoja__indice',
+    guia.append(crearCabeza('La guía'), crearLista('ol', 'hoja__indice',
       producto.guia.map((titulo, i) => [crear('b', '', String(i + 1)), crear('span', '', titulo)])));
     mesa.classList.add('mesa--par');
     mesa.prepend(guia);
@@ -395,7 +416,7 @@ function pintarProducto(id) {
   $('span', favorito).textContent = esFavorito ? 'En tus favoritos' : 'Guardar en favoritos';
 
   mostrar($('#producto-comprado'), CARRITO_ACTIVO && estado.compras.some((c) => c.id === id && c.confirmado));
-  mostrar($('#producto-en-suscripcion'), CARRITO_ACTIVO && producto.tipo !== 'Ebook' && !producto.enPreparacion);
+  mostrar($('#producto-en-pase'), Boolean(PASE.enlacePago) && vieneEnPase(producto) && !esGratis(producto));
 
   $('#producto-detalles').replaceChildren(...detallesDe(producto).map(([nombre, valor]) => {
     const renglon = crear('div', 'datos__renglon');
@@ -478,6 +499,9 @@ function pintarCatalogo({ vista, dato }) {
   $('#titulo-categoria').textContent = info.titulo;
   $('#miga-categoria').textContent = info.titulo;
   $('#intro-categoria').textContent = info.intro;
+  // El pase no es un producto de la lista: se recuerda en sus categorías y cuando alguien lo busca
+  const loBusca = /\b(pase|paquete|suscri|membres)/.test(sinAcentos(texto));
+  mostrar($('#catalogo-pase'), Boolean(PASE.enlacePago) && (loBusca || ['contratos', 'compendios'].includes(categoria)));
 
   $('#lista-categorias').replaceChildren(...Object.keys(CATEGORIAS).map((clave) => {
     const renglon = crear('li');
@@ -515,11 +539,11 @@ function pintarCarrito() {
   $('#carrito-subtotal').textContent = `${formatoPeso(total(ids))}.00`;
   $('#carrito-total').textContent = `${formatoPeso(total(ids))}.00`;
 
-  const enSuscripcion = ids.filter((id) => porId.get(id).tipo !== 'Ebook').length;
-  mostrar($('#carrito-sugerencia'), enSuscripcion > 0 && !estado.suscripcion);
-  $('#carrito-sugerencia p').textContent = enSuscripcion === 1
-    ? `Uno de tus archivos viene en la suscripción de $${PRECIO_SUSCRIPCION} al mes.`
-    : `${enSuscripcion} de tus archivos vienen en la suscripción de $${PRECIO_SUSCRIPCION} al mes.`;
+  const enPase = ids.filter((id) => vieneEnPase(porId.get(id))).length;
+  mostrar($('#carrito-sugerencia'), enPase > 0);
+  $('#carrito-sugerencia p').textContent = enPase === 1
+    ? `Uno de tus archivos viene en el pase anual de ${formatoPeso(PASE.precio)}.`
+    : `${enPase} de tus archivos vienen en el pase anual de ${formatoPeso(PASE.precio)}.`;
 }
 
 function textoDelBotonPagar() {
@@ -586,21 +610,52 @@ function pintarFavoritos() {
   }));
 }
 
-function pintarSuscripcion() {
-  mostrar($('#plan-proximamente'), !CARRITO_ACTIVO);
-  mostrar($('#plan-alta'), CARRITO_ACTIVO && !estado.suscripcion);
-  mostrar($('#plan-activo'), CARRITO_ACTIVO && Boolean(estado.suscripcion));
+// Renglones con el precio de cada archivo por separado, y al final la suma contra el pase
+function pintarPase() {
+  if ($('#pase-lista').children.length) return; // no cambia: se arma una sola vez
+
+  const incluidos = PRODUCTOS.filter(vieneEnPase);
+  const crearGrupo = (titulo, productos) => {
+    const grupo = crear('div', 'cuentas__grupo');
+    const lista = crear('ul');
+    lista.append(...productos.map((producto) => {
+      const renglon = crear('li');
+      const enlace = crear('a', '', producto.titulo);
+      enlace.href = `#producto-${producto.id}`;
+      renglon.append(enlace, crear('span', '', precioDe(producto)));
+      return renglon;
+    }));
+    grupo.append(crear('h3', '', titulo), lista);
+    return grupo;
+  };
+
+  const contratos = incluidos.filter((p) => p.tipo !== 'Compendio');
+  const compendios = crearGrupo('Compendios de leyes', incluidos.filter((p) => p.tipo === 'Compendio'));
+  const suma = crear('dl', 'cuentas__suma');
+  [['Por separado', sumaDelPase()], ['Con el pase anual', PASE.precio]].forEach(([nombre, precio]) => {
+    const renglon = crear('div');
+    renglon.append(crear('dt', '', nombre), crear('dd', '', formatoPeso(precio)));
+    suma.append(renglon);
+  });
+  compendios.append(suma, crearBotonPase());
+
+  $('#pase-lista').append(
+    crearGrupo('Todo México', contratos.filter((p) => p.aplica !== DOS_ENTIDADES)),
+    crearGrupo(DOS_ENTIDADES, contratos.filter((p) => p.aplica === DOS_ENTIDADES)),
+    compendios,
+  );
+
+  $('#pase-portadas').append(...incluidos.map((producto) => {
+    const foto = crear('img');
+    Object.assign(foto, { src: `images/librero/${producto.id}.webp`, alt: '', width: 480, height: 640, loading: 'lazy' });
+    return foto;
+  }));
 }
 
 function pintarBiblioteca() {
-  const suscrito = Boolean(estado.suscripcion);
   const compras = estado.compras;
-
-  mostrar($('#biblioteca-vacia'), !compras.length && !suscrito);
-  mostrar($('#biblioteca-novedad'), suscrito);
+  mostrar($('#biblioteca-vacia'), !compras.length);
   mostrar($('#biblioteca-compras'), compras.length > 0);
-  mostrar($('#sin-suscripcion'), !suscrito);
-  $$('[data-solo-suscripcion]').forEach((bloque) => mostrar(bloque, suscrito));
 
   $('#compras-lista').replaceChildren(...compras.map(({ id, confirmado }) => {
     const producto = porId.get(id);
@@ -610,23 +665,6 @@ function pintarBiblioteca() {
       acciones: confirmado ? [botonDescargar(producto)] : [],
     });
   }));
-
-  if (!suscrito) return;
-
-  const contratos = PRODUCTOS.filter((p) => p.categorias[0] === 'contratos');
-  const compendios = PRODUCTOS.filter((p) => p.tipo === 'Compendio');
-  $('#sus-contratos').replaceChildren(...contratos.map((p) => crearRenglon(p, {
-    detalle: p.id === 'renta' ? 'Versión 2' : 'Versión 1', acciones: [botonDescargar(p)],
-  })));
-  $('#sus-compendios').replaceChildren(...compendios.map((p) => crearRenglon(p, {
-    detalle: `${p.partes.length} leyes`, acciones: [botonDescargar(p)],
-  })));
-
-  const cobro = sumarUnMes(new Date(estado.suscripcion.desde));
-  const aviso = new Date(cobro);
-  aviso.setDate(aviso.getDate() - 5);
-  $('#fecha-aviso').textContent = fechaLarga(aviso);
-  $('#fecha-cobro').textContent = fechaLarga(cobro);
 }
 
 function pintarContadores() {
@@ -643,6 +681,11 @@ function marcarMenu({ vista, dato }) {
     if (enlace.getAttribute('href') === actual) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
   });
+
+  // En celular el menú se recorre de lado: la sección actual queda a la vista
+  const marcado = $('.menu__enlace[aria-current]');
+  const lista = $('.menu__lista');
+  if (marcado) lista.scrollLeft = marcado.offsetLeft - (lista.clientWidth - marcado.offsetWidth) / 2;
 }
 
 // Pinta la pantalla actual. "cambio" es true cuando se llega desde otra pantalla
@@ -662,7 +705,7 @@ function pintar({ cambio = false } = {}) {
     listo: pintarListo,
     favoritos: pintarFavoritos,
     autor: () => pintarTarjetas($('#autor-libros'), [...enCategoria('ebooks'), ...enCategoria('compendios')]),
-    suscripcion: pintarSuscripcion,
+    pase: pintarPase,
     biblioteca: pintarBiblioteca,
   };
   if (pintores[ruta.vista]) pintores[ruta.vista]();
@@ -746,26 +789,7 @@ const ACCIONES = {
   },
   'guardar-ficha': () => descargarMuestra('ficha-de-prueba.txt', `FICHA DE PRUEBA. No sirve para pagar.\nImporte: ${formatoPeso(estado.pago.total)}.00`),
   descargar: (id) => descargarMuestra(`muestra-${id}.txt`, `ARCHIVO DE MUESTRA\n${porId.get(id).titulo}\nDel Clic a la Firma`),
-  suscribir: () => {
-    estado.suscripcion = { desde: new Date().toISOString() };
-    $('#acepto').checked = false;
-    actualizarBotonSuscribir();
-    avisar('Suscripción de prueba activada.');
-    guardar();
-    irA('#biblioteca');
-  },
-  'cancelar-suscripcion': () => {
-    estado.suscripcion = null;
-    avisar('Suscripción cancelada.');
-  },
 };
-
-function actualizarBotonSuscribir() {
-  const aceptado = $('#acepto').checked;
-  const boton = $('#boton-suscribir');
-  boton.disabled = !aceptado;
-  boton.textContent = aceptado ? `Ir a pagar $${PRECIO_SUSCRIPCION}` : 'Marca la casilla para continuar';
-}
 
 function marcarError(campo, mensaje) {
   const texto = $(`#error-${campo.id}`);
@@ -882,8 +906,6 @@ $('#formulario-pago').addEventListener('change', (evento) => {
   if (evento.target.name === 'factura') mostrar($('#datos-factura'), evento.target.checked);
 });
 
-$('#acepto').addEventListener('change', actualizarBotonSuscribir);
-
 window.addEventListener('hashchange', () => pintar({ cambio: true }));
 
 // Arranque
@@ -893,6 +915,21 @@ $$('[data-cuenta]').forEach((hueco) => {
   const productos = enCategoria(hueco.dataset.cuenta);
   const hayVenta = productos.some((producto) => !producto.enPreparacion);
   hueco.textContent = hayVenta ? `${productos.length} ${hueco.dataset.unidad}` : 'Próximamente';
+});
+// Precio, suma y contenido del pase, donde se mencionen
+const contar = (categoria) => enCategoria(categoria).filter(vieneEnPase).length;
+const TEXTOS_PASE = {
+  precio: formatoPeso(PASE.precio),
+  suma: formatoPeso(sumaDelPase()),
+  incluye: `${contar('contratos')} contratos y ${contar('compendios')} compendios de leyes`,
+  corto: PASE.enlacePago ? `${formatoPeso(PASE.precio)} por un año` : 'Próximamente',
+  nota: PASE.enlacePago
+    ? 'Pagas con tarjeta en Payhip. En cuanto se aprueba, entras a tu cuenta y descargas todo.'
+    : 'Todavía no se puede comprar. Te escribimos el día que abra.',
+};
+$$('[data-pase]').forEach((hueco) => {
+  if (hueco.dataset.pase === 'accion') hueco.append(crearBotonPase());
+  else hueco.textContent = TEXTOS_PASE[hueco.dataset.pase];
 });
 // "Disponible hoy" solo sirve mientras haya algo en preparación
 mostrar($('#filtro-hoy').closest('label'), PRODUCTOS.some((producto) => producto.enPreparacion));

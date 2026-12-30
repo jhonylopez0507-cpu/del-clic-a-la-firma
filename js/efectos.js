@@ -73,6 +73,7 @@
       titulo.classList.add('se-separa');
     });
     separarLetras($('.pie__nombre'));
+    $('#inicio-muestra .hoja__firmas').classList.add('por-firmar');
 
     const vigia = new IntersectionObserver((entradas) => {
       entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }) => {
@@ -82,7 +83,7 @@
       });
     }, { rootMargin: '0px 0px -9% 0px' }); // basta con que asome: la lista de la tienda es más alta que la pantalla
 
-    $$('[data-sube], [data-aparece], [data-escalera], [data-foto], .pie__marca').forEach((elemento) => vigia.observe(elemento));
+    $$('[data-sube], [data-aparece], [data-escalera], [data-foto], .por-firmar, .pie__marca').forEach((elemento) => vigia.observe(elemento));
   }
 
   /* ---------- 2. Librero giratorio ---------- */
@@ -552,6 +553,19 @@
     });
   }
 
+  // Las portadas del pase van de la primera a la última mientras su fila cruza la pantalla
+  function prepararEstante() {
+    if (quieto) return;
+    const estante = $('.estante');
+    const fila = $('.estante__fila');
+    alMoverse.push(() => {
+      const avance = avanceDe(estante);
+      if (avance === null) return;
+      const sobra = Math.max(0, fila.offsetWidth - innerWidth);
+      fila.style.transform = `translate3d(${(-sobra * suavizar(limitar((avance - 0.12) / 0.76, 0, 1))).toFixed(1)}px, 0, 0)`;
+    });
+  }
+
   function prepararFotoYAbanico() {
     if (quieto) return;
     const foto = $('.historia__foto');
@@ -655,6 +669,7 @@
   prepararCinta();
   prepararExpedientes();
   prepararFotoYAbanico();
+  prepararEstante();
 
   addEventListener('scroll', revisarMovimiento, { passive: true });
   addEventListener('resize', revisarMovimiento);

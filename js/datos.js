@@ -18,7 +18,14 @@
    ========================================================= */
 
 const CORREO = "jonathan.lopez05@icloud.com";
-const PRECIO_SUSCRIPCION = 129;
+
+// Pase anual: todos los contratos y compendios, con sus versiones nuevas
+// durante un año. Mientras no tenga enlace, su página dice "Avísame".
+// Al crearlo en Payhip, pega su enlace entre las comillas:
+const PASE = {
+  precio: 599,
+  enlacePago: "",
+};
 
 // El carrito, el pago y la biblioteca son de prueba, no cobran.
 // Con "false" quedan ocultos; con "true" vuelven a aparecer.

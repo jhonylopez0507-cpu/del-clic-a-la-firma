@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261231">
-  <link rel="stylesheet" href="css/efectos.css?v=20261231">
+  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="stylesheet" href="css/efectos.css?v=20270101">
 </head>
 <body>
   <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
@@ -87,6 +87,7 @@
         <a class="menu__enlace" href="#categoria-ebooks">Ebooks</a>
         <a class="menu__enlace" href="#categoria-contratos">Contratos</a>
         <a class="menu__enlace" href="#categoria-compendios">Compendios</a>
+        <a class="menu__enlace" href="#pase">Pase anual</a>
         <a class="menu__enlace" href="calculadora-de-finiquito.html">Calculadora</a>
         <a class="menu__enlace" href="#nosotros">Nosotros</a>
       </div>
@@ -194,7 +195,7 @@
       <div class="contenedor seccion">
         <div class="seccion__intro">
           <h2 class="titulo-1" data-sube>Así son <em>por dentro</em></h2>
-          <p data-aparece>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra.</p>
+          <p data-aparece>Esta es la carátula del contrato de arrendamiento, con datos inventados. Cambia la renta y mira cómo queda.</p>
         </div>
         <div id="inicio-muestra" data-aparece></div>
       </div>
@@ -210,7 +211,7 @@
           <a class="categoria textura-piel" href="#categoria-contratos"><svg class="icono categoria__icono"><use href="#i-firma"/></svg><span class="categoria__nombre">Contratos</span><span data-cuenta="contratos" data-unidad="archivos"></span></a>
           <a class="categoria textura-piel" href="#categoria-compendios"><svg class="icono categoria__icono"><use href="#i-ley"/></svg><span class="categoria__nombre">Compendios de&nbsp;leyes</span><span data-cuenta="compendios" data-unidad="archivos"></span></a>
           <a class="categoria textura-piel" href="#categoria-desarrollo"><svg class="icono categoria__icono"><use href="#i-codigo"/></svg><span class="categoria__nombre">Desarrollo web</span><span data-cuenta="desarrollo" data-unidad="archivos"></span></a>
-          <a class="categoria textura-piel" href="#suscripcion"><svg class="icono categoria__icono"><use href="#i-gira"/></svg><span class="categoria__nombre">Suscripción</span><span>Próximamente</span></a>
+          <a class="categoria textura-piel" href="#pase"><svg class="icono categoria__icono"><use href="#i-gira"/></svg><span class="categoria__nombre">Pase anual</span><span data-pase="corto">Todo en un pago</span></a>
         </div>
       </div>
 
@@ -229,12 +230,13 @@
         <div class="contenedor anuncio__contenido">
           <div class="anuncio__texto">
             <h2 class="titulo-1" data-sube>Cuando la ley cambia, <em>tu contrato también</em></h2>
-            <p data-aparece>Próximamente, una suscripción para descargar todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
-            <a class="boton boton--crema" href="#suscripcion" data-aparece>Ver cómo va a funcionar</a>
+            <p data-aparece>Con el pase anual descargas todos los contratos y compendios. Si durante tu año hay una reforma, recibes la versión nueva con el cambio marcado.</p>
+            <p class="anuncio__precio" data-aparece><strong data-pase="precio"></strong> un solo pago</p>
+            <a class="boton boton--crema" href="#pase" data-aparece>Ver el pase anual</a>
           </div>
           <div class="anuncio__portadas" aria-hidden="true">
             <img src="images/portadas/renta.webp" alt="" width="600" height="800" loading="lazy">
-            <img src="images/portadas/digital.webp" alt="" width="600" height="800" loading="lazy">
+            <img src="images/portadas/pase.webp" alt="" width="600" height="800" loading="lazy">
             <img src="images/portadas/web.webp" alt="" width="600" height="800" loading="lazy">
           </div>
         </div>
@@ -334,6 +336,7 @@
               </select>
             </div>
           </div>
+          <p class="nota catalogo__pase" id="catalogo-pase" hidden>¿Necesitas varios? Con el <a class="enlace-fuerte" href="#pase">pase anual</a> te llevas <span data-pase="incluye"></span> por <span data-pase="precio"></span>.</p>
           <div class="rejilla" id="lista-productos" data-escalera></div>
           <div class="vacio" id="sin-resultados" hidden>
             <h2 class="titulo-2">No encontramos nada con esos datos</h2>
@@ -371,7 +374,7 @@
             <p class="nota" id="producto-comprado" hidden>Ya tienes este archivo. <a href="#biblioteca">Ver mi biblioteca</a>.</p>
             <p class="nota" id="producto-pago-real" hidden></p>
             <p class="nota" id="producto-calculadora" hidden>¿Quieres saber cuánto te toca? Usa la <a class="enlace-fuerte" href="calculadora-de-finiquito.html">calculadora de finiquito 2027</a>, gratis.</p>
-            <p class="nota" id="producto-en-suscripcion">También viene en la <a class="enlace-fuerte" href="#suscripcion">suscripción de $129 al mes</a>.</p>
+            <p class="nota" id="producto-en-pase" hidden>También viene en el <a class="enlace-fuerte" href="#pase">pase anual</a>: <span data-pase="incluye"></span> por <span data-pase="precio"></span>.</p>
           </div>
 
           <aside class="detalles panel">
@@ -431,7 +434,7 @@
             <ul class="renglones" id="carrito-lista"></ul>
             <div class="sugerencia" id="carrito-sugerencia">
               <p></p>
-              <a class="boton boton--borde" href="#suscripcion">Ver la suscripción</a>
+              <a class="boton boton--borde" href="#pase">Ver el pase anual</a>
             </div>
           </div>
           <aside class="panel resumen">
@@ -620,63 +623,123 @@
       </div>
 
       <div class="contenedor seccion">
-        <h2 class="titulo-2">Escríbenos</h2>
-        <p class="entrada">Correo: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a><br>La Paz, Estado de México</p>
+        <h2 class="titulo-2">Contacto</h2>
+        <p class="entrada">Teléfono: <a href="tel:+525643852908">56 4385 2908</a><br>Correo: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a><br>La Paz, Estado de México</p>
       </div>
     </section>
 
-    <!-- ========== SUSCRIPCIÓN ========== -->
-    <section class="vista" data-vista="suscripcion" hidden>
-      <div class="contenedor seccion suscripcion">
-        <div class="suscripcion__texto">
+    <!-- ========== PASE ANUAL ========== -->
+    <section class="vista" data-vista="pase" hidden>
+      <div class="contenedor seccion pase">
+        <div class="pase__texto">
           <h1 class="titulo-1" data-sube tabindex="-1">Todos los contratos y compendios, <em>siempre al día</em></h1>
-          <p class="entrada">Si hay una reforma, recibes la versión nueva con el cambio marcado, línea por línea. Los ebooks se compran aparte.</p>
-          <p class="modo-prueba" data-solo-prueba hidden><strong>Modo de prueba.</strong> No se hace ningún cobro.</p>
-
-          <div class="panel plan">
-            <div id="plan-proximamente">
-              <p class="plan__precio">Próximamente</p>
-              <p>Todavía no se puede contratar. Cuando abra, aquí vas a ver el precio y las condiciones antes de pagar.</p>
-              <a class="boton boton--ancho" data-correo-asunto="Avísame cuando abra la suscripción" data-avisar href="mailto:jonathan.lopez05@icloud.com">Avísame cuando abra</a>
-            </div>
-            <div id="plan-alta" hidden>
-              <p class="plan__precio">$129 <span>al mes</span></p>
-              <p>Se cobra a tu tarjeta cada mes, el mismo día en que te suscribiste. Te avisamos cinco días antes de cada cobro y cancelas desde tu biblioteca, sin penalización.</p>
-              <label class="casilla casilla--fuerte"><input type="checkbox" id="acepto"> Acepto que se cobren $129 a mi tarjeta cada mes hasta que yo cancele.</label>
-              <button class="boton boton--ancho" type="button" id="boton-suscribir" data-accion="suscribir" disabled>Marca la casilla para continuar</button>
-            </div>
-            <div id="plan-activo" hidden>
-              <p><strong>Tu suscripción está activa.</strong></p>
-              <a class="boton boton--ancho" href="#biblioteca">Ir a mi biblioteca</a>
-            </div>
-          </div>
+          <p class="entrada">Descarga todo hoy mismo. Si durante tu año una reforma cambia alguno, recibes la versión nueva con el cambio marcado.</p>
+          <p class="pase__precio"><strong data-pase="precio"></strong> por un año</p>
+          <p>Es un solo pago y no se renueva solo. Comprado por separado, todo esto cuesta <b data-pase="suma"></b>.</p>
+          <div class="botones" data-pase="accion"></div>
+          <p class="letra-chica" data-pase="nota"></p>
         </div>
 
-        <article class="cambio" aria-label="Ejemplo de actualización">
-          <div class="cambio__cabeza">
-            <p class="titulo-3">Arrendamiento de casa habitación</p>
-            <p>Ejemplo de actualización</p>
+        <div class="mesa">
+          <article class="hoja" aria-label="Condiciones del pase anual">
+            <header class="hoja__cabeza">
+              <h2 class="hoja__titulo">Pase anual</h2>
+              <p class="hoja__folio">Contratos y compendios de leyes</p>
+            </header>
+            <table class="hoja__tabla">
+              <caption>Las condiciones</caption>
+              <tbody>
+                <tr><th scope="row">Incluye</th><td><span class="dato" data-pase="incluye"></span></td></tr>
+                <tr><th scope="row">Precio total</th><td><span class="dato" data-pase="precio"></span>, un solo pago</td></tr>
+                <tr><th scope="row">Cuánto dura</th><td><span class="dato">Un año</span> desde el día de tu compra</td></tr>
+                <tr><th scope="row">Si cambia la ley</th><td>Descargas la versión nueva</td></tr>
+                <tr><th scope="row">Lo nuevo</th><td>También vienen los contratos y compendios que publiquemos en tu año</td></tr>
+                <tr><th scope="row">Dónde se usa</th><td>En tus asuntos y en los de tus clientes</td></tr>
+                <tr><th scope="row">Al terminar</th><td>No se renueva solo. Lo que descargaste se queda contigo</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+
+      <!-- Todas las portadas en fila: avanzan cuando bajas la página -->
+      <div class="estante" aria-hidden="true">
+        <div class="estante__fila" id="pase-portadas"></div>
+      </div>
+
+      <div class="contenedor seccion">
+        <div class="seccion__intro">
+          <h2 class="titulo-1" data-sube>Lo que <em>te llevas</em></h2>
+          <p>Este es el precio de cada archivo si lo compras solo. Toca uno para ver qué trae.</p>
+        </div>
+        <div class="cuentas" id="pase-lista"></div>
+      </div>
+
+      <div class="franja">
+        <div class="contenedor franja__columnas pase__cambio">
+          <div>
+            <h2 class="titulo-1" data-sube>Cuando una ley <em>cambia</em></h2>
+            <ol class="pase__pasos">
+              <li><strong>Te avisamos.</strong> Un correo te dice qué documento cambió.</li>
+              <li><strong>Descargas la versión nueva.</strong> Entras a tu cuenta de Payhip con tu correo. No pagas otra vez.</li>
+              <li><strong>Ves qué cambió.</strong> Trae una hoja con lo que se quitó, lo que se puso y por qué.</li>
+            </ol>
           </div>
-          <div class="cambio__texto">
-            <p><strong>TERCERA. Aumento de la renta.</strong></p>
-            <p class="cambio__antes"><b>− </b><s>La renta podrá aumentar cada año hasta un 10%.</s></p>
-            <p class="cambio__ahora"><b>+ </b>La renta podrá aumentar una vez al año, sin rebasar la inflación que reportó el Banco de México el año anterior.</p>
-          </div>
-          <p class="cambio__motivo"><strong>Por qué cambió:</strong> reforma al artículo 2448-D del Código Civil de la Ciudad de México, vigente desde el 29 de agosto de 2024.</p>
-        </article>
+          <article class="cambio" aria-label="Ejemplo de hoja de cambios">
+            <header class="hoja__cabeza cambio__cabeza">
+              <h3 class="hoja__titulo">Hoja de cambios</h3>
+              <p class="hoja__folio">Contrato individual de trabajo</p>
+            </header>
+            <p class="cambio__clausula"><strong>CUARTA. Jornada.</strong></p>
+            <p class="cambio__antes"><b>Antes</b><s>La jornada no puede pasar de 48 horas a la semana.</s></p>
+            <p class="cambio__ahora"><b>Ahora</b>En 2027 la jornada no puede pasar de 46 horas a la semana.</p>
+            <p class="cambio__motivo"><strong>Por qué cambió:</strong> la reforma a la Ley Federal del Trabajo publicada el 1 de mayo de 2026. Baja dos horas cada año, hasta llegar a 40 en 2030.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-2 seccion__titulo">¿Compra única o pase anual?</h2>
+        <table class="comparativa">
+          <thead><tr><td></td><th scope="col">Compra única</th><th scope="col">Pase anual</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Te llevas</th><td>El archivo que elijas</td><td>Todos los contratos y compendios</td></tr>
+            <tr><th scope="row">Si cambia la ley</th><td>Conservas la versión que compraste</td><td>Descargas la versión nueva durante un año</td></tr>
+            <tr><th scope="row">Cómo pagas</th><td>Una vez por cada archivo</td><td>Una vez por todo</td></tr>
+            <tr><th scope="row">Dónde se usa</th><td>En tus propios asuntos</td><td>En los tuyos y en los de tus clientes</td></tr>
+            <tr><th scope="row">Te conviene</th><td>Para un solo trámite</td><td>Si firmas o haces contratos seguido</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="contenedor seccion seccion--sin-cabeza">
-        <h2 class="titulo-2 seccion__titulo">¿Compra única o suscripción?</h2>
-        <table class="comparativa">
-          <thead><tr><td></td><th scope="col">Compra única</th><th scope="col">Suscripción</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Te llevas</th><td>El archivo que elijas</td><td>Todos los contratos y compendios</td></tr>
-            <tr><th scope="row">Si cambia la ley</th><td>Conservas la versión que compraste</td><td>Descargas la versión nueva</td></tr>
-            <tr><th scope="row">Cómo pagas</th><td>Una vez, con tarjeta</td><td>Cada mes, con tarjeta</td></tr>
-            <tr><th scope="row">Te conviene</th><td>Para un solo trámite</td><td>Si haces contratos seguido o litigas</td></tr>
-          </tbody>
-        </table>
+        <h2 class="titulo-2 seccion__titulo">Preguntas sobre el pase</h2>
+        <div class="preguntas">
+          <details class="preguntas__item" open>
+            <summary>¿Se cobra solo cada año?</summary>
+            <p>No. Es un solo pago y no hay más cargos. Cuando termine tu año, tú decides si compras otro.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Qué pasa con mis archivos cuando termina el año?</summary>
+            <p>Los que descargaste se quedan contigo y los puedes seguir usando. Lo que termina es recibir versiones y documentos nuevos.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Puedo usarlos con mis clientes?</summary>
+            <p>Sí. Puedes llenarlos, adaptarlos y entregar el documento ya hecho. No puedes vender, compartir ni publicar los modelos en blanco. Está en los <a href="#legal-terminos">términos y condiciones</a>.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Sirven en mi estado?</summary>
+            <p>Nueve de los diecinueve sirven en todo México. Los otros diez traen una versión para la Ciudad de México y otra para el Estado de México. De los compendios, "Negocio digital" y "Trabajo y seguridad social" son de leyes federales, y "Civil y familiar CDMX" es solo de la Ciudad de México.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Cómo los descargo?</summary>
+            <p>Al pagar, Payhip te manda un correo para entrar a tu cuenta. Ahí está cada contrato y cada compendio, listo para descargar.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Vienen los ebooks?</summary>
+            <p>No. Los ebooks se compran aparte. Los ves en <a href="#categoria-ebooks">Ebooks</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -688,52 +751,13 @@
 
         <div class="vacio" id="biblioteca-vacia">
           <h2 class="titulo-2">Aquí van a vivir tus archivos</h2>
-          <p>Cuando compres algo o te suscribas, lo descargas desde aquí las veces que quieras.</p>
+          <p>Cuando compres algo, lo descargas desde aquí las veces que quieras.</p>
           <a class="boton" href="#tienda">Ver la tienda</a>
         </div>
 
-        <div class="novedad" id="biblioteca-novedad">
-          <div>
-            <p class="novedad__aviso">Cambió la ley y tu contrato también</p>
-            <h2 class="titulo-3">Arrendamiento de casa habitación</h2>
-            <p>Nueva versión con el tope de aumento de la renta.</p>
-          </div>
-          <button class="boton" type="button" data-accion="descargar" data-id="renta"><svg class="icono"><use href="#i-baja"/></svg>Descargar versión 2</button>
-        </div>
-
-        <div class="dos-columnas">
-          <div class="biblioteca__listas">
-            <div id="biblioteca-compras">
-              <h2 class="titulo-2 titulo-2--chico">Tus compras</h2>
-              <ul class="renglones" id="compras-lista"></ul>
-            </div>
-            <div data-solo-suscripcion>
-              <h2 class="titulo-2 titulo-2--chico">Contratos de tu suscripción</h2>
-              <ul class="renglones" id="sus-contratos"></ul>
-            </div>
-            <div data-solo-suscripcion>
-              <h2 class="titulo-2 titulo-2--chico">Compendios de tu suscripción</h2>
-              <ul class="renglones" id="sus-compendios"></ul>
-            </div>
-          </div>
-
-          <aside class="panel">
-            <h2 class="titulo-2 titulo-2--chico">Tu suscripción</h2>
-            <div data-solo-suscripcion>
-              <dl class="datos">
-                <div class="datos__renglon"><dt>Precio</dt><dd>$129 al mes</dd></div>
-                <div class="datos__renglon"><dt>Tarjeta</dt><dd>Termina en 4242 (de prueba)</dd></div>
-                <div class="datos__renglon"><dt>Te avisamos</dt><dd id="fecha-aviso"></dd></div>
-                <div class="datos__renglon"><dt>Se cobra</dt><dd id="fecha-cobro"></dd></div>
-              </dl>
-              <p>Puedes cancelar hoy mismo, sin penalización. Lo que ya descargaste se queda contigo.</p>
-              <button class="boton boton--borde boton--ancho" type="button" data-accion="cancelar-suscripcion">Cancelar suscripción</button>
-            </div>
-            <div id="sin-suscripcion">
-              <p>No tienes una suscripción activa. Con ella descargas todos los contratos y compendios.</p>
-              <a class="boton boton--ancho" href="#suscripcion">Ver la suscripción</a>
-            </div>
-          </aside>
+        <div id="biblioteca-compras">
+          <h2 class="titulo-2 titulo-2--chico">Tus compras</h2>
+          <ul class="renglones" id="compras-lista"></ul>
         </div>
       </div>
     </section>
@@ -744,9 +768,9 @@
         <h1 class="titulo-1 pagina__titulo" tabindex="-1">Avisos legales</h1>
         <article id="legal-privacidad">
           <h2 class="titulo-2 titulo-2--chico">Aviso de privacidad</h2>
-          <p style="margin-bottom:12px">Última actualización: 29 de diciembre de 2026.</p>
+          <p style="margin-bottom:12px">Última actualización: 30 de diciembre de 2026.</p>
           <p style="margin-bottom:12px"><strong>Responsable</strong></p>
-          <p style="margin-bottom:12px">Jonathan Lopez, responsable de la tienda Del Clic a la Firma, con domicilio en Cerrada Juan de la Barrera Mz. 3 Lt. 22, Colonia Emiliano Zapata, La Paz, Estado de México, C.P. 56490, es quien trata tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Contacto: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>.</p>
+          <p style="margin-bottom:12px">Jonathan Lopez, responsable de la tienda Del Clic a la Firma, con domicilio en Cerrada Juan de la Barrera Mz. 3 Lt. 22, Colonia Emiliano Zapata, La Paz, Estado de México, C.P. 56490, es quien trata tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Contacto: teléfono <a href="tel:+525643852908">56 4385 2908</a> y correo <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>.</p>
           <p style="margin-bottom:12px"><strong>Datos que se recaban</strong></p>
           <ul style="padding-left:1.3em;margin-bottom:12px">
             <li>Tu correo electrónico.</li>
@@ -755,7 +779,7 @@
           </ul>
           <p style="margin-bottom:12px">No se recaban datos personales sensibles. Los datos de tu tarjeta o cuenta bancaria los capta directamente el servicio de pagos; la tienda no los recibe ni los guarda.</p>
           <p style="margin-bottom:12px"><strong>Para qué se usan</strong></p>
-          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Estas finalidades son necesarias para la compra. Si nos escribes con "Avísame", usamos tu correo solo para decirte cuándo sale ese producto, y lo borramos cuando lo pidas. No se usan tus datos para publicidad. Lo que escribes en la calculadora de finiquito se queda en tu dispositivo: no se envía ni se guarda.</p>
+          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Si compraste el pase anual, también para avisarte cuando haya una versión nueva o un archivo nuevo. Estas finalidades son necesarias para la compra. Si nos escribes con "Avísame", usamos tu correo solo para decirte cuándo sale ese producto, y lo borramos cuando lo pidas. No se usan tus datos para publicidad. Lo que escribes en la calculadora de finiquito se queda en tu dispositivo: no se envía ni se guarda.</p>
           <p style="margin-bottom:12px"><strong>Con quién se comparten</strong></p>
           <p style="margin-bottom:12px">Con los proveedores que hacen posible la venta (servicio de pagos, entrega de archivos, hospedaje y facturación) y con las autoridades cuando la ley lo exija. No se venden.</p>
           <p style="margin-bottom:12px"><strong>Tu navegador</strong></p>
@@ -767,18 +791,23 @@
         </article>
         <article id="legal-terminos">
           <h2 class="titulo-2 titulo-2--chico">Términos y condiciones</h2>
+          <p style="margin-bottom:12px"><strong>Quién vende</strong></p>
+          <p style="margin-bottom:12px">Jonathan Lopez, en La Paz, Estado de México. Su domicilio completo está en el aviso de privacidad, en esta misma página. Para aclaraciones o reclamaciones, antes o después de comprar: teléfono <a href="tel:+525643852908">56 4385 2908</a> y correo <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>.</p>
           <p style="margin-bottom:12px"><strong>Qué se vende</strong></p>
           <p style="margin-bottom:12px">Archivos digitales: ebooks, modelos de contratos y compilaciones de leyes. No se envía nada físico. Los precios están en pesos mexicanos e incluyen los impuestos que correspondan.</p>
           <p style="margin-bottom:12px"><strong>Entrega</strong></p>
           <p style="margin-bottom:12px">El cobro y la entrega se hacen en Payhip. La descarga se habilita cuando se confirma el pago. Los productos marcados "Próximamente" no se venden todavía. Los que dicen "Gratis" no se cobran: Payhip pide solo tu correo para entregarlos.</p>
           <p style="margin-bottom:12px"><strong>Licencia de uso</strong></p>
-          <p style="margin-bottom:12px">La compra te da una licencia personal, no exclusiva e intransferible. Puedes leer e imprimir tus archivos para tu uso. Los modelos de contrato puedes llenarlos, adaptarlos y firmarlos en tus propios asuntos. No puedes revender, compartir ni publicar los archivos.</p>
-          <p style="margin-bottom:12px"><strong>Suscripción</strong></p>
-          <p style="margin-bottom:12px">Todavía no está disponible. Cuando se abra, su precio, su duración y la forma de cancelarla se publicarán aquí antes del primer cobro.</p>
+          <p style="margin-bottom:12px">La compra te da una licencia personal, no exclusiva e intransferible. Puedes leer e imprimir tus archivos para tu uso. Los modelos de contrato puedes llenarlos, adaptarlos y firmarlos en tus propios asuntos. No puedes revender, compartir ni publicar los archivos. El pase anual tiene, además, la licencia para clientes que se explica abajo.</p>
+          <p style="margin-bottom:12px"><strong>Pase anual</strong></p>
+          <p style="margin-bottom:12px">Es un solo pago y dura un año, contado desde el día de tu compra. No se renueva ni se vuelve a cobrar por sí solo.</p>
+          <p style="margin-bottom:12px">Incluye los contratos y los compendios de leyes que estén a la venta ese día y los que se publiquen durante tu año. Si en ese año una reforma obliga a cambiar alguno, publicamos su versión nueva y te avisamos por correo. No incluye los ebooks.</p>
+          <p style="margin-bottom:12px">Los archivos se descargan desde tu cuenta de Payhip. Lo que descargaste se queda contigo y lo puedes seguir usando al terminar el año. Lo que termina es recibir versiones y documentos nuevos.</p>
+          <p style="margin-bottom:12px"><strong>Licencia para clientes.</strong> Con el pase también puedes usar los modelos de contrato en los asuntos de tus clientes: llenarlos, adaptarlos y entregarles el documento ya hecho. Esta licencia amplía la que viene en la guía de cada contrato, que habla solo de tus propios asuntos. No puedes vender, compartir ni publicar los modelos en blanco, ni prestar tu cuenta.</p>
           <p style="margin-bottom:12px"><strong>Alcance del contenido</strong></p>
           <p style="margin-bottom:12px">El material es informativo y los contratos son modelos para casos comunes. Comprarlos no crea una relación de abogado y cliente ni sustituye la asesoría para tu caso. Los ebooks sobre Claude son independientes; no están afiliados ni respaldados por Anthropic.</p>
           <p style="margin-bottom:12px"><strong>Tus derechos</strong></p>
-          <p style="margin-bottom:12px">Nada en estos términos limita los derechos que te da la Ley Federal de Protección al Consumidor. Para una queja puedes escribirnos o acudir a la Profeco. Aplican las leyes mexicanas.</p>
+          <p style="margin-bottom:12px">Nada en estos términos limita los derechos que te da la Ley Federal de Protección al Consumidor. Para una queja puedes llamarnos, escribirnos o acudir a la Profeco. Aplican las leyes mexicanas.</p>
         </article>
         <article id="legal-reembolsos">
           <h2 class="titulo-2 titulo-2--chico">Facturas y reembolsos</h2>
@@ -792,7 +821,7 @@
           </ul>
           <p style="margin-bottom:12px">Además, se respetan los derechos que te da la Ley Federal de Protección al Consumidor, incluida la revocación dentro de los cinco días hábiles siguientes a la entrega cuando resulte aplicable (artículo 56).</p>
           <p style="margin-bottom:12px"><strong>Cómo pedirlo</strong></p>
-          <p style="margin-bottom:12px">Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> con el correo de tu compra, la fecha y el motivo. El reembolso se hace por el mismo medio de pago.</p>
+          <p style="margin-bottom:12px">Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> o llama al <a href="tel:+525643852908">56 4385 2908</a>. Ten a la mano el correo de tu compra, la fecha y el motivo. El reembolso se hace por el mismo medio de pago.</p>
         </article>
       </div>
     </section>
@@ -807,7 +836,7 @@
         <a href="#categoria-compendios">Compendios de leyes</a>
         <a href="#categoria-ebooks">Ebooks</a>
         <a href="calculadora-de-finiquito.html">Calculadora de finiquito</a>
-        <a href="#suscripcion">Suscripción</a>
+        <a href="#pase">Pase anual</a>
       </nav>
       <nav class="pie__enlaces" aria-label="Avisos legales">
         <p class="pie__titulo">Legal</p>
@@ -815,9 +844,11 @@
         <a href="#legal-terminos">Términos y condiciones</a>
         <a href="#legal-reembolsos">Facturas y reembolsos</a>
       </nav>
-      <div>
+      <div class="pie__enlaces">
         <p class="pie__titulo">Contacto</p>
-        <p>jonathan.lopez05@icloud.com<br>La Paz, Estado de México</p>
+        <a href="tel:+525643852908">56 4385 2908</a>
+        <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>
+        <span>La Paz, Estado de México</span>
       </div>
     </div>
     <div class="contenedor pie__marca" aria-hidden="true">
@@ -858,17 +889,32 @@
 
   <template id="plantilla-renta">
     <div class="mesa">
-      <article class="hoja" aria-label="Muestra del contrato de arrendamiento">
-        <h3 class="hoja__titulo">Contrato de arrendamiento</h3>
-        <p class="hoja__folio"><span>Casa habitación, CDMX</span><strong>Núm. 001</strong></p>
-        <div class="hoja__partes">
-          <p>El Arrendador<br><b>Carmen Fernández</b></p>
-          <p>El Arrendatario<br><b>Alejandro Hernández</b></p>
-          <label class="hoja__renta">Renta mensual (cámbiala)<span><span aria-hidden="true">$</span><input class="hoja__monto" type="text" inputmode="numeric" autocomplete="off" value="12,500"></span></label>
+      <article class="hoja hoja--contrato" aria-label="Muestra del contrato de arrendamiento">
+        <div class="hoja__banda" aria-hidden="true"><svg class="hoja__medalla" viewBox="0 0 120 112"><path d="M12 56 60 16l48 40M24 48v50h72V48M52 98V70h18v28M80 60h.1"/></svg></div>
+        <header class="hoja__cabeza">
+          <h3 class="hoja__titulo">Contrato de arrendamiento de casa habitación</h3>
+          <p class="hoja__folio"><span>Ciudad de México</span><span>Contrato núm. 001</span></p>
+        </header>
+        <div class="hoja__cuerpo">
+          <table class="hoja__tabla hoja__tabla--partes">
+            <caption>Las partes</caption>
+            <thead><tr><td></td><th scope="col">El Arrendador</th><th scope="col">El Arrendatario</th></tr></thead>
+            <tbody><tr><th scope="row">Nombre</th><td><span class="dato">Carmen Fernández Montes</span></td><td><span class="dato">Alejandro Hernández Luna</span></td></tr></tbody>
+          </table>
+          <table class="hoja__tabla">
+            <caption>Renta y garantías</caption>
+            <tbody>
+              <tr><th scope="row">Renta mensual</th><td><span class="hoja__campo"><span aria-hidden="true">$</span><input class="hoja__monto" type="text" inputmode="numeric" autocomplete="off" aria-label="Renta mensual, en pesos. Cámbiala" value="14,500"><svg class="icono" aria-hidden="true"><use href="#i-firma"/></svg></span> <span class="dato hoja__letra"></span></td></tr>
+              <tr><th scope="row">Depósito</th><td><span class="dato hoja__cifra"></span>. No puede pasar de un mes de renta.</td></tr>
+              <tr><th scope="row">Aumento anual</th><td>La inflación del año anterior, como máximo</td></tr>
+            </tbody>
+          </table>
+          <p class="hoja__clausula"><strong>TERCERA. Aumento.</strong> La renta solo puede aumentar una vez al año, al cumplirse cada doce meses de contrato.</p>
+          <div class="hoja__firmas" aria-hidden="true">
+            <p>El Arrendador<svg class="hoja__rubrica" viewBox="0 -80 366 126"><path d="M6.9 -36.4Q12.2 -36.4 18.5 -38.1Q30.3 -51.6 43.6 -61Q57 -70.3 66.2 -70.3Q70.8 -70.3 70.8 -68Q70.8 -64.9 63.8 -59.1Q56.8 -53.3 45.6 -47.2Q34.4 -41.1 23.6 -37.5Q15.5 -28.1 10.5 -19.3Q5.5 -10.5 5.5 -4.8Q5.5 3.2 15.7 3.2Q21.4 3.2 28.3 -0.4Q35.2 -4 39.7 -7.5Q40.7 -8.2 41.5 -8.2Q42.2 -8.2 42.2 -7.4Q42.2 -6.9 41.8 -6.5Q37.1 -3.1 33.5 -0.9Q29.8 1.3 23.9 3.5Q18 5.6 12.6 5.6Q0 5.6 0 -4.1Q0 -15.8 16.2 -35.4Q11.4 -34.2 7 -33.9Q5.8 -34.1 5.8 -35.2Q5.8 -36.3 6.9 -36.4ZM63.1 -67.5Q57.2 -67.5 46.8 -59.7Q36.3 -51.8 26.1 -40.4Q35.4 -43.7 44.9 -49.1Q54.3 -54.4 60 -59.2Q65.7 -63.9 65.7 -66.1Q65.7 -67.5 63.1 -67.5ZM57 -4.1Q57.9 -4.1 58.5 -3.5Q59 -2.9 59 -1.8Q59 -0.7 57.5 1Q56 2.7 54.9 2.7Q53.8 2.7 53.3 2.1Q52.8 1.4 52.8 0.6Q52.8 -0.3 54.4 -2.2Q56 -4.1 57 -4.1ZM93.5 -4.2 92.6 -2.3Q92.6 -2 92.9 -2Q98 -2 104.8 -10.3Q110.4 -17.1 118.5 -29.1Q115.7 -28.9 109.4 -28.9Q103 -28.9 100.8 -29.2Q98.6 -29.5 98.5 -30.9Q98.5 -31.5 98.8 -31.6Q99.1 -31.8 105.9 -31.8Q112.7 -31.8 120.6 -32.1Q136.1 -54.7 145.8 -63.9Q129.1 -61.2 109.8 -61.2Q102.8 -61.2 93 -61.7Q92.2 -61.7 92.2 -61Q92.2 -60.8 92.4 -60Q92.4 -59.1 91.1 -59.1Q89.7 -59.1 87.6 -60.5Q85.5 -61.9 85.4 -63.4Q85.4 -66.2 89 -66.2Q106.4 -65 121.7 -65Q137 -65 149.1 -66.8Q161.1 -76.8 172.3 -76.8Q176.8 -76.8 176.8 -75.2Q176.8 -72.4 164.7 -68.4Q158.5 -66.3 150.3 -64.7Q143.1 -57.9 133.9 -44.6Q130.8 -40.3 125.6 -32.4L140.4 -33.5Q142.5 -33.5 142.5 -31.3Q142.5 -30.4 140.6 -29.6Q138.7 -28.7 136.8 -27.5Q134.9 -26.3 134.9 -24.6Q134.9 -23 133.9 -23Q129.3 -23 129.3 -24.8Q129.3 -26.8 131.8 -29.3Q131.8 -29.7 131.1 -29.7L125.2 -29.4L123.6 -29.3Q110.8 -9.6 103.6 -2.9Q96.6 3.6 91.1 3.6Q87.6 3.6 87.6 0.8Q87.6 -1.1 89.1 -3.1Q90.6 -5.1 92.1 -5.1Q93.5 -5.1 93.5 -4.2ZM168.9 -74Q161.6 -74 153.5 -67.5Q164.6 -69.5 168.3 -72Q169.7 -73 169.7 -73.5Q169.7 -74 168.9 -74ZM164.7 -16.6Q165.4 -17.1 166 -17.1Q166.6 -17.1 166.6 -16.4V-16.2Q156.2 -7.6 149.3 -3.3Q142.4 1 136.8 1Q132.3 1 132.3 -3.4Q132.3 -9.9 138.9 -16.8Q145.5 -23.6 150 -23.6Q152.5 -23.6 152.5 -20.8Q152 -15.3 136.7 -6V-5Q136.7 -1.7 140.2 -1.7Q143.6 -1.7 147.6 -4Q155.4 -8.6 162.2 -14.5ZM147.4 -20.5Q145.2 -20.5 141.8 -16.8Q138.3 -13.1 137.1 -8.4Q141.9 -11.3 145.2 -14.6Q148.5 -17.8 148.5 -19.1Q148.5 -20.5 147.4 -20.5ZM186.9 -16.6Q187.6 -17.1 188.2 -17.1Q188.8 -17.1 188.8 -16.4V-16.2Q181.3 -10.2 174 -5Q166.7 0.3 163.3 0.3Q160.8 0.3 160.8 -2.4Q160.8 -5.1 163.2 -7.8Q165.6 -10.5 168 -12.5Q170.3 -14.5 170.3 -15.2Q170.3 -15.8 169.6 -16.6Q168.8 -17.5 168.3 -17.8Q166.6 -16.1 160.9 -11.6L160.5 -13.1Q166.8 -18.1 167.8 -19.8V-20.7Q167.8 -23.2 168.3 -24.1Q168.8 -25 170.7 -26.6Q172.6 -28.2 173.3 -28.2Q174 -28.2 174.6 -27.7Q175.1 -27.2 175.1 -26.7Q175.1 -26.2 174.8 -25.6Q174.4 -24.9 174.1 -24.5Q173.7 -24 173.1 -23.4Q172.5 -22.7 172.4 -22.5Q172.2 -22.2 172.1 -21.6Q171.9 -21 171.4 -20.6Q170.9 -20.2 170.9 -19.6Q170.9 -19 171.7 -16.9Q172.5 -14.9 172.5 -13.9Q172.5 -13 168.8 -9.4Q165.1 -5.9 165.1 -3.7Q165.1 -2.5 166.2 -2.5Q167.6 -2.5 171.4 -5L172.6 -5.8Q179.1 -10.3 184.8 -14.9ZM227.5 -16.3Q206.4 1.3 201.4 1.3Q198.5 1.3 198.5 -1.1Q198.5 -3.5 200.7 -6.8Q202.8 -10.1 205 -12.7Q207.1 -15.2 207.1 -15.7Q207.1 -16.2 206.8 -16.2Q197.5 -10 195.8 -8.6Q194 -7.2 190.1 -4Q186.1 -0.8 184.9 0Q183.7 0.8 182.3 0.8Q180.9 0.8 180.9 -0.4Q180.9 -1.8 186.5 -9.2Q191.9 -16.6 191.9 -17.5Q191.9 -17.7 191.6 -17.7Q191.2 -17.7 182.9 -11.6L182.5 -13.1Q189.6 -18.8 192.1 -20.4Q194.6 -22 196.2 -22Q197.7 -22 197.7 -20.5Q197.7 -19.5 192.1 -12.3Q186.4 -5.2 186.4 -4.7Q186.4 -4.1 186.8 -4.1Q187.1 -4.1 198.2 -12.2Q209.2 -20.2 211.6 -20.2Q212.3 -20.2 213 -19.7Q213.6 -19.1 213.6 -18.6Q213.6 -17.4 208.3 -10.7Q203 -3.9 203 -3Q203 -2.1 204.3 -2.1Q205.5 -2.1 209.6 -4.8Q217.1 -9.7 223.4 -14.9L225.6 -16.7Q226.3 -17.2 226.9 -17.2Q227.5 -17.2 227.5 -16.6ZM235.8 -12Q235.2 -12 235.2 -12.4Q235.2 -12.9 235.9 -13.5Q239.2 -16.2 239.2 -18.4Q239.2 -19.8 236.7 -20Q232.2 -19.9 226 -13.5Q219.7 -7.1 219.7 -3.9Q219.7 -2.8 221 -2.8Q222.2 -2.8 224.3 -4.5Q226.2 -5.7 231.4 -10.5Q232.6 -11.7 233.7 -11.7Q235.1 -11.7 235.1 -10.4Q235.1 -9.9 234.8 -9.6Q234.5 -9.3 233.7 -8.4Q232.9 -7.4 232.3 -6.6Q230.5 -4 230.5 -3.2Q230.5 -1.2 232.1 -1.2Q234.2 -1.2 240 -5.1Q245.8 -8.9 250.6 -12.8L255.4 -16.6Q256.1 -17.1 256.7 -17.1Q257.3 -17.1 257.3 -16.4V-16.2Q249.6 -9.7 241.1 -4Q232.5 1.7 229.8 1.7Q226.6 1.7 226.6 -1.7Q226.6 -2.5 226.9 -3.2Q227.2 -3.9 227.2 -4.2Q227.2 -4.5 227 -4.6Q226.7 -4.6 223.2 -1.9Q219.6 0.8 217 0.8Q214.3 0.8 214.3 -2Q214.3 -4.8 218.1 -9.6Q221.8 -14.3 228.1 -18.2Q234.4 -22.1 240.4 -22.1Q241.8 -22.1 242.8 -21.4Q243.7 -20.7 243.7 -19.2Q243.7 -17.8 240.8 -14.9Q237.9 -12 235.8 -12ZM253.5 -31.6Q253.5 -29.9 249.6 -27.8Q245.6 -25.7 241.4 -24.2Q240.8 -24.2 240.8 -25Q240.8 -25.7 242.6 -26.3Q244.3 -26.9 246.9 -28.8Q249.4 -30.7 250.2 -31.8Q251.1 -32.9 252.3 -32.9Q253.5 -32.9 253.5 -31.6ZM296.1 -16.3Q275 1.3 270 1.3Q267.1 1.3 267.1 -1.1Q267.1 -3.5 269.2 -6.8Q271.4 -10.1 273.6 -12.7Q275.7 -15.2 275.7 -15.7Q275.7 -16.2 275.4 -16.2Q266.1 -10 264.4 -8.6Q262.6 -7.2 258.7 -4Q254.7 -0.8 253.5 0Q252.3 0.8 250.9 0.8Q249.5 0.8 249.5 -0.4Q249.5 -1.8 255.1 -9.2Q260.5 -16.6 260.5 -17.5Q260.5 -17.7 260.1 -17.7Q259.8 -17.7 251.5 -11.6L251.1 -13.1Q258.2 -18.8 260.7 -20.4Q263.2 -22 264.8 -22Q266.3 -22 266.3 -20.5Q266.3 -19.5 260.6 -12.3Q255 -5.2 255 -4.7Q255 -4.1 255.4 -4.1Q255.7 -4.1 266.8 -12.2Q277.8 -20.2 280.2 -20.2Q280.9 -20.2 281.6 -19.7Q282.2 -19.1 282.2 -18.6Q282.2 -17.4 276.9 -10.7Q271.6 -3.9 271.6 -3Q271.6 -2.1 272.9 -2.1Q274.1 -2.1 278.2 -4.8Q285.7 -9.7 292 -14.9L294.2 -16.7Q294.9 -17.2 295.5 -17.2Q296.1 -17.2 296.1 -16.6ZM301.3 -14.3 304.5 -19.2Q304.2 -19.3 303.9 -19.3Q299.7 -19.3 292.9 -12.9Q286.1 -6.5 286.1 -3.9Q286.1 -3.2 286.9 -3.2Q289.4 -3.2 294.5 -7.5Q299.6 -11.7 301.3 -14.3ZM323.6 -16.2Q302.8 0.6 298.4 0.6Q296.7 0.6 296.7 -1.4Q296.7 -3.4 298.2 -8.1Q298.2 -8.2 298 -8.2Q286.5 1.3 282.7 1.3Q280.1 1.3 280.1 -0.6Q280.1 -4.8 289.2 -12.9Q298.2 -21 303.6 -21Q304.3 -21 305.1 -20Q307.4 -23.4 330.9 -56.9Q333.4 -60 335 -60Q336.5 -60 336.5 -59Q336.5 -56.5 319.3 -35.4Q312.9 -27.4 307.6 -18.8Q302.2 -10.1 302.2 -5.6Q302.2 -3.7 303.3 -3.7Q304.6 -3.7 307.9 -6Q314.7 -10.9 319.8 -15L321.7 -16.6Q322.4 -17.1 323 -17.1Q323.6 -17.1 323.6 -16.4ZM347.4 -16.6Q348.1 -17.1 348.7 -17.1Q349.3 -17.1 349.3 -16.4V-16.2Q338.9 -7.6 332 -3.3Q325.1 1 319.5 1Q315 1 315 -3.4Q315 -9.9 321.6 -16.8Q328.2 -23.6 332.7 -23.6Q335.2 -23.6 335.2 -20.8Q334.7 -15.3 319.4 -6V-5Q319.4 -1.7 322.9 -1.7Q326.3 -1.7 330.3 -4Q338.1 -8.6 344.9 -14.5ZM330.1 -20.5Q327.9 -20.5 324.4 -16.8Q321 -13.1 319.8 -8.4Q324.6 -11.3 327.9 -14.6Q331.2 -17.8 331.2 -19.1Q331.2 -20.5 330.1 -20.5ZM321.7 39.2Q324.1 39.2 329.7 33.6Q335.3 28 340.4 20.1Q345.5 12.1 346.2 6.6Q335.9 13.3 328.2 21.8Q320.6 30.2 320.6 37.7Q320.6 39.2 321.7 39.2ZM357.2 0.6Q353.9 1.8 349.5 4.6V5.1Q349.5 11.1 343.3 20.1Q337.1 29.1 329.9 35.5Q322.6 41.8 319.2 41.8Q316.6 41.8 316.6 38.9Q316.6 34.7 319.5 29.8Q322.3 24.8 326.9 20.2Q335.9 10.9 346.4 4.3Q345.9 -0.9 339.7 -1.3Q338.2 -1.3 338.2 -2.2Q338.2 -2.5 339.6 -3.4Q341 -4.2 344.1 -6.1Q347.2 -8 351.8 -11.9Q356.4 -15.9 356.4 -18.2Q356.4 -19.3 355.4 -19.3Q353.1 -19.3 346.6 -14.1L343.5 -11.6L343.1 -13.1Q344.3 -14 345.8 -15.2Q354.8 -22.6 359.2 -22.6Q361.9 -22.6 361.9 -19.7Q361.9 -13.8 343.7 -3.7Q342.9 -3.3 342.9 -2.9Q342.9 -2.5 343.1 -2.5Q348.1 -1.2 349.2 2.6Q351.5 1.2 354.1 -0Q356.8 -1.3 357.6 -1.3Q358.4 -1.3 358.4 -0.6Q358.4 0.1 357.2 0.6Z"/></svg></p>
+            <p>El Arrendatario<svg class="hoja__rubrica hoja__rubrica--viva" viewBox="-12 -80 160 126"><path d="M13.3 -27.4Q13.3 -24.9 22.4 -22.6Q27.6 -21.4 35 -20.6Q25.7 -28.9 16.6 -28.9Q13.3 -28.9 13.3 -27.4ZM52.9 -0.7Q55 -0.7 63.3 -17.2Q52.1 -17 49.4 -17Q46.6 -17 41.6 -17.2Q47.5 -10.1 51.2 -2.1Q51.8 -0.7 52.9 -0.7ZM84.2 -68.4Q80.9 -68.4 75.4 -61.4Q69.9 -54.3 60.9 -41.4Q51.8 -28.5 44 -20Q51 -19.8 56.2 -19.8Q61.5 -19.8 64.7 -20Q71.8 -34 78.6 -49.6Q85.3 -65.2 85.3 -67.5Q85.3 -68.4 84.2 -68.4ZM70.1 -20.2 90.9 -21.7Q91.7 -21.7 91.7 -20.9Q91.7 -20.1 90.3 -19.2Q89 -18.3 85.1 -18Q81.2 -17.7 68.6 -17.4Q58.4 2.5 54.2 2.5Q51.4 2.5 50.2 0Q45.8 -8.9 39.9 -15.6L37 -12.8Q22.2 1 2.5 1Q-2.5 1 -6.2 0.2Q-10 -0.5 -10 -1.8Q-10 -2.7 -8.9 -2.7Q-8.2 -2.7 -7.2 -2.3Q-4.2 -1.1 4.1 -1.1Q19 -1.1 32.3 -12.8Q37.1 -17.3 37.2 -17.4Q27.8 -18.1 21.4 -19.9Q10 -23.1 10 -27.5Q10 -29 11.7 -30Q13.3 -31 16 -31Q27.9 -31 38.6 -20.3Q39.5 -20.3 39.9 -20.2Q48.8 -29.8 61.6 -47.4Q66.1 -53.5 70.6 -59.2Q80 -71 86 -71Q89.9 -71 89.9 -67.6Q89.9 -65.3 83.5 -49.6Q77 -34 70.1 -20.2ZM115.3 -16.6Q116 -17.1 116.6 -17.1Q117.2 -17.1 117.2 -16.4V-16.2Q106.8 -7.6 101.4 -4.2Q94.4 1.1 89.6 1.1Q85.4 1.1 85.4 -3.9Q85.4 -10.6 94.1 -23.8Q102.7 -36.9 113.5 -47.4Q124.3 -57.9 129.8 -57.9Q132.3 -57.9 132.3 -55.7Q132.3 -50.2 119.2 -37.6Q106 -24.9 93.3 -16Q89.6 -8.9 89.6 -5.2Q89.6 -1.5 92.2 -1.5Q94.8 -1.5 99 -4.5Q106.1 -8.7 112.8 -14.5ZM127.3 -54.7Q123.1 -54.7 112.4 -42.6Q101.7 -30.5 94.7 -18.4Q106.2 -26.6 117.2 -38.5Q128.2 -50.3 128.2 -53.8Q128.2 -54.7 127.3 -54.7Z"/><path class="hoja__trazo" d="M99-3C110 2 124-4 138-18"/></svg><img class="hoja__pluma" src="images/pluma.webp" alt="" width="900" height="690"></p>
+          </div>
         </div>
-        <p class="hoja__clausula"><strong>Renta mensual.</strong> <mark class="hoja__cifra"></mark> (<mark class="hoja__letra"></mark>).</p>
-        <p><strong>TERCERA. Aumento.</strong> La renta solo puede aumentar una vez al año, al cumplirse cada doce meses de contrato. El aumento no será mayor a la inflación del año anterior.</p>
-        <div class="hoja__firmas"><p>El Arrendador</p><p>El Arrendatario</p></div>
       </article>
     </div>
   </template>
@@ -883,7 +929,10 @@
     </fieldset>
     <div class="mesa">
       <article class="hoja" aria-label="Muestra del contrato de página web">
-        <h3 class="hoja__titulo">Contrato de desarrollo de página web</h3>
+        <header class="hoja__cabeza">
+          <h3 class="hoja__titulo">Contrato de desarrollo de página web</h3>
+          <p class="hoja__folio">CDMX y Estado de México</p>
+        </header>
         <p><strong>Carátula.</strong> Precio total: <mark>$18,000.00 (dieciocho mil pesos 00/100 M.N.)</mark>, <mark>más IVA</mark>. Rondas de cambios: <mark>2</mark>.</p>
         <p><strong>TERCERA. Cambios y aceptación.</strong> El precio incluye las rondas de cambios de la carátula. Una ronda es una sola lista de ajustes dentro del alcance del Anexo A.</p>
         <p data-codigo="cliente"><strong>QUINTA. Opción A.</strong> La página es una obra por encargo y remunerada, en términos del artículo 83 de la Ley Federal del Derecho de Autor. Los derechos patrimoniales sobre el código, el diseño y los demás materiales que el Desarrollador cree para este proyecto corresponden al Cliente, en exclusiva y para todo el mundo, a partir del pago total.</p>
@@ -893,10 +942,10 @@
     <p class="hoja__nota">Tu archivo trae las dos opciones y ustedes marcan una. Lo que va en amarillo es lo que tú llenas.</p>
   </template>
 
-  <script src="js/datos.js?v=20261231" defer></script>
-  <script src="js/utilidades.js?v=20261231" defer></script>
-  <script src="js/app.js?v=20261231" defer></script>
-  <script src="js/efectos.js?v=20261231" defer></script>
+  <script src="js/datos.js?v=20270101" defer></script>
+  <script src="js/utilidades.js?v=20270101" defer></script>
+  <script src="js/app.js?v=20270101" defer></script>
+  <script src="js/efectos.js?v=20270101" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54f48605f6f748f58bffc34a0dd0687d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

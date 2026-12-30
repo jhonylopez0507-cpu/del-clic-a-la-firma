@@ -8,19 +8,20 @@
 
 Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks y compendios de leyes en PDF, y contratos en Word listos para llenar. También tiene una calculadora de finiquito gratis.
 
-Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su guía, y diecinueve contratos, convenios, cartas y avisos. De estos últimos, nueve sirven en todo México y diez traen una versión para la Ciudad de México y otra para el Estado de México. Las cuatro cartas son gratis. El cobro y la entrega se hacen en Payhip, con Mercado Pago. La suscripción y lo que todavía no tiene enlace de Payhip aparecen como "Próximamente".
+Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su guía, y diecinueve contratos, convenios, cartas y avisos. De estos últimos, nueve sirven en todo México y diez traen una versión para la Ciudad de México y otra para el Estado de México. Las cuatro cartas son gratis. El pase anual incluye todos los contratos y compendios, con sus versiones nuevas durante un año, en un solo pago. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo que todavía no tiene enlace de Payhip aparece como "Próximamente".
 
 ## Qué encontrarás aquí
 
 - Inicio con un librero en 3D de 32 tomos: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
 - Títulos que suben, portadas que se inclinan y un panel de contratos que avanza a distinta velocidad.
 - Calculadora de finiquito y liquidación 2027: diez formas de terminar un trabajo, cada concepto con su operación y su artículo, el impuesto aproximado, las fechas límite para el calendario y una hoja lista para imprimir.
-- Categorías, productos destacados y una muestra de contrato que se llena sola.
+- Categorías, productos destacados y una muestra del contrato de arrendamiento: al cambiar la renta se escriben la cantidad en letra y el depósito, y la firma se dibuja sola.
+- Pase anual: sus condiciones en una hoja, el precio de cada archivo contra el del pase, un ejemplo de hoja de cambios y preguntas.
 - Tienda con filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
 - Buscador que no distingue acentos ni plurales, reconoce otras palabras ("alquiler", "coche", "despido") y pone primero lo que lleva la palabra en el título.
 - Página de cada producto, con su índice o sus cláusulas de muestra y otros archivos relacionados. Los libros tienen un botón para leer una muestra gratis. Los contratos enseñan cuatro páginas por dentro, la ley en que se basan y lo que se descarga.
 - Botón "Comprar ahora" que lleva al pago seguro con tarjeta en Payhip.
-- Botón "Avísame" en la suscripción y en lo que todavía no sale: abre un correo ya escrito.
+- Botón "Avísame" en lo que todavía no sale: abre un correo ya escrito.
 - Favoritos, página del autor, nosotros y avisos legales.
 
 ```
@@ -31,7 +32,7 @@ Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su gu�
 ├── css/efectos.css     Estilos del librero, los paneles y el pie
 ├── css/calculadora.css Estilos de la calculadora y de su versión impresa
 ├── js/datos.js         Catálogo: aquí se agregan o cambian productos
-├── js/utilidades.js    Pesos, fechas, cantidad en letra y validaciones
+├── js/utilidades.js    Pesos, cantidad en letra y validaciones
 ├── js/app.js           Estado, pantallas, acciones y eventos
 ├── js/efectos.js       Librero giratorio y movimiento
 ├── js/finiquito.js     Las cuentas: salarios mínimos, UMA, impuesto y fórmulas
@@ -53,6 +54,8 @@ Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su gu�
 
 ![Tienda](screenshots/tienda.png)
 
+![Pase anual](screenshots/pase.png)
+
 ![Calculadora de finiquito](screenshots/calculadora.png)
 
 ![Inicio en celular](screenshots/celular.png)
@@ -61,6 +64,7 @@ Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su gu�
 
 - HTML semántico, con etiquetas `<template>` para las piezas que se repiten.
 - CSS con variables, Grid, Flexbox y media queries. Nombres de clase estilo BEM.
+- La hoja de muestra usa `@container`: cambia según el espacio que tiene, no según la pantalla, y sus cuatro esquineros salen de una sola imagen con `border-image`.
 - JavaScript sin librerías ni compilación.
 - Librero en 3D hecho con `perspective` y `rotateY` de CSS. JavaScript calcula el lugar y el giro de cada tomo, y acomoda sus tres caras por separado para que también se vea completo en Safari.
 - Las portadas del librero se cargan conforme se acercan, para no gastar datos de más.
@@ -89,6 +93,8 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 2. En `js/datos.js`, busca el producto y borra la línea `enPreparacion: true,`.
 3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
 4. En `busca` pon otras palabras con que la gente lo puede buscar, y en `relacionados`, los `id` de cinco productos parecidos.
+
+**Poner a la venta el pase anual:** crea el pase en Payhip como "Bundle", con un solo pago. Copia su enlace y pégalo en `js/datos.js`, en `PASE`, entre las comillas de `enlacePago`. Ahí mismo está su precio, que debe ser igual al de Payhip. Lo que incluye y la suma por separado se calculan solos.
 
 **Regalar un producto:** en `js/datos.js` escribe `precio: 0,`. Sale como "Gratis" y su botón dice "Descargar gratis". En Payhip, el precio también va en 0.
 

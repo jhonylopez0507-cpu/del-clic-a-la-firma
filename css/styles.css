@@ -1121,14 +1121,10 @@ aside.panel {
   font-size: 19px;
 }
 
-.anuncio__precio {
+.anuncio__precio strong {
+  margin-right: 6px;
   font: 700 40px / 1.1 var(--serif);
   color: var(--oro);
-}
-
-.anuncio__precio span {
-  font: 400 19px var(--sans);
-  color: var(--crema);
 }
 
 .anuncio__portadas {
@@ -1214,11 +1210,25 @@ aside.panel {
   }
 }
 
-/* Hoja de muestra sobre la mesa */
+/* Hoja de muestra sobre la mesa: piel azul cosida en oro, como en las portadas de los contratos */
 .mesa {
-  padding: clamp(26px, 5vw, 64px) 16px;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(26px, 4vw, 54px) clamp(17px, 3vw, 40px);
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 90% at 82% 0, rgba(150, 180, 240, 0.3), rgba(20, 33, 61, 0) 58%),
+    linear-gradient(200deg, rgba(3, 7, 18, 0) 45%, rgba(3, 7, 18, 0.5)),
+    var(--noche) url("../images/mesa.webp") 0 0 / 400px;
+}
+
+.mesa::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(217, 178, 95, 0.72);
   border-radius: 6px;
-  background: #6b4226 url("../images/mesa.webp") 50% 50% / cover;
 }
 
 /* En los compendios van dos hojas: la guía y las leyes */
@@ -1232,105 +1242,355 @@ aside.panel {
     grid-template-columns: repeat(2, minmax(0, 560px));
     justify-content: center;
     align-items: start;
-    padding-inline: clamp(16px, 4vw, 56px);
+    gap: clamp(26px, 3vw, 44px);
   }
 }
 
 .hoja {
+  --orilla: 18px;
+  --esquina: 58px;
+  position: relative;
   width: 100%;
   max-width: 640px;
   margin-inline: auto;
-  padding: clamp(22px, 3.4vw, 46px);
-  background: var(--hoja);
-  box-shadow: 0 2px 3px rgba(30, 12, 4, 0.35), 0 24px 40px -10px rgba(30, 12, 4, 0.6);
-  font-size: 18px;
-  line-height: 1.62;
+  padding: 0 var(--orilla) calc(var(--orilla) + 8px);
+  background: linear-gradient(200deg, #fff 30%, #f3f5f9);
+  box-shadow: 0 2px 4px rgba(2, 6, 16, 0.5), -4px 14px 26px rgba(2, 6, 16, 0.6);
+  color: #222a37;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Los cuatro esquineros salen de una sola imagen */
+.hoja::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--esquina) * -0.127);
+  border: var(--esquina) solid transparent;
+  border-image: url("../images/esquinas.webp") 220 / var(--esquina);
+  pointer-events: none;
+}
+
+.hoja__cabeza {
+  margin: 0 calc(var(--orilla) * -1) 20px;
+  padding: 22px 16% 15px calc(var(--orilla) + 4px);
+  border-bottom: 3px solid #c99f4c;
+  background:
+    linear-gradient(90deg, var(--noche) 46%, rgba(20, 33, 61, 0) 92%),
+    var(--noche) url("../images/remate.webp") calc(100% + 84px) 50% / auto 100% no-repeat;
+  color: #fff;
+}
+
+.hoja__titulo {
+  font: 700 19px / 1.25 var(--serif);
+  text-wrap: balance;
+}
+
+.hoja__folio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #d9dfee;
 }
 
 .hoja > p + p {
   margin-top: 16px;
 }
 
-.hoja__titulo {
-  margin: 0 0 18px;
-  font: 700 clamp(22px, 2.5vw, 31px) / 1.2 var(--serif);
+.hoja mark,
+.dato {
+  color: #1d3f94;
+  font-family: inherit;
+  font-weight: 600;
 }
 
-.hoja__folio {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 20px;
-  margin-bottom: 20px;
+.hoja mark,
+.hoja__campo {
+  background: #fff0ad;
 }
 
-.hoja__folio strong {
-  font: 700 20px / 1.4 var(--serif);
-  color: var(--rojo);
+.hoja__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 2px solid var(--noche);
+  font-size: 15.5px;
+  line-height: 1.4;
+  text-align: left;
 }
 
-.hoja__partes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--borde-fuerte);
-  border: 1px solid var(--borde-fuerte);
+.hoja__tabla + .hoja__tabla {
+  margin-top: 20px;
 }
 
-.hoja__partes p {
-  margin: 0;
-  padding: 9px 12px;
-  background: var(--hoja);
-  font-size: 16px;
-  line-height: 1.35;
+.hoja__tabla caption {
+  padding: 0 0 8px 12px;
+  background: linear-gradient(#c99f4c, #c99f4c) 0 0.1em / 4px 1.2em no-repeat;
+  font-weight: 800;
+  text-align: left;
 }
 
-.hoja__partes b {
-  font: 700 18px / 1.3 var(--maquina);
+.hoja__tabla th,
+.hoja__tabla td {
+  padding: 7px 9px;
+  vertical-align: top;
 }
 
-.hoja__renta {
-  grid-column: 1 / -1;
-  padding: 9px 12px 10px;
-  background: var(--marca);
-  font-size: 16px;
+.hoja__tabla thead {
+  background: var(--noche);
+  color: #fff;
+}
+
+.hoja__tabla tbody tr + tr {
+  border-top: 1px solid #dce3ee;
+}
+
+.hoja__tabla tbody th {
+  width: 27%;
+  background: #eff3fa;
+}
+
+.hoja__letra {
+  display: block;
+  margin-top: 4px;
+}
+
+/* Lo amarillo es lo que se llena, igual que en el archivo de Word */
+.hoja__campo {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  margin-right: 4px;
+  padding: 0 8px;
+  border-bottom: 2px solid #c99f4c;
+  color: #1d3f94;
+  font-size: 21px;
   font-weight: 700;
 }
 
-.hoja__renta > span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font: 700 26px / 1.2 var(--maquina);
+.hoja__campo .icono {
+  width: 18px;
+  height: 18px;
+  color: #94681a;
 }
 
 .hoja__monto {
-  width: 100%;
+  width: 5.6em;
   min-width: 0;
-  min-height: 46px;
+  min-height: 44px;
   padding: 0;
   border: 0;
-  border-bottom: 2px dashed var(--rojo);
   background: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .hoja .hoja__clausula {
-  min-height: 4.9em;
   margin-top: 20px;
 }
 
 .hoja__firmas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 40px;
-  text-align: center;
-  font-size: 16px;
+  gap: 20px;
+  margin: 22px 0 26px;
+  font-size: 15.5px;
+  color: #56627a;
 }
 
 .hoja__firmas p {
-  padding-top: 8px;
-  border-top: 1.5px solid var(--tinta);
+  --rubrica: 37px;
+  position: relative;
+  height: 90px;
+  border-bottom: 1.5px solid var(--noche);
+}
+
+/* Las rúbricas son inventadas. --rubrica es el alto de la letra */
+.hoja__rubrica {
+  position: absolute;
+  bottom: calc(var(--rubrica) * -0.3);
+  left: 6px;
+  width: calc(var(--rubrica) * 3.66);
+  height: auto;
+  overflow: visible;
+  fill: #1d3f94;
+  stroke: #1d3f94;
+  stroke-width: 0.8;
+}
+
+.hoja__rubrica--viva {
+  width: calc(var(--rubrica) * 1.6);
+}
+
+.hoja__trazo {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* La punta de la pluma va donde termina el trazo */
+.hoja__pluma {
+  --largo: calc(var(--rubrica) * 6.6);
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--rubrica) * 0.34 - var(--largo) * 0.7291);
+  left: calc(6px + var(--rubrica) * 1.5 - var(--largo) * 0.0334);
+  width: var(--largo);
+  max-width: none;
+}
+
+.hoja__banda {
+  display: none;
+}
+
+/* En celular, la tabla de las partes no necesita su primera columna */
+@container (max-width: 400px) {
+  .hoja__tabla--partes :is(td, th):first-child {
+    display: none;
+  }
+
+  .hoja__tabla--partes :is(thead th, td:last-child) {
+    display: table-cell;
+    width: 50%;
+  }
+
+  .hoja__tabla tbody th {
+    padding-inline: 7px;
+  }
+
+  .hoja__campo {
+    padding-inline: 6px;
+    font-size: 19px;
+  }
+
+  .hoja__monto {
+    width: 4.9em;
+  }
+
+  .hoja__firmas p {
+    --rubrica: 30px;
+    height: 78px;
+  }
+}
+
+@container (min-width: 520px) {
+  .hoja {
+    --orilla: 34px;
+    --esquina: 88px;
+  }
+
+  .hoja__cabeza {
+    padding: 28px 24% 19px calc(var(--orilla) + 4px);
+    background: var(--noche) url("../images/remate.webp") 100% 50% / auto 100% no-repeat;
+  }
+
+  .hoja__titulo {
+    font-size: 24px;
+  }
+
+  .hoja__folio,
+  .hoja__tabla,
+  .hoja__firmas {
+    font-size: 16px;
+  }
+
+  .hoja__firmas {
+    gap: 30px;
+  }
+
+  .hoja__firmas p {
+    --rubrica: 50px;
+    height: 106px;
+  }
+}
+
+/* Con espacio, la hoja lleva la banda azul de las portadas */
+@container (min-width: 820px) {
+  .hoja--contrato {
+    --orilla: 50px;
+    --esquina: 112px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    max-width: 1000px;
+    padding: 0;
+  }
+
+  .hoja--contrato .hoja__banda {
+    display: grid;
+    grid-row: 1 / span 2;
+    justify-items: center;
+    align-content: start;
+    padding-top: 62px;
+    border-right: 5px solid var(--noche);
+    background: var(--noche) url("../images/banda.webp") 50% 100% / 100% auto no-repeat;
+    box-shadow: inset -2.5px 0 0 #d9b25f;
+  }
+
+  .hoja__medalla {
+    width: 104px;
+    height: 104px;
+    padding: 26px;
+    border: 1.5px solid #d9b25f;
+    border-radius: 50%;
+    outline: 1px solid rgba(217, 178, 95, 0.6);
+    outline-offset: 5px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hoja--contrato .hoja__cabeza {
+    margin: 0;
+    padding: 44px var(--orilla) 0;
+    border: 0;
+    background: none;
+    color: var(--noche);
+  }
+
+  .hoja--contrato .hoja__titulo {
+    font-size: 34px;
+  }
+
+  .hoja--contrato .hoja__titulo::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 5px;
+    margin: 14px 0 12px;
+    background: linear-gradient(90deg, #b98a2f, #dcb45e 60%, #b98a2f);
+  }
+
+  .hoja--contrato .hoja__folio {
+    justify-content: space-between;
+    font-size: 17px;
+    color: #56627a;
+  }
+
+  .hoja__cuerpo {
+    padding: 20px var(--orilla) 40px;
+  }
+
+  .hoja__tabla tbody th {
+    width: 22%;
+  }
+
+  .hoja__letra {
+    display: inline;
+  }
+
+  .hoja__firmas {
+    gap: 40px;
+  }
+
+  .hoja__firmas p {
+    --rubrica: 58px;
+    height: 112px;
+  }
 }
 
 .hoja [data-codigo] {
@@ -1342,26 +1602,23 @@ aside.panel {
   margin: 16px auto 0;
 }
 
-.hoja__indice {
+.hoja__indice,
+.hoja__leyes {
   list-style: none;
 }
 
 .hoja__indice li {
   display: flex;
-  gap: 18px;
-  padding: 11px 0;
-  border-top: 1px solid var(--borde);
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dce3ee;
 }
 
 .hoja__indice b {
   flex: none;
-  min-width: 1.2em;
-  font: 700 20px / 1.5 var(--serif);
-  color: var(--rojo);
-}
-
-.hoja__leyes {
-  list-style: none;
+  min-width: 1.4em;
+  font: 700 19px / 1.45 var(--serif);
+  color: #94681a;
 }
 
 .hoja__leyes li {
@@ -1370,7 +1627,7 @@ aside.panel {
   justify-content: space-between;
   gap: 14px;
   padding: 9px 0;
-  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid #dce3ee;
   line-height: 1.4;
 }
 
@@ -1379,19 +1636,18 @@ aside.panel {
   flex: none;
   place-items: center;
   width: 92px;
-  height: 44px;
-  border-radius: 0 5px 5px 0;
-  background: #5e1a20;
-  color: #f3dc9b;
-  font: 700 15px / 1 var(--maquina);
+  height: 40px;
+  border-radius: 3px;
+  background: var(--noche);
+  color: #f2d48c;
+  font: 700 15px / 1 var(--sans);
 }
 
 .hoja__aviso {
-  margin-top: 28px;
   padding-top: 14px;
-  border-top: 1px solid var(--borde);
+  border-top: 1px solid #dce3ee;
   font-size: 16px;
-  color: var(--tinta-suave);
+  color: #56627a;
 }
 
 .selector {
@@ -1477,6 +1733,10 @@ aside.panel {
   margin-top: 12px;
   font-size: 19px;
   line-height: 1.5;
+}
+
+.catalogo__pase {
+  margin-bottom: 18px;
 }
 
 .catalogo {
@@ -1990,79 +2250,210 @@ aside.panel {
   color: var(--oro);
 }
 
-/* Suscripción y biblioteca */
-.suscripcion {
+/* Pase anual */
+.pase {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 36px clamp(32px, 4.5vw, 72px);
 }
 
-.suscripcion .modo-prueba {
-  margin-bottom: 14px;
+.pase__texto {
+  max-width: 35em;
+  font-size: 18px;
 }
 
-.plan {
-  max-width: 480px;
-  padding: 22px;
+.pase__precio {
+  margin-block: 20px 6px;
+  font-size: 19px;
 }
 
-.plan__precio {
-  margin-bottom: 12px;
-  font: 700 clamp(29px, 9.2vw, 42px) / 1.1 var(--serif);
+.pase__precio strong {
+  margin-right: 6px;
+  font: 700 clamp(44px, 5vw, 58px) / 1 var(--serif);
+  letter-spacing: -0.02em;
 }
 
-.plan__precio span {
-  font: 400 19px var(--sans);
+.pase__texto .botones {
+  margin-top: 20px;
 }
 
-.plan .casilla {
-  align-items: flex-start;
-  margin-block: 16px;
+.pase__texto .boton,
+.cuentas .boton {
+  min-height: 54px;
+  padding-inline: 28px;
 }
 
-#plan-activo p {
-  margin-block: 16px;
+/* Las portadas en fila. js/efectos.js las recorre de punta a punta al bajar la página */
+.estante {
+  overflow: hidden;
+  padding-block: 4px 22px;
 }
 
-#plan-proximamente .boton {
-  margin-top: 18px;
+.estante__fila {
+  display: flex;
+  width: max-content;
+  padding-inline: calc(max(0px, 50vw - 620px) + var(--margen)); /* empieza donde empieza el texto */
+}
+
+.estante__fila img {
+  width: clamp(102px, 12.4vw, 172px);
+  filter: drop-shadow(-5px 9px 9px rgba(60, 30, 12, 0.36));
+}
+
+.estante__fila img + img {
+  margin-left: clamp(-46px, -3.4vw, -24px);
+}
+
+/* La cuenta: cada archivo con su precio y, al final, la suma contra el pase */
+.cuentas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px clamp(28px, 4vw, 60px);
+}
+
+.cuentas h3 {
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--noche);
+  font: 700 19px / 1.35 var(--serif);
+}
+
+.cuentas ul {
+  list-style: none;
+}
+
+.cuentas li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--borde);
+  line-height: 1.35;
+}
+
+.cuentas li a {
+  flex: 1;
+  padding-block: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cuentas li a:hover {
+  text-decoration: underline;
+}
+
+.cuentas li span,
+.cuentas__suma dd {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cuentas__suma {
+  margin: 28px 0 18px;
+  padding: 8px 20px;
+  border-bottom: 3px solid #c99f4c;
+  background: var(--noche);
+  color: #fff;
+}
+
+.cuentas__suma div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 11px;
+}
+
+.cuentas__suma div + div {
+  border-top: 1px solid rgba(217, 178, 95, 0.5);
+}
+
+.cuentas__suma dd {
+  margin: 0;
+  font-size: 19px;
+}
+
+.cuentas__suma div:last-child dd {
+  font: 700 34px / 1 var(--serif);
+  color: #f2d48c;
+}
+
+.cuentas .boton {
+  width: 100%;
+}
+
+.pase__pasos {
+  max-width: 34em;
+  margin-top: 22px;
+  list-style: none;
+  counter-reset: paso;
+  font-size: 18px;
+}
+
+.pase__pasos li {
+  position: relative;
+  padding: 14px 0 14px 48px;
+  border-top: 1px solid var(--borde-fuerte);
+  counter-increment: paso;
+}
+
+.pase__pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  font: 700 26px / 1.4 var(--serif);
+  color: #94681a;
+}
+
+.pase__pasos strong {
+  display: block;
+}
+
+.pase__cambio {
+  align-items: center;
 }
 
 .cambio {
+  --orilla: 24px;
   overflow: hidden;
-  background: var(--hoja);
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  box-shadow: 0 22px 36px -22px rgba(60, 30, 12, 0.5);
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(20, 33, 61, 0.2), 0 24px 40px -18px rgba(20, 33, 61, 0.55);
+  color: #222a37;
 }
 
-.cambio__cabeza {
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--borde);
+.cambio .cambio__cabeza {
+  margin: 0 0 18px;
 }
 
-.cambio__texto {
-  padding: 16px 0 6px;
-  font: 400 17px / 1.5 var(--maquina);
+.cambio__clausula {
+  padding: 0 var(--orilla) 12px;
 }
 
-.cambio__texto p {
-  padding: 4px 22px;
+.cambio__antes,
+.cambio__ahora {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px var(--orilla);
 }
 
-.cambio__texto .cambio__antes {
-  padding-block: 9px;
-  background: #f6d9cf;
+.cambio__antes {
+  background: #fbe4dd;
 }
 
-.cambio__texto .cambio__ahora {
-  padding-block: 9px;
-  background: #d9ead3;
+.cambio__ahora {
+  background: #dff0dc;
+  font-weight: 600;
+}
+
+.cambio__antes b,
+.cambio__ahora b {
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .cambio__motivo {
-  padding: 14px 22px 20px;
+  padding: 16px var(--orilla) 24px;
 }
 
 .comparativa {
@@ -2088,32 +2479,6 @@ aside.panel {
 
 .comparativa thead td {
   border-bottom: 1.5px solid var(--boton);
-}
-
-.novedad {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  margin-bottom: 36px;
-  padding: 22px;
-  background: var(--marca);
-  border: 1px solid #d9c5b0;
-  border-radius: 6px;
-}
-
-.novedad__aviso {
-  margin-bottom: 4px;
-  color: var(--rojo);
-  font-weight: 700;
-}
-
-.biblioteca__listas {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  min-width: 0;
 }
 
 .legal article {
@@ -2247,9 +2612,13 @@ aside.panel {
 
   .anuncio__contenido,
   .nosotros,
-  .suscripcion,
+  .pase,
   .franja__columnas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cuentas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .catalogo {

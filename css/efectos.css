@@ -96,6 +96,51 @@
   transition-delay: 0.4s;
 }
 
+/* El contrato del inicio se firma solo la primera vez que se ve. La pluma avanza igual que el trazo */
+.por-firmar .hoja__rubrica--viva {
+  clip-path: inset(-40% 100% -40% -10%);
+}
+
+.por-firmar .hoja__pluma {
+  transform: translateX(calc(var(--rubrica) * -1.5));
+}
+
+.por-firmar.se-ve .hoja__rubrica--viva {
+  clip-path: inset(-40% -10% -40% -10%);
+  transition: clip-path 1.5s 0.7s linear;
+}
+
+.por-firmar.se-ve .hoja__pluma {
+  transform: none;
+  animation: firma-pluma 1.5s 0.7s linear backwards;
+}
+
+@keyframes firma-pluma {
+  0% {
+    transform: translate(calc(var(--rubrica) * -1.5), 0);
+  }
+
+  30% {
+    transform: translate(calc(var(--rubrica) * -1.05), calc(var(--rubrica) * -0.5));
+  }
+
+  44% {
+    transform: translate(calc(var(--rubrica) * -0.84), calc(var(--rubrica) * 0.14));
+  }
+
+  62% {
+    transform: translate(calc(var(--rubrica) * -0.57), calc(var(--rubrica) * -0.46));
+  }
+
+  84% {
+    transform: translate(calc(var(--rubrica) * -0.24), calc(var(--rubrica) * 0.16));
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
 /* Cada pantalla entra con suavidad */
 .con-efectos .vista {
   animation: vista-entra 0.45s ease-out;

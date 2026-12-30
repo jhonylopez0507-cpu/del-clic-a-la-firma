@@ -44,21 +44,6 @@ function cantidadEnLetra(numero) {
   return partes.join(' ') + de + moneda + ' 00/100 M.N.';
 }
 
-// Suma un mes sin saltarse febrero: 31 de enero -> 28 de febrero
-function sumarUnMes(fecha) {
-  const resultado = new Date(fecha);
-  const dia = resultado.getDate();
-  resultado.setDate(1);
-  resultado.setMonth(resultado.getMonth() + 1);
-  const ultimoDia = new Date(resultado.getFullYear(), resultado.getMonth() + 1, 0).getDate();
-  resultado.setDate(Math.min(dia, ultimoDia));
-  return resultado;
-}
-
-function fechaLarga(fecha) {
-  return fecha.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
 // RFC de persona física (4 letras) o moral (3 letras)
 function esRfcValido(rfc) {
   return /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(rfc);
