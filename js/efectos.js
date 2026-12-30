@@ -101,14 +101,16 @@
     conductores: { alto: 20.4, grueso: 1.8, color: '#f06a1d' },
     ianegocio: { alto: 21, grueso: 2.1, color: '#0b6e72' },
     segunda: { alto: 21.6, grueso: 2.1, color: '#1f36c7' },
+    pension: { alto: 20.9, grueso: 1.9, color: '#dff1f9' },
   };
   const CONTRATO = { alto: 21.4, grueso: 1.45, color: '#14213d' }; // portadocumentos de piel azul
 
   // El orden en el librero. Entre libro y libro van uno o más contratos
   const ORDEN = [
-    'claude', 'renta', 'rentas', 'laboral', 'prestamo', 'finiquito', 'auto', 'ianegocio', 'socios', 'terminos',
-    'primera', 'web', 'trabajo', 'hogar', 'conductores', 'rentaauto', 'abogados', 'servicios', 'digital',
-    'privacidad', 'freelance', 'nda', 'segunda', 'cesion', 'local', 'obra', 'civil', 'promesa',
+    'claude', 'renta', 'rentas', 'laboral', 'prestamo', 'finiquito', 'cartas', 'pension', 'kit', 'ianegocio',
+    'socios', 'terminos', 'primera', 'web', 'trabajo', 'hogar', 'auto', 'conductores', 'rentaauto', 'abogados',
+    'servicios', 'digital', 'privacidad', 'freelance', 'nda', 'segunda', 'cesion', 'local', 'obra', 'civil',
+    'promesa', 'exclusiva',
   ];
 
   const ABIERTO = 17; // grados del tomo que está de frente (de lomo son 90)
@@ -294,7 +296,7 @@
       const precio = crear('p', 'librero__precio', precioDe(producto));
       compra.classList.toggle('librero__compra--pronto', !producto.enlacePago);
       compra.replaceChildren(precio, producto.enlacePago
-        ? crearEnlacePago(producto, { clase: 'boton boton--chico', texto: 'Comprar', etiqueta: `Comprar: ${producto.titulo}` })
+        ? crearEnlacePago(producto, { clase: 'boton boton--chico' })
         : crearAviso(producto, 'boton boton--borde boton--chico'));
     }
 

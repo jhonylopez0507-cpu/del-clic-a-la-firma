@@ -10,3 +10,4 @@ node_modules/
 # Archivos que se venden: nunca en un repositorio público
 *.pdf
 *.docx
+*.xlsx

@@ -1,0 +1,847 @@
+/* =========================================================
+   Del Clic a la Firma · calculadora de finiquito
+   Se usa junto con styles.css y efectos.css.
+   1. Página y formulario
+   2. La carpeta y la hoja del cálculo
+   3. Lo que sigue: fechas, mensaje y libro
+   4. Explicaciones
+   5. Pantallas grandes
+   6. Impresión: solo sale la hoja
+   ========================================================= */
+
+/* ---------- 1. Página y formulario ---------- */
+.calculadora {
+  --linea: #d9c9b8;
+  --papel-hoja: #fffefb;
+}
+
+.calculadora__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px clamp(28px, 4.4vw, 68px);
+  padding-block: clamp(26px, 3.6vw, 52px) var(--espacio);
+}
+
+.calculadora__cabeza .entrada {
+  margin-bottom: 0;
+}
+
+.calculadora__formulario {
+  display: grid;
+  gap: 30px;
+  align-content: start;
+}
+
+.calculadora__quien {
+  max-width: none;
+  margin: 0;
+}
+
+.calculadora__quien .selector__opciones {
+  border-color: var(--noche);
+}
+
+.calculadora__quien .selector__opciones span {
+  color: var(--noche);
+}
+
+.calculadora__quien .selector__opciones input:checked + span {
+  background: var(--noche);
+  color: var(--crema);
+}
+
+.bloque {
+  display: grid;
+  gap: 14px;
+}
+
+.bloque legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.ayuda {
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.ayuda--caso {
+  min-height: 4.35em;
+  padding-left: 14px;
+  border-left: 3px solid var(--oro);
+  font-size: 16px;
+  color: var(--tinta);
+}
+
+/* Cómo terminó: un renglón de etiquetas que se eligen */
+.salidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.salida {
+  position: relative;
+  display: block;
+}
+
+.salida input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.salida span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 4px 16px;
+  border: 1.5px solid var(--borde-fuerte);
+  border-radius: 23px;
+  background: var(--hoja);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.salida input:hover + span {
+  border-color: var(--noche);
+}
+
+.salida input:checked + span {
+  border-color: var(--noche);
+  background: var(--noche);
+  color: var(--crema);
+}
+
+.salida input:focus-visible + span {
+  outline: 3px solid #b5651d;
+  outline-offset: 2px;
+}
+
+.pareja {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+}
+
+.pareja--sueldo {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  align-items: start;
+  gap: 18px 14px;
+}
+
+.calculadora .campo label {
+  line-height: 1.3;
+}
+
+.calculadora .campo .ayuda {
+  margin-top: 5px;
+}
+
+/* Safari de iPhone encoge y centra las fechas; así se ven igual que los demás campos */
+input[type="date"].campo__control {
+  display: block;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.medida {
+  position: relative;
+  display: block;
+}
+
+.medida > span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  color: var(--tinta-suave);
+  transform: translateY(-50%);
+}
+
+.medida > span + .campo__control {
+  padding-left: 30px;
+}
+
+/* Lo que se va calculando debajo de cada dato */
+.calculado {
+  justify-self: start;
+  padding: 2px 10px;
+  background: var(--marca);
+  font: 700 18px / 1.6 var(--maquina);
+}
+
+.casilla--alta {
+  align-items: flex-start;
+  padding-block: 10px 6px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#ayuda-veinte {
+  padding-left: 34px;
+}
+
+.deslizador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-weight: 700;
+}
+
+.deslizador output {
+  font: 700 18px / 1.4 var(--maquina);
+}
+
+.calculadora input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--noche);
+}
+
+.bloque--plegado {
+  display: block;
+  padding-block: 4px;
+  border-block: 1px solid var(--borde-fuerte);
+}
+
+.bloque--plegado summary {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px 44px 14px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bloque--plegado summary::-webkit-details-marker {
+  display: none;
+}
+
+.bloque--plegado summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  font: 400 28px / 1 var(--maquina);
+  transform: translateY(-50%);
+}
+
+.bloque--plegado[open] summary::after {
+  content: "\2212";
+}
+
+.bloque--plegado .campos {
+  padding-block: 8px 10px;
+}
+
+.calculadora__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+/* ---------- 2. La carpeta y la hoja del cálculo ----------
+   Es la misma carpeta de piel azul de las portadas de los contratos */
+.carpeta {
+  position: relative;
+  margin-inline: calc(var(--margen) * -0.55);
+  padding: clamp(20px, 5vw, 46px) clamp(16px, 4.4vw, 44px);
+  border-radius: 10px;
+  background: var(--noche) url("../images/piel-azul.webp") 50% 0 / cover;
+  box-shadow: 0 26px 44px -22px rgba(10, 18, 40, 0.75);
+}
+
+/* La costura dorada */
+.carpeta::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(217, 178, 95, 0.72);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.calculo {
+  position: relative;
+  background: var(--papel-hoja);
+  color: #222a37;
+  box-shadow: 0 2px 4px rgba(4, 8, 20, 0.4), 0 18px 30px -10px rgba(4, 8, 20, 0.7);
+}
+
+/* Los esquineros que sujetan la hoja */
+.calculo::before {
+  --e: clamp(30px, 7vw, 46px);
+  --t: transparent 0;
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -7px;
+  background:
+    linear-gradient(135deg, #1b2b50 calc(50% - 3px), #e2bd6c calc(50% - 3px) 50%, var(--t)) 0 0,
+    linear-gradient(225deg, #1b2b50 calc(50% - 3px), #e2bd6c calc(50% - 3px) 50%, var(--t)) 100% 0,
+    linear-gradient(45deg, #17254a calc(50% - 3px), #cda450 calc(50% - 3px) 50%, var(--t)) 0 100%,
+    linear-gradient(315deg, #17254a calc(50% - 3px), #cda450 calc(50% - 3px) 50%, var(--t)) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: var(--e) var(--e);
+  pointer-events: none;
+}
+
+.calculo__cabeza {
+  padding: 30px clamp(20px, 4.4vw, 34px) 18px clamp(24px, 5.4vw, 44px);
+  border-bottom: 3px solid #c99f4c;
+  background: var(--noche) url("../images/remate.webp") 100% 50% / auto 100% no-repeat;
+  color: var(--crema);
+}
+
+.calculo__titulo {
+  font: 700 clamp(21px, 5.2vw, 27px) / 1.2 var(--serif);
+}
+
+.calculo__caso {
+  margin-top: 3px;
+  color: #d9dfee;
+}
+
+.calculo__sello {
+  position: absolute;
+  z-index: 1;
+  top: 92px;
+  right: 22px;
+  padding: 1px 12px 2px;
+  border: 2.5px solid #b3361f;
+  border-radius: 5px;
+  background: rgba(255, 254, 251, 0.92);
+  color: #b3361f;
+  font: 700 22px / 1.4 var(--maquina);
+  transform: rotate(-7deg);
+}
+
+.calculo:not(.calculo--ejemplo) .calculo__sello {
+  display: none;
+}
+
+.calculo > :not(.calculo__cabeza, .calculo__sello, .calculo__total) {
+  margin-inline: clamp(18px, 4.4vw, 34px);
+}
+
+.calculo__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 12px 18px;
+  padding-block: 20px 16px;
+}
+
+.calculo__datos dt {
+  font-size: 14.5px;
+  color: #5c677a;
+}
+
+.calculo__datos dd {
+  margin: 0;
+  font: 700 17px / 1.35 var(--maquina);
+}
+
+.grupo {
+  padding-bottom: 14px;
+}
+
+.grupo__cabeza {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 6px;
+  border-top: 2px solid var(--noche);
+  font: 700 18.5px / 1.35 var(--serif);
+  color: var(--noche);
+}
+
+.grupo__total {
+  flex: none;
+}
+
+.grupo--juicio .grupo__cabeza,
+.grupo--juicio .partida__monto {
+  color: #94681a;
+}
+
+.grupo__lista {
+  list-style: none;
+}
+
+.partida {
+  padding-block: 7px;
+}
+
+.partida__linea {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.partida__puntos {
+  flex: 1;
+  min-width: 8px;
+  border-bottom: 1.5px dotted #a9b3c5;
+  transform: translateY(-3px);
+}
+
+.partida__monto {
+  flex: none;
+  font: 700 clamp(15.5px, 4.15vw, 18px) / 1.35 var(--maquina);
+}
+
+.partida__detalle {
+  max-width: 40em;
+  margin-top: 1px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #5c677a;
+}
+
+.partida__ley {
+  color: #7d5615;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Lo que cambió se marca un momento */
+.partida--cambio .partida__monto {
+  animation: marca 1.1s ease-out;
+}
+
+@keyframes marca {
+  0%,
+  35% {
+    background: #ffe28a;
+    box-shadow: 0 0 0 4px #ffe28a;
+  }
+}
+
+.calculo__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 18px;
+  margin-top: 6px;
+  padding: 14px clamp(18px, 4.4vw, 34px) 15px;
+  background: var(--noche);
+  color: var(--crema);
+  font-weight: 700;
+}
+
+.calculo__total strong {
+  font: 700 clamp(27px, 7vw, 35px) / 1.15 var(--serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #f2d48c;
+}
+
+#calculo-impuesto {
+  padding-top: 8px;
+}
+
+.calculo__neto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-block: 8px 12px;
+  border-top: 1px solid #d0d8e4;
+  font-weight: 700;
+}
+
+.calculo__neto strong {
+  font: 700 22px / 1.3 var(--maquina);
+}
+
+.calculo__nota {
+  margin-bottom: 10px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.calculo__pie {
+  padding-block: 12px 30px;
+  border-top: 1px solid #d0d8e4;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #5c677a;
+}
+
+.calculo__sitio {
+  display: none;
+}
+
+.oferta {
+  margin-bottom: 14px;
+  padding: 14px 16px 15px;
+  border: 1.5px solid var(--verde);
+}
+
+.oferta--corta {
+  border-color: var(--rojo);
+}
+
+.oferta h3 {
+  font: 700 17.5px / 1.35 var(--serif);
+}
+
+.oferta__barra {
+  height: 12px;
+  margin-block: 9px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e4e8f0;
+}
+
+.oferta__barra span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  transition: width 0.35s ease-out;
+}
+
+.oferta--corta .oferta__barra span {
+  background: var(--rojo);
+}
+
+.oferta .ayuda {
+  margin-top: 6px;
+}
+
+.calculadora__acciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* En el celular, el total siempre a la vista */
+.barra-total {
+  position: fixed;
+  z-index: 15;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 18px;
+  border: 1px solid #c99f4c;
+  border-radius: 8px;
+  background: var(--noche);
+  color: var(--crema);
+  text-decoration: none;
+  box-shadow: 0 14px 26px -8px rgba(8, 14, 32, 0.7);
+  transition: transform 0.25s ease-out, visibility 0.25s;
+}
+
+.barra-total:hover {
+  color: var(--crema);
+}
+
+.barra-total strong {
+  margin-left: 4px;
+  font: 700 21px / 1.2 var(--serif);
+  color: #f2d48c;
+}
+
+.barra-total__ver {
+  flex: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.barra-total--fuera {
+  visibility: hidden;
+  transform: translateY(calc(100% + 24px));
+}
+
+/* ---------- 3. Lo que sigue ---------- */
+.sigue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px clamp(32px, 5vw, 76px);
+}
+
+.sigue .titulo-2 {
+  margin-bottom: 18px;
+}
+
+.fechas {
+  margin-bottom: 20px;
+  list-style: none;
+}
+
+.fechas__item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding-block: 14px;
+  border-top: 1px solid var(--borde-fuerte);
+}
+
+.fechas__dia {
+  display: block;
+  text-align: center;
+}
+
+.fechas__dia strong {
+  display: block;
+  font: 700 32px / 1.1 var(--serif);
+  color: var(--noche);
+}
+
+.fechas__item--limite .fechas__dia strong {
+  color: var(--rojo);
+}
+
+.fechas__dia span {
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.fechas__titulo {
+  font: 700 17.5px / 1.35 var(--serif);
+}
+
+.fechas__texto {
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mensaje {
+  margin-bottom: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--hoja);
+  box-shadow: 0 1px 2px rgba(30, 12, 4, 0.25), 0 16px 26px -16px rgba(30, 12, 4, 0.5);
+  font: 400 16.5px / 1.55 var(--maquina);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.libro__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 30px clamp(32px, 6vw, 96px);
+  padding-block: clamp(40px, 6vw, 84px);
+}
+
+.libro__portada {
+  width: min(210px, 56vw);
+  filter: drop-shadow(0 18px 20px rgba(3, 7, 18, 0.6));
+}
+
+.libro__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 34em;
+  font-size: 19px;
+}
+
+.libro__texto .titulo-1 {
+  color: var(--crema);
+}
+
+/* Al renunciar, se ofrece la carta gratis */
+.carta {
+  margin-top: 16px;
+}
+
+/* ---------- 4. Explicaciones ---------- */
+.explica {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 64px);
+  max-width: 940px;
+}
+
+.explica .titulo-2 {
+  margin-bottom: 16px;
+}
+
+.tabla-ancha {
+  overflow-x: auto;
+}
+
+.tabla-ancha .comparativa {
+  min-width: 540px;
+}
+
+.formulas > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 28px;
+  padding-block: 13px;
+  border-top: 1px solid var(--borde-fuerte);
+}
+
+.formulas dt {
+  font: 700 18px / 1.4 var(--serif);
+}
+
+.formulas dd {
+  margin: 0;
+}
+
+/* ---------- 5. Pantallas grandes ---------- */
+@media (min-width: 700px) {
+  .formulas > div {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .libro__fila {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .libro__portada {
+    width: clamp(200px, 22vw, 270px);
+  }
+}
+
+@media (min-width: 980px) {
+  .calculadora__cuerpo {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .calculadora__cabeza,
+  .calculadora__formulario {
+    grid-column: 1;
+  }
+
+  .calculadora__resultado {
+    position: sticky;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: start;
+    /* Si la hoja es más alta que la pantalla, se queda fija por abajo */
+    top: min(20px, calc(100vh - var(--alto, 0px) - 20px));
+  }
+
+  .carpeta {
+    margin-inline: 0;
+  }
+
+  .calculadora__cabeza .titulo-1 {
+    font-size: clamp(30px, 2.85vw, 39px);
+  }
+
+  .barra-total {
+    display: none;
+  }
+
+  .sigue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partida--cambio .partida__monto {
+    animation: none;
+    background: #ffe28a;
+  }
+
+  .barra-total,
+  .oferta__barra span {
+    transition: none;
+  }
+}
+
+/* ---------- 6. Impresión: solo sale la hoja ---------- */
+@page {
+  size: letter;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  .calculadora > :not(main),
+  .calculadora__cabeza,
+  .calculadora__formulario,
+  .calculadora__acciones,
+  main > :not(.calculadora__cuerpo),
+  .calculo::before,
+  .carpeta::before {
+    display: none !important;
+  }
+
+  .calculadora,
+  .carpeta {
+    background: none;
+  }
+
+  .calculadora__cuerpo {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .calculadora__resultado {
+    position: static;
+  }
+
+  .carpeta {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .calculo {
+    zoom: 0.8; /* para que quepa en una hoja */
+    border: 1px solid #b9c3d4;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .calculo__datos {
+    grid-template-columns: repeat(5, auto);
+  }
+
+  .partida--cambio .partida__monto {
+    animation: none;
+    background: none;
+  }
+
+  .partida,
+  .calculo__total,
+  .calculo__neto {
+    break-inside: avoid;
+  }
+
+  .calculo__sitio {
+    display: block;
+    margin-top: 6px;
+    font-weight: 700;
+    color: var(--noche);
+  }
+}

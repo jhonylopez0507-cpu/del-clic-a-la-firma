@@ -12,6 +12,9 @@
    En "busca" van otras palabras con que la gente lo puede buscar.
    En "relacionados", los id que salen al final de su página, en
    "También te puede servir".
+   Con  precio: 0,  sale como "Gratis" y su botón dice "Descargar gratis".
+   Con  calculadora: true,  su página invita a usar la calculadora
+   de finiquito.
    ========================================================= */
 
 const CORREO = "jonathan.lopez05@icloud.com";
@@ -49,7 +52,7 @@ const CATEGORIAS = {
   contratos: {
     titulo: "Contratos",
     intro:
-      "En Word, con un ejemplo lleno, una guía, la ley en que se basan y el lugar donde aplican. Los que se firman en papel también traen un PDF para imprimir.",
+      "Contratos, convenios, cartas y avisos en Word, con un ejemplo lleno, una guía y la ley en que se basan. Los que se firman en papel también traen un PDF para imprimir.",
   },
   compendios: {
     titulo: "Compendios de leyes",
@@ -185,6 +188,7 @@ const PRODUCTOS = [
     titulo: "Finiquito y liquidación",
     precio: 99,
     enlacePago: "https://payhip.com/b/gG4uB", // venta real en Payhip
+    calculadora: true,
     aplica: "Todo México",
     formato: "PDF",
     paginas: "156",
@@ -209,7 +213,41 @@ const PRODUCTOS = [
     ],
     busca:
       "despedido empleo empleado empleada trabajador patrón jubilación pensión indemnización aguinaldo vacaciones sueldo",
-    relacionados: ["trabajo", "laboral", "conductores", "hogar", "prestamo"],
+    relacionados: ["trabajo", "laboral", "conductores", "hogar", "pension"],
+  },
+  {
+    id: "pension",
+    tipo: "Ebook",
+    categorias: ["ebooks"],
+    titulo: "Tu pensión del IMSS",
+    precio: 129,
+    enlacePago: "https://payhip.com/b/1gTq5", // venta real en Payhip
+    aplica: "Todo México",
+    formato: "PDF",
+    paginas: "148",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "13 capítulos, 12 textos para copiar, una hoja para hacer tu cuenta y las tablas de 2027",
+    descripcion:
+      "Qué ley te toca, cuántas semanas necesitas en 2027, cuánto cobrarías a los 60 y a los 65, y qué hacer si te faltan semanas o te la niegan. Con tres casos resueltos de principio a fin y las reglas nuevas de la Modalidad 40. Libro independiente: no lo edita ni lo respalda el IMSS. No sustituye la asesoría de un abogado.",
+    partes: [
+      ["1", "¿Con qué ley te pensionas?"],
+      ["2", "Las semanas que necesitas"],
+      ["3", "Tu constancia: pídela y revísala"],
+      ["4", "Ley de 1973: la cuenta, paso a paso"],
+      ["5", "¿A los 60 o a los 65?"],
+      ["6", "Ley de 1997: tu ahorro y el piso del gobierno"],
+      ["7", "El complemento: cobrar tu último salario"],
+      ["8", "Si te faltan semanas o se te pasó el tiempo"],
+      ["9", "Modalidad 40: qué cambió y cuándo conviene"],
+      ["10", "Tu Afore: qué te devuelven y qué no tocar"],
+      ["11", "El trámite, de la cita al primer pago"],
+      ["12", "Si te la niegan o sale mal"],
+      ["13", "Ya con tu pensión"],
+    ],
+    busca:
+      "jubilación jubilado jubilarse retiro afore cotizar cotizadas seguro social cesantía vejez viudez adulto mayor bienestar profedet",
+    relacionados: ["finiquito", "trabajo", "laboral", "conductores", "civil"],
   },
   {
     id: "conductores",
@@ -240,7 +278,7 @@ const PRODUCTOS = [
       ["12", "Tu plan de 30 días"],
     ],
     busca: "taxi chofer coche carro moto bicicleta indrive uber eats",
-    relacionados: ["rentaauto", "auto", "finiquito", "trabajo", "prestamo"],
+    relacionados: ["rentaauto", "auto", "finiquito", "trabajo", "pension"],
   },
   {
     id: "primera",
@@ -385,7 +423,7 @@ const PRODUCTOS = [
       ],
     ],
     busca: "alquiler casero inquilino vivienda fiador aval desalojo",
-    relacionados: ["rentas", "local", "civil", "obra", "promesa"],
+    relacionados: ["rentas", "local", "civil", "exclusiva", "promesa"],
   },
   {
     id: "laboral",
@@ -394,6 +432,7 @@ const PRODUCTOS = [
     titulo: "Contrato individual de trabajo",
     precio: 149,
     enlacePago: "https://payhip.com/b/JC7Nd", // venta real en Payhip
+    calculadora: true,
     aplica: "Todo México",
     formato: "Word y PDF",
     edicion: "Diciembre de 2026",
@@ -445,7 +484,90 @@ const PRODUCTOS = [
       ],
     ],
     busca: "empleo empleado empleada trabajador patrón nómina despido",
-    relacionados: ["trabajo", "finiquito", "hogar", "servicios", "nda"],
+    relacionados: ["trabajo", "finiquito", "hogar", "kit", "nda"],
+  },
+  {
+    id: "kit",
+    tipo: "Kit",
+    categorias: ["contratos"],
+    titulo: "Kit 46 horas",
+    precio: 149,
+    enlacePago: "https://payhip.com/b/0fW8N", // venta real en Payhip
+    aplica: "Todo México",
+    formato: "Word, Excel y PDF",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "Convenio, control en Excel, formatos de asistencia, cambios al reglamento, ejemplo lleno y guía",
+    ley: "Ley Federal del Trabajo, decreto del 1 de mayo de 2026 y reglas del registro electrónico de la jornada",
+    descripcion:
+      "Desde el 1 de enero de 2027 la semana de trabajo baja a 46 horas, sin bajar el sueldo. Para el negocio que ya tiene gente contratada y quiere dejar el cambio firmado, con las entradas, las salidas y las horas extra en orden.",
+    muestra: [
+      "CUARTA. El salario no baja.",
+      "La Persona Trabajadora recibe el mismo salario por menos horas. Conserva su antigüedad, su puesto, sus prestaciones y sus demás condiciones de trabajo. El Patrón no puede compensar la reducción quitando bonos, vales, descansos u otros beneficios.",
+    ],
+    partes: [
+      [
+        "SEGUNDA. Jornada y horario",
+        "El horario nuevo, acordado por las dos partes.",
+      ],
+      [
+        "TERCERA. Reducción año por año",
+        "44 horas en 2028, 42 en 2029 y 40 en 2030.",
+      ],
+      [
+        "CUARTA. El salario no baja",
+        "Se conservan el sueldo, las prestaciones y la antigüedad.",
+      ],
+      ["QUINTA. Horas extra", "Cuántas se valen y cómo se pagan desde 2027."],
+      [
+        "SÉPTIMA. Registro de la jornada",
+        "Quién anota, cómo se corrige y cuándo se firma.",
+      ],
+      [
+        "OCTAVA. Datos personales",
+        "Qué pasa si usas huella o rostro para registrar.",
+      ],
+      [
+        "Y cuatro cláusulas más",
+        "Para qué se firma, descansos, lo que sigue igual y controversias.",
+      ],
+    ],
+    articulos: [
+      [
+        "Arts. 59 a 61",
+        "Fijan las horas máximas por semana y por día.",
+      ],
+      [
+        "Arts. 66 a 68",
+        "Dicen cuántas horas extra se permiten y cuánto cuestan.",
+      ],
+      [
+        "Art. 132, fracción XXXIV",
+        "Pide el registro electrónico, con fechas según cuántas personas trabajan contigo.",
+      ],
+    ],
+    archivos: [
+      [
+        "Convenio en Word.",
+        "Se firma uno con cada persona. Lo que tú llenas va marcado en amarillo.",
+      ],
+      [
+        "Control de jornada en Excel.",
+        "Suma las horas, separa las extra y calcula su pago. Es para tu control: no sustituye al sistema electrónico de quien está obligado.",
+      ],
+      [
+        "Formatos y reglamento, en Word.",
+        "Aviso al equipo, hoja de entrada y salida, autorización de horas extra, correcciones y cambios al reglamento interior.",
+      ],
+      ["PDF para imprimir y ejemplo lleno.", "Con datos inventados."],
+      [
+        "Guía.",
+        "Tres horarios que cumplen, el costo de las horas extra y la ley.",
+      ],
+    ],
+    busca:
+      "jornada laboral reforma reducción 40 cuarenta checador asistencia empleo empleado patrón nómina reglamento registro",
+    relacionados: ["laboral", "trabajo", "hogar", "finiquito", "privacidad"],
   },
   {
     id: "prestamo",
@@ -500,7 +622,64 @@ const PRODUCTOS = [
       ],
     ],
     busca: "deuda dinero cobrar mutuo",
-    relacionados: ["civil", "auto", "promesa", "socios", "servicios"],
+    relacionados: ["civil", "auto", "promesa", "socios", "cartas"],
+  },
+  {
+    id: "cartas",
+    tipo: "Cartas",
+    categorias: ["contratos"],
+    titulo: "Cuatro cartas listas para llenar",
+    precio: 0,
+    enlacePago: "https://payhip.com/b/kwh8G", // venta real en Payhip
+    calculadora: true,
+    aplica: "Todo México",
+    formato: "Word y PDF",
+    edicion: "Diciembre de 2026",
+    contiene: "Carta poder, responsiva, de recomendación y de renuncia, con ejemplos llenos y guía",
+    ley: "Códigos civiles de la Ciudad de México y del Estado de México, y Ley Federal del Trabajo",
+    descripcion:
+      "Cuatro cartas de una hoja: para que alguien haga un trámite por ti, dejar por escrito lo que prestas, recomendar a una persona o avisar que dejas tu trabajo. La guía dice para qué sirve cada una y para qué no.",
+    muestra: [
+      "Carta poder.",
+      "No autoriza vender ni hipotecar bienes, pedir créditos, abrir cuentas ni representarme en un juicio. Puedo revocarlo en cualquier momento, con un aviso escrito.",
+    ],
+    partes: [
+      [
+        "Carta poder",
+        "Para que otra persona haga un solo trámite por ti, con fecha de término.",
+      ],
+      [
+        "Carta responsiva",
+        "Para dejar por escrito qué recibió alguien, en qué estado y de qué responde.",
+      ],
+      [
+        "Carta de recomendación",
+        "Para respaldar a quien busca trabajo, casa en renta o escuela.",
+      ],
+      [
+        "Carta de renuncia",
+        "Para avisar que dejas tu trabajo y pedir tu finiquito.",
+      ],
+    ],
+    articulos: [
+      [
+        "Art. 2556, Código Civil (CDMX), y 7.773, Código Civil (Edomex)",
+        "Hasta qué cantidad basta una carta poder con dos testigos.",
+      ],
+      [
+        "Art. 33, Ley Federal del Trabajo",
+        "Renunciar no borra lo que ya ganaste.",
+      ],
+    ],
+    archivos: [
+      ["Cuatro cartas en Word.", "Lo que tú llenas va marcado en amarillo."],
+      ["PDF para imprimir.", "Las cuatro, con renglones en blanco."],
+      ["Ejemplos llenos.", "Con datos inventados, para que veas cómo quedan."],
+      ["Guía.", "Dos páginas con lo que hay que revisar antes de firmar."],
+    ],
+    busca:
+      "gratis gratuita poder responsiva recomendación renuncia renunciar formato plantilla trámite testigos préstamo",
+    relacionados: ["finiquito", "auto", "prestamo", "laboral", "servicios"],
   },
   {
     id: "auto",
@@ -562,7 +741,7 @@ const PRODUCTOS = [
       "prestamo",
       "conductores",
       "promesa",
-      "servicios",
+      "cartas",
     ],
   },
   {
@@ -732,7 +911,7 @@ const PRODUCTOS = [
       ],
     ],
     busca: "alquiler arrendamiento negocio tienda inquilino",
-    relacionados: ["socios", "renta", "obra", "terminos", "laboral"],
+    relacionados: ["socios", "renta", "obra", "terminos", "exclusiva"],
   },
   {
     id: "obra",
@@ -867,7 +1046,75 @@ const PRODUCTOS = [
       ],
     ],
     busca: "comprar vender enganche apartado hipoteca bienes raíces",
-    relacionados: ["civil", "prestamo", "obra", "renta", "local"],
+    relacionados: ["civil", "prestamo", "obra", "exclusiva", "local"],
+  },
+  {
+    id: "exclusiva",
+    tipo: "Contrato",
+    categorias: ["contratos"],
+    titulo: "Exclusividad inmobiliaria",
+    precio: 149,
+    enlacePago: "https://payhip.com/b/Y0G8a", // venta real en Payhip
+    aplica: DOS_ENTIDADES,
+    formato: "Word y PDF",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "Contrato para cada entidad, plan de promoción, formato de ofertas, registro de visitas, renovación, ejemplo lleno y guía",
+    ley: "Código civil y ley inmobiliaria de cada entidad, Ley Federal de Protección al Consumidor y NOM-247-SE-2021",
+    descripcion:
+      "Para encargar a un asesor la venta o la renta de una casa, un departamento, un terreno o un local. Cuida a los dos: el asesor asegura la comisión de su trabajo, y el dueño sabe qué recibe, cuánto paga y cómo salir.",
+    muestra: [
+      "QUINTA. Comisión.",
+      "El Asesor gana la comisión cuando se firma la operación con una persona que él presentó, o en los casos de las cláusulas SEGUNDA y SEXTA. Sin operación firmada no hay comisión.",
+    ],
+    partes: [
+      [
+        "SEGUNDA. Exclusividad",
+        "Qué no puede hacer el dueño en el plazo, y a quién puede venderle sin pagar comisión.",
+      ],
+      [
+        "TERCERA. Plan de promoción",
+        "Acciones con fecha. Si no se cumplen, el dueño sale sin costo.",
+      ],
+      [
+        "CUARTA. Precio y ofertas",
+        "Toda oferta se entrega a más tardar el día hábil siguiente.",
+      ],
+      ["QUINTA. Comisión", "Cuándo se gana, cuándo se paga y qué no incluye."],
+      [
+        "SEXTA. Personas que presentó el Asesor",
+        "La lista que evita el pleito de quién llevó al comprador.",
+      ],
+      [
+        "NOVENA. Lo que el Asesor no puede hacer",
+        "No firma por el dueño, no promete créditos y no discrimina.",
+      ],
+      [
+        "DÉCIMA SEXTA. Cancelación y terminación",
+        "Cinco días hábiles para cancelar sin dar motivo y sin costo.",
+      ],
+      [
+        "Y trece cláusulas más",
+        "Otros asesores, dinero de los interesados, visitas, certificación, datos personales, plazo, penas y las demás.",
+      ],
+    ],
+    articulos: [
+      [
+        "Arts. 73 y 87, Ley Federal de Protección al Consumidor",
+        "Quien promueve la venta de vivienda registra su contrato en Profeco. La guía dice cómo.",
+      ],
+      [
+        "Arts. 6 y 8, Ley de Prestación de Servicios Inmobiliarios (CDMX)",
+        "El asesor necesita certificación y registro.",
+      ],
+      [
+        "Libro Décimo Noveno, Código Administrativo (Edomex)",
+        "Certificación, registro y obligaciones del asesor.",
+      ],
+    ],
+    busca:
+      "inmobiliaria corredor agente bienes raíces broker comisión vender rentar casa departamento terreno profeco",
+    relacionados: ["promesa", "renta", "local", "civil", "privacidad"],
   },
   {
     id: "hogar",
@@ -876,6 +1123,7 @@ const PRODUCTOS = [
     titulo: "Contrato de trabajo del hogar",
     precio: 99,
     enlacePago: "https://payhip.com/b/sm6p5", // venta real en Payhip
+    calculadora: true,
     aplica: "Todo México",
     formato: "Word y PDF",
     edicion: "Diciembre de 2026",
@@ -933,7 +1181,7 @@ const PRODUCTOS = [
       ],
     ],
     busca: "empleada doméstica niñera cuidadora cocinera aseo empleo",
-    relacionados: ["trabajo", "laboral", "finiquito", "renta", "servicios"],
+    relacionados: ["trabajo", "laboral", "finiquito", "kit", "servicios"],
   },
   {
     id: "socios",
@@ -1374,6 +1622,7 @@ const PRODUCTOS = [
     titulo: "Trabajo y seguridad social",
     precio: 179,
     enlacePago: "https://payhip.com/b/kMRpO", // venta real en Payhip
+    calculadora: true,
     aplica: "Todo México",
     formato: "PDF",
     paginas: "899",
@@ -1406,7 +1655,7 @@ const PRODUCTOS = [
     ],
     busca:
       "empleo empleado empleada patrón despido renuncia indemnización jubilación pensión incapacidad maternidad",
-    relacionados: ["finiquito", "laboral", "hogar", "conductores", "civil"],
+    relacionados: ["finiquito", "laboral", "pension", "kit", "civil"],
   },
   {
     id: "civil",

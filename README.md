@@ -4,14 +4,17 @@
 
 **Ver la tienda:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev
 
-Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks y compendios de leyes en PDF, y contratos en Word listos para llenar.
+**Usar la calculadora:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito
 
-Tiene 28 archivos a la venta: nueve ebooks, tres compendios de leyes con su guía, y dieciséis contratos, convenios y avisos. De estos últimos, siete sirven en todo México y nueve traen una versión para la Ciudad de México y otra para el Estado de México. El cobro y la entrega se hacen en Payhip, con Mercado Pago. La suscripción aparece como "Próximamente".
+Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks y compendios de leyes en PDF, y contratos en Word listos para llenar. También tiene una calculadora de finiquito gratis.
+
+Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su guía, y diecinueve contratos, convenios, cartas y avisos. De estos últimos, nueve sirven en todo México y diez traen una versión para la Ciudad de México y otra para el Estado de México. Las cuatro cartas son gratis. El cobro y la entrega se hacen en Payhip, con Mercado Pago. La suscripción y lo que todavía no tiene enlace de Payhip aparecen como "Próximamente".
 
 ## Qué encontrarás aquí
 
-- Inicio con un librero en 3D de 28 tomos: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
+- Inicio con un librero en 3D de 32 tomos: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
 - Títulos que suben, portadas que se inclinan y un panel de contratos que avanza a distinta velocidad.
+- Calculadora de finiquito y liquidación 2027: diez formas de terminar un trabajo, cada concepto con su operación y su artículo, el impuesto aproximado, las fechas límite para el calendario y una hoja lista para imprimir.
 - Categorías, productos destacados y una muestra de contrato que se llena sola.
 - Tienda con filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
 - Buscador que no distingue acentos ni plurales, reconoce otras palabras ("alquiler", "coche", "despido") y pone primero lo que lleva la palabra en el título.
@@ -23,18 +26,24 @@ Tiene 28 archivos a la venta: nueve ebooks, tres compendios de leyes con su guí
 ```
 ├── index.html          Todas las pantallas y las plantillas
 ├── 404.html            Aviso cuando una dirección no existe
+├── calculadora-de-finiquito.html   La calculadora, en su propia página
 ├── css/styles.css      Estilos (primero celular, luego computadora)
 ├── css/efectos.css     Estilos del librero, los paneles y el pie
+├── css/calculadora.css Estilos de la calculadora y de su versión impresa
 ├── js/datos.js         Catálogo: aquí se agregan o cambian productos
 ├── js/utilidades.js    Pesos, fechas, cantidad en letra y validaciones
 ├── js/app.js           Estado, pantallas, acciones y eventos
 ├── js/efectos.js       Librero giratorio y movimiento
+├── js/finiquito.js     Las cuentas: salarios mínimos, UMA, impuesto y fórmulas
+├── js/calculadora.js   Lo que se ve en la calculadora
 ├── images/             Fotos y portadas
 ├── images/dentro/      Páginas de muestra de cada contrato
 ├── images/librero/     Portadas y lomos para el librero
 ├── screenshots/        Capturas para este documento
 ├── wrangler.jsonc      Configuración de Cloudflare
 ├── .assetsignore       Lo que Cloudflare no publica
+├── sitemap.xml         Las páginas que Google debe conocer
+├── robots.txt          Permiso para los buscadores
 └── _headers            Encabezados de seguridad
 ```
 
@@ -43,6 +52,8 @@ Tiene 28 archivos a la venta: nueve ebooks, tres compendios de leyes con su guí
 ![Inicio en computadora](screenshots/inicio.png)
 
 ![Tienda](screenshots/tienda.png)
+
+![Calculadora de finiquito](screenshots/calculadora.png)
 
 ![Inicio en celular](screenshots/celular.png)
 
@@ -57,6 +68,8 @@ Tiene 28 archivos a la venta: nueve ebooks, tres compendios de leyes con su guí
 - Navegación por la dirección (`#tienda`, `#producto-claude`), así funciona el botón "Atrás".
 - Los favoritos se guardan con `localStorage`. Si el navegador lo bloquea, la tienda sigue funcionando.
 - Accesibilidad: etiquetas en los campos, manejo del foco y enlace para saltar al contenido.
+- Las cuentas de la calculadora están separadas de la pantalla (`finiquito.js` no toca el HTML), así se pueden probar solas.
+- Lo que se escribe en la calculadora no sale del dispositivo: no hay servidor ni formularios.
 - El texto que escribe el visitante se muestra con `textContent`, no con `innerHTML`.
 - El carrito, el pago y la biblioteca de prueba siguen en el código, ocultos con `CARRITO_ACTIVO` en `js/datos.js`.
 
@@ -77,13 +90,17 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
 4. En `busca` pon otras palabras con que la gente lo puede buscar, y en `relacionados`, los `id` de cinco productos parecidos.
 
+**Regalar un producto:** en `js/datos.js` escribe `precio: 0,`. Sale como "Gratis" y su botón dice "Descargar gratis". En Payhip, el precio también va en 0.
+
+**Actualizar la calculadora:** cada enero cambian los salarios mínimos y cada febrero la UMA. Todos los valores están al principio de `js/finiquito.js`: agrega un renglón a `SALARIO_MINIMO` o a `UMA`, y en enero mueve `SALIDA_MAXIMA` al año nuevo. Los renglones anteriores se quedan, para poder calcular salidas de antes.
+
 **Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`. Para que un producto nuevo salga en el librero, agrega su `id` en `ORDEN` y, si es un libro, sus medidas en `TOMOS`, en `js/efectos.js`.
 
-**Publicar cambios en CSS o JavaScript:** en `index.html`, cambia el número que va después de `?v=` en las seis líneas que cargan esos archivos. Así el navegador de quien ya visitó la tienda baja la versión nueva y no mezcla archivos viejos.
+**Publicar cambios en CSS o JavaScript:** en `index.html` y en `calculadora-de-finiquito.html`, cambia el número que va después de `?v=` en las líneas que cargan esos archivos. Así el navegador de quien ya visitó la tienda baja la versión nueva y no mezcla archivos viejos.
 
 **Quitar el movimiento:** borra en `index.html` la línea de `js/efectos.js`. La tienda funciona igual.
 
-**Importante:** los archivos que se venden (PDF y Word) nunca van en este repositorio, porque es público y cualquiera podría descargarlos sin pagar. Payhip los entrega después del pago.
+**Importante:** los archivos que se venden (PDF, Word, Excel y ZIP) nunca van en este repositorio, porque es público y cualquiera podría descargarlos sin pagar. Payhip los entrega después del pago.
 
 **Publicar:** la tienda se publica con Cloudflare Workers, conectado a este repositorio. Cada `git push` actualiza la página. En `wrangler.jsonc` está el nombre del proyecto y en `.assetsignore`, lo que no se publica. GitHub Pages no sirve para la tienda, porque sus reglas no permiten el comercio electrónico.
 
@@ -93,4 +110,4 @@ HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Cour
 
 ## Por qué es diferente
 
-Junta dos oficios que casi nunca vienen juntos: el derecho y el desarrollo web. No solo enlista archivos: deja ver por dentro cada libro antes de comprarlo, escribe la cantidad en letra mientras cambias la renta y dice en qué ley se basa cada documento.
+Junta dos oficios que casi nunca vienen juntos: el derecho y el desarrollo web. No solo enlista archivos: deja ver por dentro cada libro antes de comprarlo, escribe la cantidad en letra mientras cambias la renta y dice en qué ley se basa cada documento. La calculadora no da solo un total: enseña cada operación para que cualquiera la pueda revisar.

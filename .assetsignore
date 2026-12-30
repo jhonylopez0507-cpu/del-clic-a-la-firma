@@ -14,4 +14,5 @@ README.md
 # Los archivos que se venden los entrega Payhip, nunca la página
 *.pdf
 *.docx
+*.xlsx
 *.zip

@@ -11,7 +11,7 @@
   </script>
   <title>Del Clic a la Firma | Ebooks de derecho, web e inteligencia artificial</title>
   <link rel="icon" href="favicon.ico" sizes="any">
-  <meta name="description" content="Ebooks de derecho, inteligencia artificial y desarrollo web, compendios de leyes y contratos listos para llenar, en español y para México.">
+  <meta name="description" content="Ebooks de derecho, inteligencia artificial y desarrollo web, compendios de leyes, contratos listos para llenar y una calculadora de finiquito gratis. En español y para México.">
   <link rel="canonical" href="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/">
 
   <!-- Así se ve el enlace al compartirlo en WhatsApp o en redes -->
@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261229">
-  <link rel="stylesheet" href="css/efectos.css?v=20261229">
+  <link rel="stylesheet" href="css/styles.css?v=20261231">
+  <link rel="stylesheet" href="css/efectos.css?v=20261231">
 </head>
 <body>
   <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
@@ -87,7 +87,7 @@
         <a class="menu__enlace" href="#categoria-ebooks">Ebooks</a>
         <a class="menu__enlace" href="#categoria-contratos">Contratos</a>
         <a class="menu__enlace" href="#categoria-compendios">Compendios</a>
-        <a class="menu__enlace" href="#suscripcion">Suscripción</a>
+        <a class="menu__enlace" href="calculadora-de-finiquito.html">Calculadora</a>
         <a class="menu__enlace" href="#nosotros">Nosotros</a>
       </div>
     </nav>
@@ -156,14 +156,36 @@
         <div class="rejilla rejilla--cinco" id="inicio-destacados" data-escalera></div>
       </div>
 
+      <!-- La calculadora vive en su propia página. La hoja de aquí es un ejemplo fijo -->
+      <div class="contenedor seccion seccion--sin-cabeza cuenta">
+        <div class="cuenta__texto">
+          <h2 class="titulo-1" data-sube>¿Cuánto te toca <em>si se acaba el trabajo?</em></h2>
+          <p data-aparece>Elige si renuncias o te despiden, escribe tus fechas y tu sueldo, y sale la cuenta de 2027 renglón por renglón, con su operación y el artículo de la ley.</p>
+          <p class="cuenta__nota" data-aparece>Gratis y sin registro. Tus datos no salen de tu dispositivo.</p>
+          <a class="boton" href="calculadora-de-finiquito.html" data-aparece>Abrir la calculadora</a>
+        </div>
+        <a class="cuenta__carpeta" href="calculadora-de-finiquito.html" tabindex="-1" aria-hidden="true">
+          <span class="cuenta__hoja">
+            <span class="cuenta__cabeza">Cálculo de liquidación<small>Despido sin causa</small></span>
+            <span class="cuenta__sello">Ejemplo</span>
+            <span class="cuenta__renglon">Aguinaldo proporcional<b>$4,463.01</b></span>
+            <span class="cuenta__renglon">Vacaciones de este año<b>$6,039.45</b></span>
+            <span class="cuenta__renglon">Prima vacacional<b>$1,509.86</b></span>
+            <span class="cuenta__renglon">Tres meses de salario<b>$57,033.00</b></span>
+            <span class="cuenta__renglon">Prima de antigüedad<b>$46,494.25</b></span>
+            <span class="cuenta__total">Total antes de impuestos<strong>$115,539.57</strong></span>
+          </span>
+        </a>
+      </div>
+
       <!-- Panel oscuro: el título se queda fijo y los contratos pasan a distinta velocidad -->
       <div class="noche" id="noche">
         <div class="contenedor noche__rejilla">
           <div class="noche__texto">
-            <p class="noche__aviso">Ya a la venta</p>
-            <h2 class="titulo-1" data-sube>Dieciséis documentos<br><em>para no firmar a&nbsp;ciegas</em></h2>
-            <p data-aparece>Contratos, convenios y avisos en Word. Cada uno trae un ejemplo lleno, una guía y la ley en que se basa. Los que se firman en papel también traen un PDF para imprimir.</p>
-            <a class="boton boton--crema" href="#categoria-contratos" data-aparece>Ver los dieciséis</a>
+            <p class="noche__aviso">En Word y en PDF</p>
+            <h2 class="titulo-1" data-sube>Diecinueve documentos<br><em>para no firmar a&nbsp;ciegas</em></h2>
+            <p data-aparece>Contratos, convenios, cartas y avisos. Cada uno trae un ejemplo lleno, una guía y la ley en que se basa. Los que se firman en papel también traen un PDF para imprimir.</p>
+            <a class="boton boton--crema" href="#categoria-contratos" data-aparece>Ver los diecinueve</a>
           </div>
           <div class="noche__columnas" id="noche-columnas"></div>
         </div>
@@ -235,7 +257,7 @@
           </details>
           <details class="preguntas__item">
             <summary>¿Los contratos sirven en mi estado?</summary>
-            <p>Siete sirven en todo México: trabajo, trabajo del hogar, convenio entre socios, confidencialidad, cesión de derechos, términos y condiciones y aviso de privacidad. Los otros nueve traen una versión para la Ciudad de México y otra para el Estado de México. Poco a poco vamos a agregar más estados.</p>
+            <p>Nueve sirven en todo México: trabajo, trabajo del hogar, Kit 46 horas, las cuatro cartas, convenio entre socios, confidencialidad, cesión de derechos, términos y condiciones y aviso de privacidad. Los otros diez traen una versión para la Ciudad de México y otra para el Estado de México. Poco a poco vamos a agregar más estados.</p>
           </details>
           <details class="preguntas__item">
             <summary>¿Necesito tener Word?</summary>
@@ -347,7 +369,8 @@
               <svg class="icono"><use href="#i-corazon"/></svg><span></span>
             </button>
             <p class="nota" id="producto-comprado" hidden>Ya tienes este archivo. <a href="#biblioteca">Ver mi biblioteca</a>.</p>
-            <p class="nota" id="producto-pago-real" hidden>Pago con tarjeta en Payhip. Recibes tu descarga al aprobarse el pago.</p>
+            <p class="nota" id="producto-pago-real" hidden></p>
+            <p class="nota" id="producto-calculadora" hidden>¿Quieres saber cuánto te toca? Usa la <a class="enlace-fuerte" href="calculadora-de-finiquito.html">calculadora de finiquito 2027</a>, gratis.</p>
             <p class="nota" id="producto-en-suscripcion">También viene en la <a class="enlace-fuerte" href="#suscripcion">suscripción de $129 al mes</a>.</p>
           </div>
 
@@ -589,9 +612,9 @@
 
       <div class="textura-piel cifras">
         <ul class="contenedor cifras__lista" data-escalera>
-          <li><strong>9</strong>ebooks</li>
+          <li><strong>10</strong>ebooks</li>
           <li><strong>3</strong>compendios de leyes con guía</li>
-          <li><strong>16</strong>contratos y avisos para llenar</li>
+          <li><strong>19</strong>contratos, cartas y avisos para llenar</li>
           <li><strong>9</strong>leyes y códigos con notas</li>
         </ul>
       </div>
@@ -721,7 +744,7 @@
         <h1 class="titulo-1 pagina__titulo" tabindex="-1">Avisos legales</h1>
         <article id="legal-privacidad">
           <h2 class="titulo-2 titulo-2--chico">Aviso de privacidad</h2>
-          <p style="margin-bottom:12px">Última actualización: 26 de diciembre de 2026.</p>
+          <p style="margin-bottom:12px">Última actualización: 29 de diciembre de 2026.</p>
           <p style="margin-bottom:12px"><strong>Responsable</strong></p>
           <p style="margin-bottom:12px">Jonathan Lopez, responsable de la tienda Del Clic a la Firma, con domicilio en Cerrada Juan de la Barrera Mz. 3 Lt. 22, Colonia Emiliano Zapata, La Paz, Estado de México, C.P. 56490, es quien trata tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Contacto: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>.</p>
           <p style="margin-bottom:12px"><strong>Datos que se recaban</strong></p>
@@ -732,7 +755,7 @@
           </ul>
           <p style="margin-bottom:12px">No se recaban datos personales sensibles. Los datos de tu tarjeta o cuenta bancaria los capta directamente el servicio de pagos; la tienda no los recibe ni los guarda.</p>
           <p style="margin-bottom:12px"><strong>Para qué se usan</strong></p>
-          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Estas finalidades son necesarias para la compra. Si nos escribes con "Avísame", usamos tu correo solo para decirte cuándo sale ese producto, y lo borramos cuando lo pidas. No se usan tus datos para publicidad.</p>
+          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Estas finalidades son necesarias para la compra. Si nos escribes con "Avísame", usamos tu correo solo para decirte cuándo sale ese producto, y lo borramos cuando lo pidas. No se usan tus datos para publicidad. Lo que escribes en la calculadora de finiquito se queda en tu dispositivo: no se envía ni se guarda.</p>
           <p style="margin-bottom:12px"><strong>Con quién se comparten</strong></p>
           <p style="margin-bottom:12px">Con los proveedores que hacen posible la venta (servicio de pagos, entrega de archivos, hospedaje y facturación) y con las autoridades cuando la ley lo exija. No se venden.</p>
           <p style="margin-bottom:12px"><strong>Tu navegador</strong></p>
@@ -747,7 +770,7 @@
           <p style="margin-bottom:12px"><strong>Qué se vende</strong></p>
           <p style="margin-bottom:12px">Archivos digitales: ebooks, modelos de contratos y compilaciones de leyes. No se envía nada físico. Los precios están en pesos mexicanos e incluyen los impuestos que correspondan.</p>
           <p style="margin-bottom:12px"><strong>Entrega</strong></p>
-          <p style="margin-bottom:12px">El cobro y la entrega se hacen en Payhip. La descarga se habilita cuando se confirma el pago. Los productos marcados "Próximamente" no se venden todavía.</p>
+          <p style="margin-bottom:12px">El cobro y la entrega se hacen en Payhip. La descarga se habilita cuando se confirma el pago. Los productos marcados "Próximamente" no se venden todavía. Los que dicen "Gratis" no se cobran: Payhip pide solo tu correo para entregarlos.</p>
           <p style="margin-bottom:12px"><strong>Licencia de uso</strong></p>
           <p style="margin-bottom:12px">La compra te da una licencia personal, no exclusiva e intransferible. Puedes leer e imprimir tus archivos para tu uso. Los modelos de contrato puedes llenarlos, adaptarlos y firmarlos en tus propios asuntos. No puedes revender, compartir ni publicar los archivos.</p>
           <p style="margin-bottom:12px"><strong>Suscripción</strong></p>
@@ -783,6 +806,7 @@
         <a href="#categoria-contratos">Contratos</a>
         <a href="#categoria-compendios">Compendios de leyes</a>
         <a href="#categoria-ebooks">Ebooks</a>
+        <a href="calculadora-de-finiquito.html">Calculadora de finiquito</a>
         <a href="#suscripcion">Suscripción</a>
       </nav>
       <nav class="pie__enlaces" aria-label="Avisos legales">
@@ -869,10 +893,10 @@
     <p class="hoja__nota">Tu archivo trae las dos opciones y ustedes marcan una. Lo que va en amarillo es lo que tú llenas.</p>
   </template>
 
-  <script src="js/datos.js?v=20261229" defer></script>
-  <script src="js/utilidades.js?v=20261229" defer></script>
-  <script src="js/app.js?v=20261229" defer></script>
-  <script src="js/efectos.js?v=20261229" defer></script>
+  <script src="js/datos.js?v=20261231" defer></script>
+  <script src="js/utilidades.js?v=20261231" defer></script>
+  <script src="js/app.js?v=20261231" defer></script>
+  <script src="js/efectos.js?v=20261231" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54f48605f6f748f58bffc34a0dd0687d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

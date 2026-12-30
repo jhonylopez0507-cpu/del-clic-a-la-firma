@@ -107,7 +107,11 @@ function tipoDe(producto) {
   return `${producto.tipo}, ${LUGAR_CORTO[producto.aplica] || 'todo México'}`;
 }
 
-const precioDe = (producto) => (producto.enPreparacion ? 'Próximamente' : formatoPeso(producto.precio));
+const esGratis = (producto) => producto.precio === 0;
+function precioDe(producto) {
+  if (producto.enPreparacion) return 'Próximamente';
+  return esGratis(producto) ? 'Gratis' : formatoPeso(producto.precio);
+}
 const total = (ids) => ids.reduce((suma, id) => suma + porId.get(id).precio, 0);
 const enCategoria = (categoria) => PRODUCTOS.filter((p) => categoria === 'todo' || p.categorias.includes(categoria));
 
@@ -152,10 +156,7 @@ function crearTarjeta(producto) {
   if (producto.enPreparacion) {
     pie.append(crearAviso(producto, 'boton boton--borde boton--chico'));
   } else if (producto.enlacePago) {
-    pie.append(crearEnlacePago(producto, {
-      clase: 'boton boton--chico', texto: 'Comprar', id: producto.id, foco: 'principal',
-      etiqueta: `Comprar: ${producto.titulo}`,
-    }));
+    pie.append(crearEnlacePago(producto, { clase: 'boton boton--chico', id: producto.id, foco: 'principal' }));
   } else if (estado.carrito.includes(producto.id)) {
     pie.append(crearBoton({
       clase: 'boton-icono boton-icono--verde', simbolo: 'ok', accion: 'ver-carrito', id: producto.id, foco: 'principal',
@@ -170,9 +171,10 @@ function crearTarjeta(producto) {
   return tarjeta;
 }
 
-// Botón que lleva a la página de pago real del producto
+// Botón que lleva a Payhip: a pagar o, si es gratis, a descargar
 function crearEnlacePago(producto, opciones) {
-  const boton = crearBoton(opciones);
+  const verbo = esGratis(producto) ? 'Descargar' : 'Comprar';
+  const boton = crearBoton({ texto: verbo, etiqueta: `${verbo}: ${producto.titulo}`, ...opciones });
   const enlace = crear('a', boton.className);
   enlace.append(...boton.childNodes);
   Object.assign(enlace.dataset, boton.dataset);
@@ -282,7 +284,7 @@ function crearMuestra(producto) {
     hoja.append(
       crear('h3', 'hoja__titulo', producto.titulo),
       clausula,
-      crear('p', 'hoja__aviso', 'Una cláusula de muestra. El resto viene en tu archivo.'),
+      crear('p', 'hoja__aviso', 'Es una muestra. El resto viene en tu archivo.'),
     );
     return mesa;
   }
@@ -335,6 +337,9 @@ const lineas = (pares) => pares.map(([titulo, texto]) => {
   return renglon;
 });
 
+// Los primeros cinco que ya estén a la venta salen en el inicio
+const DESTACADOS = ['pension', 'kit', 'finiquito', 'rentas', 'claude', 'laboral', 'primera'];
+
 let productoEnPantalla = '';
 
 function pintarProducto(id) {
@@ -360,7 +365,9 @@ function pintarProducto(id) {
   if (producto.enPreparacion) {
     acciones.push(crearAviso(producto, 'boton'));
   } else if (producto.enlacePago) {
-    acciones.push(crearEnlacePago(producto, { clase: 'boton', simbolo: 'carrito', texto: 'Comprar ahora', ...datos }));
+    acciones.push(crearEnlacePago(producto, esGratis(producto)
+      ? { clase: 'boton', simbolo: 'baja', texto: 'Descargar gratis', etiqueta: '', ...datos }
+      : { clase: 'boton', simbolo: 'carrito', texto: 'Comprar ahora', etiqueta: '', ...datos }));
     if (categoria !== 'contratos') acciones.push(crearEnlaceMuestra(producto));
   } else if (estado.carrito.includes(id)) {
     acciones.push(
@@ -375,6 +382,10 @@ function pintarProducto(id) {
   }
   $('#producto-acciones').replaceChildren(...acciones);
   mostrar($('#producto-pago-real'), Boolean(producto.enlacePago));
+  $('#producto-pago-real').textContent = esGratis(producto)
+    ? 'Es gratis. Payhip te pide solo tu correo para entregarte el archivo.'
+    : 'Pago con tarjeta en Payhip. Recibes tu descarga al aprobarse el pago.';
+  mostrar($('#producto-calculadora'), Boolean(producto.calculadora));
 
   const favorito = $('#producto-favorito');
   const esFavorito = estado.favoritos.includes(id);
@@ -563,7 +574,7 @@ function pintarFavoritos() {
     if (producto.enPreparacion) {
       principal = crearAviso(producto, `${clase} boton--borde`);
     } else if (producto.enlacePago) {
-      principal = crearEnlacePago(producto, { clase, id, foco: 'principal', texto: 'Comprar', etiqueta: `Comprar: ${producto.titulo}` });
+      principal = crearEnlacePago(producto, { clase, id, foco: 'principal' });
     } else if (estado.carrito.includes(id)) {
       principal = crearBoton({ clase: `${clase} boton--verde`, accion: 'ver-carrito', id, foco: 'principal', texto: 'En el carrito' });
     } else {
@@ -642,7 +653,7 @@ function pintar({ cambio = false } = {}) {
   $$('.vista').forEach((seccion) => mostrar(seccion, seccion.dataset.vista.split(' ').includes(ruta.vista)));
 
   const pintores = {
-    inicio: () => pintarTarjetas($('#inicio-destacados'), ['rentas', 'finiquito', 'claude', 'laboral', 'primera'].map((id) => porId.get(id))),
+    inicio: () => pintarTarjetas($('#inicio-destacados'), DESTACADOS.map((id) => porId.get(id)).filter((p) => !p.enPreparacion).slice(0, 5)),
     tienda: () => pintarCatalogo(ruta),
     categoria: () => pintarCatalogo(ruta),
     producto: () => pintarProducto(ruta.dato),
