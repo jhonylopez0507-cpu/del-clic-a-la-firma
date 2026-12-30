@@ -20,11 +20,11 @@
 const CORREO = "jonathan.lopez05@icloud.com";
 
 // Pase anual: todos los contratos y compendios, con sus versiones nuevas
-// durante un año. Mientras no tenga enlace, su página dice "Avísame".
-// Al crearlo en Payhip, pega su enlace entre las comillas:
+// durante un año. Su enlace de Payhip va entre las comillas.
+// Si se queda vacío, el botón de su página dice "Avísame".
 const PASE = {
   precio: 599,
-  enlacePago: "",
+  enlacePago: "https://payhip.com/b/RFkAB",
 };
 
 // El carrito, el pago y la biblioteca son de prueba, no cobran.
