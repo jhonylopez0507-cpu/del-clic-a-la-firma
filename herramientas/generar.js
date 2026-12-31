@@ -108,7 +108,7 @@ function poner(texto, raiz) {
 }
 
 // Cuenta las visitas de cada página
-const VISITAS = '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "54f48605f6f748f58bffc34a0dd0687d"}\'></script><!-- End Cloudflare Web Analytics -->';
+const VISITAS = '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "944545b2361142d39ca221d79d7c5492"}\'></script><!-- End Cloudflare Web Analytics -->';
 
 const botonAgregar = (producto) => `<button class="agregar" type="button" data-agregar="${producto.id}" aria-pressed="false" aria-label="Agregar al carrito: ${limpio(producto.titulo)}"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></button>`;
 
