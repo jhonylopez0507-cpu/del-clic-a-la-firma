@@ -4,11 +4,12 @@
    2. Ayudas
    3. Leer el formulario
    4. Pintar la hoja
-   5. Lo que sigue: fechas, mensaje y libro
+   5. Lo que sigue: fechas, mensaje y recomendaciones
    6. Acciones y arranque
 
-   Las cuentas están en js/finiquito.js. Nada de lo que se
-   escribe sale del dispositivo.
+   Las cuentas están en js/finiquito.js y las ayudas ($, crear,
+   avisar) en js/comun.js. Nada de lo que se escribe sale del
+   dispositivo.
    ========================================================= */
 
 'use strict';
@@ -40,18 +41,9 @@ const EJEMPLO = { fechaEntrada: '2021-01-15', fechaSalida: '2027-06-30', sueldo:
 const LLAVE = 'delclicalafirma.calculadora';
 
 /* ---------- 2. Ayudas ---------- */
-const $ = (selector, raiz = document) => raiz.querySelector(selector);
-const $$ = (selector, raiz = document) => [...raiz.querySelectorAll(selector)];
 const formulario = $('#formulario');
 const campo = (nombre) => formulario.elements[nombre];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-
-function crear(etiqueta, clase = '', texto = '') {
-  const elemento = document.createElement(etiqueta);
-  if (clase) elemento.className = clase;
-  if (texto) elemento.textContent = texto;
-  return elemento;
-}
 
 const pesos = (numero) => '$' + numero.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const cifra = (numero, decimales = 2) => numero.toLocaleString('es-MX', { maximumFractionDigits: decimales });
@@ -63,15 +55,6 @@ const fechaEnLetra = (texto) => enUtc(texto, { day: 'numeric', month: 'long', ye
 function numeroDe(nombre) {
   const numero = parseFloat(String(campo(nombre).value).replace(/[^\d.]/g, ''));
   return Number.isFinite(numero) ? numero : 0;
-}
-
-let temporizador;
-function avisar(mensaje) {
-  const caja = $('#notificacion');
-  caja.textContent = mensaje;
-  caja.classList.add('notificacion--visible');
-  clearTimeout(temporizador);
-  temporizador = setTimeout(() => caja.classList.remove('notificacion--visible'), 3500);
 }
 
 /* ---------- 3. Leer el formulario ---------- */
@@ -360,16 +343,10 @@ function mensajeDe(resultado, datos) {
   return ['Antes de firmar necesito el desglose de mi finiquito por escrito.', '', `Entré el ${fechaEnLetra(datos.fechaEntrada)} y mi último día fue el ${fechaEnLetra(datos.fechaSalida)}. Mi salario diario es de ${pesos(resultado.salario.diario)}. Mis cuentas dan:`, ...cuenta, '', 'Si su cuenta es distinta, revisemos juntos la diferencia, por favor.'].join('\n');
 }
 
-function pintarLibro(quien) {
-  const paga = quien === 'paga';
-  $('#libro-portada').src = `images/portadas/${paga ? 'laboral' : 'finiquito'}.webp`;
-  $('#libro-titulo').textContent = paga ? 'El próximo contrato, bien desde el primer día' : 'La cuenta ya está. Falta la plática';
-  $('#libro-parrafo').textContent = paga
-    ? 'El contrato individual de trabajo trae la jornada de 46 horas, el registro de entrada y salida, y una guía con lo que cuesta un empleo además del sueldo. En Word, para todo México, $149.'
-    : 'El libro dice qué revisar antes de firmar, qué contestar si ofrecen menos, qué llevar a la conciliación y qué hacer si no pagan. Trae 13 textos listos para copiar. 156 páginas, $99.';
-  const enlace = $('#libro-enlace');
-  enlace.textContent = paga ? 'Ver el contrato' : 'Ver el libro';
-  enlace.href = `./#producto-${paga ? 'laboral' : 'finiquito'}`;
+// Lo que se recomienda después de la cuenta cambia según quién la hace y cómo terminó
+function mostrarLoQueSirve({ quien, salida }) {
+  $$('[data-para]').forEach((parte) => { parte.hidden = parte.dataset.para !== quien; });
+  $$('[data-salida]').forEach((parte) => { parte.hidden = parte.dataset.salida !== salida; });
 }
 
 /* ---------- 6. Acciones y arranque ---------- */
@@ -389,7 +366,6 @@ function actualizar() {
   $('#bloque-indemnizacion').hidden = !(caso.juicio || caso.compensacion);
   $('#meses-texto').textContent = datos.mesesJuicio ? plural(datos.mesesJuicio, 'mes', 'meses') : 'Sin juicio';
   $('#titulo-oferta').textContent = datos.quien === 'paga' ? '¿Ya hiciste una oferta?' : '¿Ya te ofrecieron algo?';
-  $('#carta-renuncia').hidden = !(datos.quien === 'trabaja' && datos.salida === 'renuncia');
 
   const error = errorDeFechas(datos);
   const cajaError = $('#error-fechas');
@@ -416,7 +392,7 @@ function actualizar() {
   pintarFechas(usados);
   $('#titulo-mensaje').textContent = datos.quien === 'paga' ? 'Avisa que ya está listo' : 'Pide el desglose por escrito';
   $('#mensaje').textContent = mensajeDe(resultado, usados);
-  pintarLibro(datos.quien);
+  mostrarLoQueSirve(datos);
   $('#barra-total').hidden = !completo;
   $('#barra-rotulo').textContent = caso.meses ? 'Liquidación' : 'Total';
   medirHoja();
@@ -452,7 +428,7 @@ function resumen() {
     ...(resultado.caso.id === 'muerte' ? [] : [`En la mano, aproximado: ${pesos(resultado.neto)}`]),
     '',
     'Hecho con la calculadora de finiquito de Del Clic a la Firma:',
-    'https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito',
+    $('link[rel="canonical"]').href,
   ].join('\n');
 }
 
@@ -535,10 +511,6 @@ new IntersectionObserver(([entrada]) => {
 
 addEventListener('resize', medirHoja);
 document.fonts?.ready.then(medirHoja);
-
-// En el celular el menú se recorre de lado: se acomoda para que se vea en qué página estás
-const actual = $('.menu__enlace[aria-current]');
-actual.parentElement.scrollLeft = actual.offsetLeft - 90;
 
 $('#fecha-hoy').textContent = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
 recuperar();

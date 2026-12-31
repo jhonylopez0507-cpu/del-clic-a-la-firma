@@ -1,4 +1,4 @@
-# Del Clic a la Firma · Ebooks de derecho, web e inteligencia artificial
+# Del Clic a la Firma · Contratos, leyes explicadas y ebooks
 
 ## Descripción del proyecto
 
@@ -6,114 +6,123 @@
 
 **Usar la calculadora:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito
 
-Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks y compendios de leyes en PDF, y contratos en Word listos para llenar. También tiene una calculadora de finiquito gratis.
+Del Clic a la Firma es una tienda en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende contratos en Word listos para llenar, compendios de leyes y ebooks en PDF. También tiene una calculadora de finiquito gratis.
 
-Su catálogo tiene 32 archivos: diez ebooks, tres compendios de leyes con su guía, y diecinueve contratos, convenios, cartas y avisos. De estos últimos, nueve sirven en todo México y diez traen una versión para la Ciudad de México y otra para el Estado de México. Las cuatro cartas son gratis. El pase anual incluye todos los contratos y compendios, con sus versiones nuevas durante un año, en un solo pago. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo que todavía no tiene enlace de Payhip aparece como "Próximamente".
+Su catálogo tiene 32 archivos: diecinueve contratos, convenios, cartas y avisos; tres compendios de leyes con su guía, y diez ebooks. De los contratos, nueve sirven en todo México y diez traen una versión para la Ciudad de México y otra para el Estado de México. Las cuatro cartas son gratis. El pase anual incluye todos los contratos y compendios, con sus versiones nuevas durante un año, en un solo pago. El cobro y la entrega se hacen en Payhip, con Mercado Pago.
 
 ## Qué encontrarás aquí
 
-- Inicio con un librero en 3D de 32 tomos: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
-- Títulos que suben, portadas que se inclinan y un panel de contratos que avanza a distinta velocidad.
-- Calculadora de finiquito y liquidación 2027: diez formas de terminar un trabajo, cada concepto con su operación y su artículo, el impuesto aproximado, las fechas límite para el calendario y una hoja lista para imprimir.
-- Categorías, productos destacados y una muestra del contrato de arrendamiento: al cambiar la renta se escriben la cantidad en letra y el depósito, y la firma se dibuja sola.
-- Pase anual: sus condiciones en una hoja, el precio de cada archivo contra el del pase, un ejemplo de hoja de cambios y preguntas.
-- Tienda con filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
-- Buscador que no distingue acentos ni plurales, reconoce otras palabras ("alquiler", "coche", "despido") y pone primero lo que lleva la palabra en el título.
-- Página de cada producto, con su índice o sus cláusulas de muestra y otros archivos relacionados. Los libros tienen un botón para leer una muestra gratis. Los contratos enseñan cuatro páginas por dentro, la ley en que se basan y lo que se descarga.
-- Botón "Comprar ahora" que lleva al pago seguro con tarjeta en Payhip.
-- Botón "Avísame" en lo que todavía no sale: abre un correo ya escrito.
-- Favoritos, página del autor, nosotros y avisos legales.
+- Una portada con dos vistas: los ebooks en su librero y los contratos en su carpeta. Se cambia con un toque.
+- Un librero giratorio con los diez ebooks. Al tocar un libro sale al frente, con su precio y su botón. También se mueve arrastrando y con el teclado.
+- Una hoja que se llena y se firma sola según lo que vas a firmar: una renta, un empleo, una renuncia, un préstamo, la venta de un auto o una página web.
+- Un índice por situación ("Voy a contratar a alguien", "Se terminó un trabajo") con el precio de cada archivo.
+- Una página para cada producto, con su propia dirección, sus páginas por dentro, la ley en que se apoya, sus preguntas y lo que va bien junto. Los libros tienen una muestra gratis.
+- Una tienda con buscador y filtros por tipo y por estado. El buscador no distingue acentos ni plurales y reconoce otras palabras, como "coche" o "despido".
+- Un carrito que junta varios archivos en un solo pago y avisa cuando conviene más el pase anual.
+- El pase anual, con la cuenta de lo que trae contra comprar uno por uno.
+- La calculadora de finiquito y liquidación 2027: diez formas de terminar un trabajo, cada concepto con su operación y su artículo, el impuesto aproximado, las fechas límite para el calendario y una hoja lista para imprimir.
+- Página del autor, con su foto y su cédula profesional, avisos legales y contacto por WhatsApp y correo.
 
 ```
-├── index.html          Todas las pantallas y las plantillas
+├── index.html          Portada
+├── tienda/             Todo el catálogo, con buscador y filtros
+├── contratos/          Una página por contrato (se arman solas)
+├── compendios/         Una página por compendio (se arman solas)
+├── ebooks/             Una página por libro (se arman solas)
+├── carrito/            Varios archivos en un solo pago
+├── pase-anual/         El pase y lo que incluye
+├── calculadora-de-finiquito.html
+├── autor/  avisos/     Quién lo hace, privacidad, términos y reembolsos
 ├── 404.html            Aviso cuando una dirección no existe
-├── calculadora-de-finiquito.html   La calculadora, en su propia página
 ├── css/styles.css      Estilos (primero celular, luego computadora)
-├── css/efectos.css     Estilos del librero, los paneles y el pie
 ├── css/calculadora.css Estilos de la calculadora y de su versión impresa
 ├── js/datos.js         Catálogo: aquí se agregan o cambian productos
-├── js/utilidades.js    Pesos, cantidad en letra y validaciones
-├── js/app.js           Estado, pantallas, acciones y eventos
-├── js/efectos.js       Librero giratorio y movimiento
+├── js/comun.js         Carrito, buscador y avisos de todas las páginas
+├── js/inicio.js        Las dos vistas de la portada y la hoja que se firma
+├── js/librero.js       El librero giratorio
+├── js/tienda.js        Buscador y filtros
+├── js/carrito.js       Suma, consejo del pase y enlace de pago
+├── js/ficha.js         Barra de compra y muestras de cada producto
 ├── js/finiquito.js     Las cuentas: salarios mínimos, UMA, impuesto y fórmulas
 ├── js/calculadora.js   Lo que se ve en la calculadora
-├── images/             Fotos y portadas
-├── images/dentro/      Páginas de muestra de cada contrato
-├── images/librero/     Portadas y lomos para el librero
-├── screenshots/        Capturas para este documento
+├── js/utilidades.js    Pesos y cantidad en letra
+├── herramientas/       El programa que arma las páginas y sus piezas
+├── fonts/              Tipografías
+├── images/             Portadas, páginas por dentro, el librero e imágenes para compartir
 ├── wrangler.jsonc      Configuración de Cloudflare
 ├── .assetsignore       Lo que Cloudflare no publica
-├── sitemap.xml         Las páginas que Google debe conocer
-├── robots.txt          Permiso para los buscadores
-└── _headers            Encabezados de seguridad
+├── _headers            Seguridad y tiempo que el navegador guarda cada archivo
+└── sitemap.xml  robots.txt  Lo que lee Google
 ```
 
 **Capturas**
 
-![Inicio en computadora](screenshots/inicio.png)
+![Portada con el librero de los ebooks](screenshots/inicio.jpg)
 
-![Tienda](screenshots/tienda.png)
+![Portada con los contratos](screenshots/hoja.jpg)
 
-![Pase anual](screenshots/pase.png)
+![Página de un contrato](screenshots/producto.jpg)
 
-![Calculadora de finiquito](screenshots/calculadora.png)
+![Carrito](screenshots/carrito.jpg)
 
-![Inicio en celular](screenshots/celular.png)
+![Calculadora de finiquito](screenshots/calculadora.jpg)
+
+![Portada, producto y calculadora en celular](screenshots/celular.jpg)
 
 ## Características técnicas
 
-- HTML semántico, con etiquetas `<template>` para las piezas que se repiten.
-- CSS con variables, Grid, Flexbox y media queries. Nombres de clase estilo BEM.
-- La hoja de muestra usa `@container`: cambia según el espacio que tiene, no según la pantalla, y sus cuatro esquineros salen de una sola imagen con `border-image`.
-- JavaScript sin librerías ni compilación.
-- Librero en 3D hecho con `perspective` y `rotateY` de CSS. JavaScript calcula el lugar y el giro de cada tomo, y acomoda sus tres caras por separado para que también se vea completo en Safari.
-- Las portadas del librero se cargan conforme se acercan, para no gastar datos de más.
-- Las animaciones usan `transform` y `opacity`, y se detienen cuando no se ven. Si el equipo pide "menos movimiento", la página se queda quieta.
-- Navegación por la dirección (`#tienda`, `#producto-claude`), así funciona el botón "Atrás".
-- Los favoritos se guardan con `localStorage`. Si el navegador lo bloquea, la tienda sigue funcionando.
-- Accesibilidad: etiquetas en los campos, manejo del foco y enlace para saltar al contenido.
-- Las cuentas de la calculadora están separadas de la pantalla (`finiquito.js` no toca el HTML), así se pueden probar solas.
-- Lo que se escribe en la calculadora no sale del dispositivo: no hay servidor ni formularios.
-- El texto que escribe el visitante se muestra con `textContent`, no con `innerHTML`.
-- El carrito, el pago y la biblioteca de prueba siguen en el código, ocultos con `CARRITO_ACTIVO` en `js/datos.js`.
+- HTML semántico y una dirección por producto, con su título, su descripción, sus datos para Google (`Product`, `BreadcrumbList`) y su propia imagen al compartirla.
+- Un programa en Node, sin dependencias, arma 35 páginas con los datos de `js/datos.js`. Cambiar un precio en ese archivo lo cambia en todo el sitio.
+- CSS con variables, Grid, Flexbox y consultas de contenedor (`@container` y `cqi`): el título de la portada siempre cabe en dos renglones, y las hojas de muestra se acomodan al espacio que tienen.
+- JavaScript sin librerías. Sin JavaScript también se puede ver todo y comprar; solo faltan el librero, el carrito, los filtros y la calculadora.
+- El librero gira con transformaciones 3D de CSS y JavaScript propio. El nicho de madera es una imagen 3D hecha para esta página, con la misma perspectiva que los libros. Se detiene con un botón, y no gira solo si el equipo pide "menos movimiento".
+- El carrito se guarda en `localStorage` y arma un enlace de pago de Payhip con varios archivos.
+- Tipografías propias en `woff2`, con letras de respaldo ajustadas para que la página no brinque al cargar.
+- Portadas en dos tamaños con `srcset`, para gastar menos datos en el celular.
+- Accesibilidad: contraste, foco visible, etiquetas, enlace para saltar al contenido y respeto a "menos movimiento". Sin avisos en axe.
+- En Lighthouse, para celular: 98 a 100 en rendimiento y 100 en accesibilidad y SEO, medido en pruebas locales.
+- Las cuentas de la calculadora están separadas de la pantalla (`finiquito.js` no toca el HTML). Lo que se escribe ahí no sale del dispositivo.
+- Los enlaces de la versión anterior (`#producto-renta`, `#pase`) llevan solos a su página nueva.
 
 ## Cómo se hizo
 
-Primero se diseñaron las pantallas y después se programaron en HTML, CSS y JavaScript, sin plantillas de terceros. El diseño y el código se desarrollaron con apoyo de Claude (inteligencia artificial). La estructura está separada en datos, utilidades y lógica para que sea fácil de mantener.
+La página toma el lenguaje de sus propios documentos: la carpeta de piel de las portadas, el amarillo de lo que falta por llenar y la tinta azul de lo ya escrito. Primero se diseñaron las pantallas para celular y después se programaron en HTML, CSS y JavaScript, sin plantillas de terceros. El diseño y el código se desarrollaron con apoyo de Claude (inteligencia artificial).
 
 ## Instalación y uso
 
 1. Descarga y descomprime el proyecto. Conserva las carpetas como están.
-2. Abre `index.html` en tu navegador. No hay nada que instalar.
-3. Para editar, usa Visual Studio Code. La extensión Live Server recarga la página al guardar.
+2. Ábrelo en Visual Studio Code y usa la extensión Live Server para verlo.
+3. Si cambias `js/datos.js`, arma las páginas con `node herramientas/generar.js` (pide tener Node). Si no lo tienes, no pasa nada: Cloudflare lo corre solo en cada `git push`.
 
-**Poner un producto a la venta**
+**Agregar un producto**
 
 1. Crea el producto en Payhip y copia su enlace.
-2. En `js/datos.js`, busca el producto y borra la línea `enPreparacion: true,`.
-3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
-4. En `busca` pon otras palabras con que la gente lo puede buscar, y en `relacionados`, los `id` de cinco productos parecidos.
+2. En `js/datos.js`, copia un producto parecido y cambia sus datos. `pagina` es el nombre que lleva en la dirección, `seo` el título para Google (hasta 60 letras) y `resumen` la descripción (hasta 155).
+3. En `enlacePago` pega el enlace de Payhip, y agrega su `id` en `GRUPOS`, en la sección que le toca.
+4. Guarda su portada en `images/portadas/` y sus páginas por dentro en `images/dentro/`, con el `id` como nombre y en formato `.webp`.
 
-**Poner a la venta el pase anual:** crea el pase en Payhip como "Bundle", con un solo pago. Copia su enlace y pégalo en `js/datos.js`, en `PASE`, entre las comillas de `enlacePago`. Ahí mismo está su precio, que debe ser igual al de Payhip. Lo que incluye y la suma por separado se calculan solos.
+5. Si es un ebook, agrégale `tomo`, con sus medidas, el color de su lomo y un texto corto. Sale solo en el librero de la portada. La imagen de su lomo es opcional: va en `images/estante/`, con el nombre `<id>-lomo.webp`.
 
-**Regalar un producto:** en `js/datos.js` escribe `precio: 0,`. Sale como "Gratis" y su botón dice "Descargar gratis". En Payhip, el precio también va en 0.
+**Cambiar un precio:** cámbialo en `js/datos.js` y en Payhip. Lo que suma el pase se calcula solo.
 
-**Actualizar la calculadora:** cada enero cambian los salarios mínimos y cada febrero la UMA. Todos los valores están al principio de `js/finiquito.js`: agrega un renglón a `SALARIO_MINIMO` o a `UMA`, y en enero mueve `SALIDA_MAXIMA` al año nuevo. Los renglones anteriores se quedan, para poder calcular salidas de antes.
+**Regalar un producto:** escribe `precio: 0,`. Sale como "Gratis" y su botón dice "Descargar gratis". En Payhip, el precio también va en 0.
 
-**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`. Para que un producto nuevo salga en el librero, agrega su `id` en `ORDEN` y, si es un libro, sus medidas en `TOMOS`, en `js/efectos.js`.
+**Usar un dominio propio:** cambia `SITIO` en `js/datos.js`. Se actualiza en todas las páginas, en el mapa del sitio y al compartir.
 
-**Publicar cambios en CSS o JavaScript:** en `index.html` y en `calculadora-de-finiquito.html`, cambia el número que va después de `?v=` en las líneas que cargan esos archivos. Así el navegador de quien ya visitó la tienda baja la versión nueva y no mezcla archivos viejos.
+**Quitar WhatsApp:** deja vacío `WHATSAPP` en `js/datos.js`. Se quitan los botones y queda el teléfono.
 
-**Quitar el movimiento:** borra en `index.html` la línea de `js/efectos.js`. La tienda funciona igual.
+**Cambiar o quitar la cédula:** está en `CEDULA`, en `js/datos.js`. Si la dejas vacía, se quita de todas las páginas. Tu foto está en `images/autor.webp` y, en chico, en `images/autor-chica.webp`.
+
+**Actualizar la calculadora:** cada enero cambian los salarios mínimos y cada febrero la UMA. Los valores están al principio de `js/finiquito.js`: agrega un renglón a `SALARIO_MINIMO` o a `UMA`, y en enero mueve `SALIDA_MAXIMA` al año nuevo. Los renglones anteriores se quedan, para poder calcular salidas de antes.
 
 **Importante:** los archivos que se venden (PDF, Word, Excel y ZIP) nunca van en este repositorio, porque es público y cualquiera podría descargarlos sin pagar. Payhip los entrega después del pago.
 
-**Publicar:** la tienda se publica con Cloudflare Workers, conectado a este repositorio. Cada `git push` actualiza la página. En `wrangler.jsonc` está el nombre del proyecto y en `.assetsignore`, lo que no se publica. GitHub Pages no sirve para la tienda, porque sus reglas no permiten el comercio electrónico.
+**Publicar:** la tienda se publica con Cloudflare Workers, conectado a este repositorio. Cada `git push` arma las páginas y actualiza la tienda.
 
 ## Tecnologías principales
 
-HTML5 · CSS3 · JavaScript (ES2020) · Google Fonts (Besley, Nunito Sans y Courier Prime) · Payhip y Mercado Pago para el cobro · Cloudflare Workers para la publicación · Cloudflare Web Analytics para contar las visitas
+HTML5 · CSS3 · JavaScript · Node.js para armar las páginas · Besley y Source Sans 3 (tipografías libres) · Payhip y Mercado Pago para el cobro · Cloudflare Workers para la publicación · Cloudflare Web Analytics para contar las visitas
 
 ## Por qué es diferente
 
-Junta dos oficios que casi nunca vienen juntos: el derecho y el desarrollo web. No solo enlista archivos: deja ver por dentro cada libro antes de comprarlo, escribe la cantidad en letra mientras cambias la renta y dice en qué ley se basa cada documento. La calculadora no da solo un total: enseña cada operación para que cualquiera la pueda revisar.
+Junta dos oficios que casi nunca vienen juntos: el derecho y el desarrollo web. No solo enlista archivos: enseña cada contrato por dentro, dice en qué ley se apoya y en qué estado sirve, y deja leer los libros antes de comprarlos. La calculadora no da solo un total: enseña cada operación para que cualquiera la pueda revisar.

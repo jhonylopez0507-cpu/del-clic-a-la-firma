@@ -1,6 +1,6 @@
 /* =========================================================
    Del Clic a la Firma · calculadora de finiquito
-   Se usa junto con styles.css y efectos.css.
+   Se usa junto con styles.css.
    1. Página y formulario
    2. La carpeta y la hoja del cálculo
    3. Lo que sigue: fechas, mensaje y libro
@@ -10,11 +10,6 @@
    ========================================================= */
 
 /* ---------- 1. Página y formulario ---------- */
-.calculadora {
-  --linea: #d9c9b8;
-  --papel-hoja: #fffefb;
-}
-
 .calculadora__cuerpo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -38,16 +33,16 @@
 }
 
 .calculadora__quien .selector__opciones {
-  border-color: var(--noche);
+  border-color: var(--marino);
 }
 
 .calculadora__quien .selector__opciones span {
-  color: var(--noche);
+  color: var(--marino);
 }
 
 .calculadora__quien .selector__opciones input:checked + span {
-  background: var(--noche);
-  color: var(--crema);
+  background: var(--marino);
+  color: var(--papel);
 }
 
 .bloque {
@@ -63,7 +58,7 @@
 .ayuda {
   font-size: 15.5px;
   line-height: 1.45;
-  color: var(--tinta-suave);
+  color: var(--suave);
 }
 
 .ayuda--caso {
@@ -71,7 +66,7 @@
   padding-left: 14px;
   border-left: 3px solid var(--oro);
   font-size: 16px;
-  color: var(--tinta);
+  color: var(--marino);
 }
 
 /* Cómo terminó: un renglón de etiquetas que se eligen */
@@ -100,21 +95,21 @@
   place-items: center;
   min-height: 46px;
   padding: 4px 16px;
-  border: 1.5px solid var(--borde-fuerte);
+  border: 1.5px solid var(--linea-fuerte);
   border-radius: 23px;
-  background: var(--hoja);
+  background: var(--papel);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .salida input:hover + span {
-  border-color: var(--noche);
+  border-color: var(--marino);
 }
 
 .salida input:checked + span {
-  border-color: var(--noche);
-  background: var(--noche);
-  color: var(--crema);
+  border-color: var(--marino);
+  background: var(--marino);
+  color: var(--papel);
 }
 
 .salida input:focus-visible + span {
@@ -170,7 +165,7 @@ input[type="date"]::-webkit-date-and-time-value {
   position: absolute;
   left: 14px;
   top: 50%;
-  color: var(--tinta-suave);
+  color: var(--suave);
   transform: translateY(-50%);
 }
 
@@ -182,8 +177,8 @@ input[type="date"]::-webkit-date-and-time-value {
 .calculado {
   justify-self: start;
   padding: 2px 10px;
-  background: var(--marca);
-  font: 700 18px / 1.6 var(--maquina);
+  background: var(--campo);
+  font: 700 18px / 1.6 var(--texto);
 }
 
 .casilla--alta {
@@ -207,20 +202,20 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 .deslizador output {
-  font: 700 18px / 1.4 var(--maquina);
+  font: 700 18px / 1.4 var(--texto);
 }
 
 .calculadora input[type="range"] {
   width: 100%;
   min-height: 44px;
   margin: 0;
-  accent-color: var(--noche);
+  accent-color: var(--marino);
 }
 
 .bloque--plegado {
   display: block;
   padding-block: 4px;
-  border-block: 1px solid var(--borde-fuerte);
+  border-block: 1px solid var(--linea-fuerte);
 }
 
 .bloque--plegado summary {
@@ -241,7 +236,7 @@ input[type="date"]::-webkit-date-and-time-value {
   position: absolute;
   right: 6px;
   top: 50%;
-  font: 400 28px / 1 var(--maquina);
+  font: 400 28px / 1 var(--texto);
   transform: translateY(-50%);
 }
 
@@ -266,7 +261,9 @@ input[type="date"]::-webkit-date-and-time-value {
   margin-inline: calc(var(--margen) * -0.55);
   padding: clamp(20px, 5vw, 46px) clamp(16px, 4.4vw, 44px);
   border-radius: 10px;
-  background: var(--noche) url("../images/piel-azul.webp") 50% 0 / cover;
+  background:
+    radial-gradient(110% 70% at 82% 0, rgba(150, 180, 240, 0.3), rgba(20, 33, 61, 0) 58%),
+    var(--marino) url("../images/mesa.webp") 0 0 / 400px;
   box-shadow: 0 26px 44px -22px rgba(10, 18, 40, 0.75);
 }
 
@@ -282,9 +279,40 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .calculo {
   position: relative;
-  background: var(--papel-hoja);
+  background: var(--papel);
   color: #222a37;
   box-shadow: 0 2px 4px rgba(4, 8, 20, 0.4), 0 18px 30px -10px rgba(4, 8, 20, 0.7);
+}
+
+/* El lugar que va a ocupar la cuenta, para que nada brinque al pintarla */
+.calculo__caso:empty {
+  min-height: 28px;
+}
+
+#calculo-datos:empty {
+  min-height: 190px;
+}
+
+#calculo-grupos:empty {
+  min-height: 444px;
+}
+
+#calculo-impuesto:empty {
+  min-height: 190px;
+}
+
+@media (min-width: 560px) {
+  #calculo-datos:empty {
+    min-height: 142px;
+  }
+
+  #calculo-grupos:empty {
+    min-height: 412px;
+  }
+
+  #calculo-impuesto:empty {
+    min-height: 140px;
+  }
 }
 
 /* Los esquineros que sujetan la hoja */
@@ -308,12 +336,12 @@ input[type="date"]::-webkit-date-and-time-value {
 .calculo__cabeza {
   padding: 30px clamp(20px, 4.4vw, 34px) 18px clamp(24px, 5.4vw, 44px);
   border-bottom: 3px solid #c99f4c;
-  background: var(--noche) url("../images/remate.webp") 100% 50% / auto 100% no-repeat;
-  color: var(--crema);
+  background: var(--marino) url("../images/remate.webp") 100% 50% / auto 100% no-repeat;
+  color: var(--papel);
 }
 
 .calculo__titulo {
-  font: 700 clamp(21px, 5.2vw, 27px) / 1.2 var(--serif);
+  font: 700 clamp(21px, 5.2vw, 27px) / 1.2 var(--titulos);
 }
 
 .calculo__caso {
@@ -331,8 +359,21 @@ input[type="date"]::-webkit-date-and-time-value {
   border-radius: 5px;
   background: rgba(255, 254, 251, 0.92);
   color: #b3361f;
-  font: 700 22px / 1.4 var(--maquina);
+  font: 700 22px / 1.4 var(--texto);
   transform: rotate(-7deg);
+}
+
+/* En celular la hoja es angosta: el sello y el adorno se hacen a un lado */
+@media (max-width: 559px) {
+  .calculo__cabeza {
+    background-position: calc(100% + 74px) 50%;
+  }
+
+  .calculo__sello {
+    top: 84px;
+    right: 14px;
+    font-size: 18px;
+  }
 }
 
 .calculo:not(.calculo--ejemplo) .calculo__sello {
@@ -357,7 +398,7 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .calculo__datos dd {
   margin: 0;
-  font: 700 17px / 1.35 var(--maquina);
+  font: 700 17px / 1.35 var(--texto);
 }
 
 .grupo {
@@ -366,13 +407,14 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .grupo__cabeza {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
   padding: 8px 0 6px;
-  border-top: 2px solid var(--noche);
-  font: 700 18.5px / 1.35 var(--serif);
-  color: var(--noche);
+  border-top: 2px solid var(--marino);
+  font: 700 18.5px / 1.35 var(--titulos);
+  color: var(--marino);
 }
 
 .grupo__total {
@@ -408,7 +450,7 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .partida__monto {
   flex: none;
-  font: 700 clamp(15.5px, 4.15vw, 18px) / 1.35 var(--maquina);
+  font: 700 clamp(15.5px, 4.15vw, 18px) / 1.35 var(--texto);
 }
 
 .partida__detalle {
@@ -446,13 +488,13 @@ input[type="date"]::-webkit-date-and-time-value {
   gap: 2px 18px;
   margin-top: 6px;
   padding: 14px clamp(18px, 4.4vw, 34px) 15px;
-  background: var(--noche);
-  color: var(--crema);
+  background: var(--marino);
+  color: var(--papel);
   font-weight: 700;
 }
 
 .calculo__total strong {
-  font: 700 clamp(27px, 7vw, 35px) / 1.15 var(--serif);
+  font: 700 clamp(27px, 7vw, 35px) / 1.15 var(--titulos);
   font-variant-numeric: tabular-nums lining-nums;
   color: #f2d48c;
 }
@@ -473,7 +515,7 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 .calculo__neto strong {
-  font: 700 22px / 1.3 var(--maquina);
+  font: 700 22px / 1.3 var(--texto);
 }
 
 .calculo__nota {
@@ -505,7 +547,7 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 .oferta h3 {
-  font: 700 17.5px / 1.35 var(--serif);
+  font: 700 17.5px / 1.35 var(--titulos);
 }
 
 .oferta__barra {
@@ -553,20 +595,20 @@ input[type="date"]::-webkit-date-and-time-value {
   padding: 8px 18px;
   border: 1px solid #c99f4c;
   border-radius: 8px;
-  background: var(--noche);
-  color: var(--crema);
+  background: var(--marino);
+  color: var(--papel);
   text-decoration: none;
   box-shadow: 0 14px 26px -8px rgba(8, 14, 32, 0.7);
   transition: transform 0.25s ease-out, visibility 0.25s;
 }
 
 .barra-total:hover {
-  color: var(--crema);
+  color: var(--papel);
 }
 
 .barra-total strong {
   margin-left: 4px;
-  font: 700 21px / 1.2 var(--serif);
+  font: 700 21px / 1.2 var(--titulos);
   color: #f2d48c;
 }
 
@@ -603,7 +645,7 @@ input[type="date"]::-webkit-date-and-time-value {
   grid-template-columns: 92px minmax(0, 1fr);
   gap: 18px;
   padding-block: 14px;
-  border-top: 1px solid var(--borde-fuerte);
+  border-top: 1px solid var(--linea-fuerte);
 }
 
 .fechas__dia {
@@ -613,8 +655,8 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .fechas__dia strong {
   display: block;
-  font: 700 32px / 1.1 var(--serif);
-  color: var(--noche);
+  font: 700 32px / 1.1 var(--titulos);
+  color: var(--marino);
 }
 
 .fechas__item--limite .fechas__dia strong {
@@ -623,11 +665,11 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .fechas__dia span {
   font-size: 15px;
-  color: var(--tinta-suave);
+  color: var(--suave);
 }
 
 .fechas__titulo {
-  font: 700 17.5px / 1.35 var(--serif);
+  font: 700 17.5px / 1.35 var(--titulos);
 }
 
 .fechas__texto {
@@ -639,11 +681,16 @@ input[type="date"]::-webkit-date-and-time-value {
 .mensaje {
   margin-bottom: 20px;
   padding: clamp(20px, 3vw, 32px);
-  background: var(--hoja);
+  background: var(--papel);
   box-shadow: 0 1px 2px rgba(30, 12, 4, 0.25), 0 16px 26px -16px rgba(30, 12, 4, 0.5);
-  font: 400 16.5px / 1.55 var(--maquina);
+  font: 400 16.5px / 1.55 var(--texto);
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.libro {
+  background: var(--marino) url("../images/roseta.webp") calc(50% + 440px) 50% / 900px no-repeat;
+  color: #fff;
 }
 
 .libro__fila {
@@ -669,12 +716,58 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 .libro__texto .titulo-1 {
-  color: var(--crema);
+  color: var(--papel);
 }
 
-/* Al renunciar, se ofrece la carta gratis */
-.carta {
+/* Lo que conviene después de la cuenta */
+.despues {
+  margin-top: 20px;
+  padding: 18px 20px 10px;
+  background: var(--amarillo);
+}
+
+.despues__titulo {
+  font: 700 20px / 1.3 var(--titulos);
+}
+
+.despues ul {
+  margin-top: 6px;
+  list-style: none;
+}
+
+.despues li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px solid rgba(20, 33, 61, 0.25);
+  line-height: 1.35;
+}
+
+.despues a {
+  flex: 1;
+  padding-block: 12px;
+  color: var(--marino);
+  font-weight: 600;
+}
+
+.despues span {
+  flex: none;
+  font-weight: 700;
+}
+
+.antes {
+  max-width: 46em;
   margin-top: 16px;
+  list-style: none;
+}
+
+.antes li {
+  padding-block: 13px;
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.antes strong {
+  display: block;
 }
 
 /* ---------- 4. Explicaciones ---------- */
@@ -693,8 +786,20 @@ input[type="date"]::-webkit-date-and-time-value {
   overflow-x: auto;
 }
 
-.tabla-ancha .comparativa {
-  min-width: 540px;
+@media (min-width: 560px) {
+  .tabla-ancha .comparativa {
+    min-width: 540px;
+  }
+}
+
+@media (max-width: 559px) {
+  .tabla-ancha .comparativa {
+    font-size: 15.5px;
+  }
+
+  .tabla-ancha .comparativa :is(th, td) {
+    padding-right: 8px;
+  }
 }
 
 .formulas > div {
@@ -702,11 +807,11 @@ input[type="date"]::-webkit-date-and-time-value {
   grid-template-columns: minmax(0, 1fr);
   gap: 2px 28px;
   padding-block: 13px;
-  border-top: 1px solid var(--borde-fuerte);
+  border-top: 1px solid var(--linea-fuerte);
 }
 
 .formulas dt {
-  font: 700 18px / 1.4 var(--serif);
+  font: 700 18px / 1.4 var(--titulos);
 }
 
 .formulas dd {
@@ -788,6 +893,7 @@ input[type="date"]::-webkit-date-and-time-value {
   .calculadora__cabeza,
   .calculadora__formulario,
   .calculadora__acciones,
+  .despues,
   main > :not(.calculadora__cuerpo),
   .calculo::before,
   .carpeta::before {
@@ -842,6 +948,6 @@ input[type="date"]::-webkit-date-and-time-value {
     display: block;
     margin-top: 6px;
     font-weight: 700;
-    color: var(--noche);
+    color: var(--marino);
   }
 }

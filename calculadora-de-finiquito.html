@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-raiz="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora de finiquito y liquidación 2027, gratis | Del Clic a la Firma</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <meta name="description" content="Calcula tu finiquito o tu liquidación con el salario mínimo de 2027: aguinaldo, vacaciones, tres meses, prima de antigüedad e impuestos, paso a paso y con el artículo de la ley.">
+  <title>Calculadora de finiquito y liquidación 2027, gratis</title>
+  <meta name="description" content="Calcula tu finiquito o liquidación con los valores de 2027: cada concepto con su operación y su artículo de la ley. Gratis, sin registro.">
   <link rel="canonical" href="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito">
 
   <!-- Así se ve el enlace al compartirlo en WhatsApp o en redes -->
@@ -15,18 +14,20 @@
   <meta property="og:title" content="Calculadora de finiquito y liquidación 2027">
   <meta property="og:description" content="Escribe tus fechas y tu sueldo. Sale cada concepto con su operación, el artículo de la ley y las fechas para reclamar. Gratis y sin registro.">
   <meta property="og:url" content="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito">
-  <meta property="og:image" content="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/images/compartir-calculadora.jpg">
+  <meta property="og:image" content="https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/images/compartir/calculadora.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="La calculadora de finiquito con un cálculo de ejemplo">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20270101">
-  <link rel="stylesheet" href="css/efectos.css?v=20270101">
-  <link rel="stylesheet" href="css/calculadora.css?v=20270101">
+  <!-- zona:cabeza -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=srs5xm">
+  <!-- /zona:cabeza -->
+  <link rel="stylesheet" href="css/calculadora.css?v=srs5xm">
 
   <!-- Datos para que Google entienda la página -->
   <script type="application/ld+json">
@@ -135,42 +136,66 @@
   </script>
 </head>
 <body class="calculadora">
-  <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
+  <!-- Iconos que solo usa la calculadora -->
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-    <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></symbol>
     <symbol id="i-imprime" viewBox="0 0 24 24"><path d="M7 8.500V3.500h10v5M7 17H4V8.500h16V17h-3M7 14h10v6.500H7z"/></symbol>
     <symbol id="i-comparte" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H4.500v9h15v-9H18"/></symbol>
     <symbol id="i-copia" viewBox="0 0 24 24"><path d="M8.500 8.500h11v12h-11zM15.500 8.500v-5h-11v12h4"/></symbol>
     <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M3.500 5.500h17v15h-17zM3.500 10h17M8 3v4.500M16 3v4.500"/></symbol>
   </svg>
 
-  <a class="salto" href="#formulario">Saltar a la calculadora</a>
+  <!-- zona:encabezado -->
+  <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-carrito" viewBox="0 0 24 24"><path d="M2.500 4h3l2.400 11.200h10.400L20.800 7H6.400"/><circle cx="9.400" cy="19.400" r="1.600"/><circle cx="16.800" cy="19.400" r="1.600"/></symbol>
+    <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M20 12H4M10.5 5.5 4 12l6.5 6.5"/></symbol>
+    <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-sigue" viewBox="0 0 24 24"><path d="M8 4.8v14.4L19.5 12z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+    <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 3.500v12M7 11l5 5 5-5M4 20.500h16"/></symbol>
+    <symbol id="i-pago" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 9.800h19M6.500 15h4"/></symbol>
+    <symbol id="i-ley" viewBox="0 0 24 24"><path d="M12 3v17M7 20.500h10M4 6.500h16M7 6.500 3.500 14h7zM17 6.500 13.500 14h7z"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M6 2.800h8.500L19 7.300v14H6zM14.300 2.800v4.700H19M9 12h7M9 15.500h7"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M12 21.500c4.500-5 7-8.600 7-12a7 7 0 0 0-14 0c0 3.400 2.500 7 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></symbol>
+    <symbol id="i-equis" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+    <symbol id="i-firma" viewBox="0 0 24 24"><path d="M3 20h18M5 15.500 15.500 5l3.500 3.500L8.500 19l-4.200.7z"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20.500l1.300-4.200A8.500 8.500 0 1 1 8.600 19.400z"/><path d="M9 8.500c.2 3.500 2.800 6.200 6.500 6.600l1-1.700-2.300-1.100-.9 1c-1.300-.5-2.300-1.500-2.900-2.800l1-.9-.9-2.300z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <a class="salto" href="#contenido">Saltar al contenido</a>
 
   <header class="encabezado">
-    <div class="encabezado__barra textura-piel">
-      <div class="contenedor encabezado__fila">
-        <a class="logo" href="./">
-          <svg class="logo__simbolo" viewBox="14 10 176 176" aria-hidden="true"><path d="M52 18V30M29 27L38 36M75 27L66 36M22 49H35" stroke="#e8c67a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M52 46V134L74 114L89 148L108 140L93 107H122Z" fill="#fff3e0" stroke="#fff3e0" stroke-width="5" stroke-linejoin="round"/><path d="M99 144C108 172 128 176 139 152C150 126 162 122 157 145C153 166 166 165 181 143" stroke="#e8c67a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-          <span class="logo__nombre">Del Clic a la Firma<span class="logo__lema">Derecho y desarrollo web</span></span>
-        </a>
-      </div>
+    <div class="contenedor encabezado__fila">
+      <a class="logo" href="./">
+        <svg class="logo__simbolo" viewBox="14 10 176 176" aria-hidden="true"><path d="M52 18V30M29 27L38 36M75 27L66 36M22 49H35" stroke="#e8c67a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M52 46V134L74 114L89 148L108 140L93 107H122Z" fill="#fff3e0" stroke="#fff3e0" stroke-width="5" stroke-linejoin="round"/><path d="M99 144C108 172 128 176 139 152C150 126 162 122 157 145C153 166 166 165 181 143" stroke="#e8c67a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span class="logo__nombre">Del Clic a la Firma<span class="logo__lema">Derecho y desarrollo web</span></span>
+      </a>
+      <form class="buscador" id="buscador" action="tienda/" method="get" role="search">
+        <label class="solo-lector" for="busqueda">Buscar en la tienda</label>
+        <input id="busqueda" name="buscar" type="search" placeholder="Renta, finiquito, pagaré…" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
+      </form>
+      <button class="encabezado__boton encabezado__lupa" type="button" id="abrir-buscador" aria-expanded="false" aria-controls="buscador" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
+      <a class="encabezado__boton encabezado__carrito" href="carrito/"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg><span>Carrito</span> <span class="encabezado__cuenta" id="cuenta-carrito" hidden></span></a>
     </div>
-
     <nav class="menu" aria-label="Secciones">
       <div class="contenedor menu__lista">
-        <a class="menu__enlace" href="./">Inicio</a>
-        <a class="menu__enlace" href="./#tienda">Tienda</a>
-        <a class="menu__enlace" href="./#categoria-ebooks">Ebooks</a>
-        <a class="menu__enlace" href="./#categoria-contratos">Contratos</a>
-        <a class="menu__enlace" href="./#categoria-compendios">Compendios</a>
-        <a class="menu__enlace" href="./#pase">Pase anual</a>
-        <a class="menu__enlace" href="calculadora-de-finiquito.html" aria-current="page">Calculadora</a>
-        <a class="menu__enlace" href="./#nosotros">Nosotros</a>
+        <a class="menu__enlace" href="tienda/">Tienda</a>
+        <a class="menu__enlace" href="contratos/">Contratos</a>
+        <a class="menu__enlace" href="compendios/">Leyes</a>
+        <a class="menu__enlace" href="ebooks/">Ebooks</a>
+        <a class="menu__enlace" href="calculadora-de-finiquito" aria-current="page">Calculadora</a>
+        <a class="menu__enlace" href="pase-anual/">Pase anual</a>
+        <a class="menu__enlace" href="autor/">Autor</a>
       </div>
     </nav>
   </header>
+  <!-- /zona:encabezado -->
 
-  <main id="contenido">
+  <main id="contenido" tabindex="-1">
     <div class="contenedor calculadora__cuerpo">
       <div class="calculadora__cabeza">
         <h1 class="titulo-1">Calculadora de finiquito y&nbsp;liquidación 2027</h1>
@@ -353,6 +378,18 @@
           <button class="boton" type="button" data-accion="imprimir"><svg class="icono" aria-hidden="true"><use href="#i-imprime"/></svg>Imprimir o guardar PDF</button>
           <button class="boton boton--borde" type="button" data-accion="compartir"><svg class="icono" aria-hidden="true"><use href="#i-comparte"/></svg>Compartir</button>
         </div>
+        <div class="despues">
+          <h2 class="despues__titulo">¿Y ahora qué sigue?</h2>
+          <ul data-para="trabaja">
+            <li><a href="#antes-de-firmar">Tres cosas que revisar antes de firmar</a><span>Gratis</span></li>
+            <li data-salida="renuncia"><a data-enlace="cartas" href="contratos/carta-poder-y-carta-de-renuncia/">Tu carta de renuncia, que ya pide tu finiquito</a><span data-precio="cartas">Gratis</span></li>
+            <li><a data-enlace="finiquito" href="ebooks/finiquito-y-liquidacion/">Qué contestar si te ofrecen menos o no te pagan</a><span data-precio="finiquito">$99</span></li>
+          </ul>
+          <ul data-para="paga" hidden>
+            <li><a data-enlace="laboral" href="contratos/contrato-individual-de-trabajo/">El contrato de trabajo para tu siguiente contratación</a><span data-precio="laboral">$149</span></li>
+            <li><a data-enlace="kit" href="contratos/kit-46-horas/">El kit para firmar la jornada de 46 horas</a><span data-precio="kit">$149</span></li>
+          </ul>
+        </div>
       </section>
     </div>
 
@@ -366,17 +403,36 @@
         <h2 class="titulo-2" id="titulo-mensaje"></h2>
         <p class="mensaje" id="mensaje"></p>
         <button class="boton boton--borde" type="button" data-accion="copiar"><svg class="icono" aria-hidden="true"><use href="#i-copia"/></svg>Copiar el mensaje</button>
-        <p class="nota carta" id="carta-renuncia" hidden>¿Vas a renunciar? La carta es gratis y ya pide tu finiquito: <a class="enlace-fuerte" href="./#producto-cartas">Cuatro cartas listas para llenar</a>.</p>
       </div>
     </section>
 
-    <section class="noche libro" aria-label="Para seguir">
+    <section class="contenedor seccion seccion--sin-cabeza" id="antes-de-firmar" aria-labelledby="titulo-antes" data-para="trabaja">
+      <h2 class="titulo-2" id="titulo-antes">Antes de firmar, revisa esto</h2>
+      <ul class="antes">
+        <li><strong>No firmes hojas con fechas o cantidades en blanco.</strong> Si sobra un espacio, táchalo.</li>
+        <li><strong>No firmes que ya te pagaron si todavía no te pagan.</strong> Primero el dinero, después la firma. Y quédate con una copia.</li>
+        <li><strong>Si te despidieron, no firmes una renuncia.</strong> Con ese papel parece que te fuiste por tu gusto, y se complica cobrar la indemnización.</li>
+      </ul>
+    </section>
+
+    <section class="libro" aria-label="Para seguir" data-para="trabaja">
       <div class="contenedor libro__fila">
-        <img class="libro__portada" id="libro-portada" src="images/portadas/finiquito.webp" alt="" width="600" height="800" loading="lazy">
+        <img class="libro__portada" src="images/portadas/finiquito.webp" alt="" width="600" height="800" loading="lazy">
         <div class="libro__texto">
-          <h2 class="titulo-1" id="libro-titulo"></h2>
-          <p id="libro-parrafo"></p>
-          <a class="boton boton--crema" id="libro-enlace" href="./#producto-finiquito"></a>
+          <h2 class="titulo-1">La cuenta ya está. Falta la plática</h2>
+          <p>El libro dice qué revisar antes de firmar, qué contestar si ofrecen menos, qué llevar a la conciliación y qué hacer si no pagan. Trae 13 textos y formatos listos para copiar, en 156 páginas.</p>
+          <a class="boton boton--crema" data-enlace="finiquito" href="ebooks/finiquito-y-liquidacion/"><span>Ver el libro, <span data-precio="finiquito">$99</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="libro" aria-label="Para seguir" data-para="paga" hidden>
+      <div class="contenedor libro__fila">
+        <img class="libro__portada" src="images/portadas/laboral.webp" alt="" width="600" height="800" loading="lazy">
+        <div class="libro__texto">
+          <h2 class="titulo-1">El próximo contrato, bien desde el primer día</h2>
+          <p>El contrato individual de trabajo ya trae la jornada de 46 horas, el registro de entrada y salida, y una guía con lo que cuesta un empleo además del sueldo. En Word, para todo México.</p>
+          <a class="boton boton--crema" data-enlace="laboral" href="contratos/contrato-individual-de-trabajo/"><span>Ver el contrato, <span data-precio="laboral">$149</span></span></a>
         </div>
       </div>
     </section>
@@ -421,7 +477,7 @@
               <tr><th scope="row">Salario mínimo general</th><td>$348.12 al día</td><td>Todo 2027. Diario Oficial del 21 de diciembre de 2026</td></tr>
               <tr><th scope="row">Salario mínimo en la frontera norte</th><td>$462.91 al día</td><td>Todo 2027. Diario Oficial del 21 de diciembre de 2026</td></tr>
               <tr><th scope="row">UMA</th><td>$117.31 al día</td><td>Hasta el 31 de enero de 2027. Al publicarse la nueva se actualiza aquí</td></tr>
-              <tr><th scope="row">Tarifa del impuesto</th><td>De 1.92 % a 35 %</td><td>Anexo 8 de la Resolución Miscelánea Fiscal de 2026. Si sale otra para 2027, se cambia</td></tr>
+              <tr><th scope="row">Tarifa del impuesto</th><td>De 1.92&nbsp;% a 35&nbsp;%</td><td>Anexo 8 de la Resolución Miscelánea Fiscal de 2026. Si sale otra para 2027, se cambia</td></tr>
             </tbody>
           </table>
         </div>
@@ -461,47 +517,58 @@
           </details>
         </div>
       </section>
+      <p class="letra-chica">La calculadora da información general y no sustituye la asesoría de un abogado. Los valores oficiales se revisan cuando cambian.</p>
     </div>
   </main>
 
-  <footer class="pie pie--noche" id="pie">
+  <!-- zona:pie -->
+  <footer class="pie">
     <div class="contenedor pie__columnas">
-      <p class="pie__frase">Leída que fue esta página, la firma su autor en la <em>Ciudad de México.</em></p>
+      <div class="pie__cierre">
+        <p class="pie__frase">Leída que fue esta página, la firma su autor en el Estado de México.</p>
+        <p class="pie__autor"><a href="autor/">Jonathan Lopez</a>, cédula profesional 12040015</p>
+      </div>
       <nav class="pie__enlaces" aria-label="Tienda">
         <p class="pie__titulo">Tienda</p>
-        <a href="./#categoria-contratos">Contratos</a>
-        <a href="./#categoria-compendios">Compendios de leyes</a>
-        <a href="./#categoria-ebooks">Ebooks</a>
-        <a href="calculadora-de-finiquito.html">Calculadora de finiquito</a>
-        <a href="./#pase">Pase anual</a>
+        <a href="contratos/">Contratos y cartas</a>
+        <a href="compendios/">Leyes explicadas</a>
+        <a href="ebooks/">Ebooks</a>
+        <a href="pase-anual/">Pase anual</a>
+        <a href="calculadora-de-finiquito">Calculadora de finiquito</a>
       </nav>
       <nav class="pie__enlaces" aria-label="Avisos legales">
         <p class="pie__titulo">Legal</p>
-        <a href="./#legal-privacidad">Aviso de privacidad</a>
-        <a href="./#legal-terminos">Términos y condiciones</a>
-        <a href="./#legal-reembolsos">Facturas y reembolsos</a>
+        <a href="avisos/#privacidad">Aviso de privacidad</a>
+        <a href="avisos/#terminos">Términos y condiciones</a>
+        <a href="avisos/#reembolsos">Facturas y reembolsos</a>
       </nav>
       <div class="pie__enlaces">
         <p class="pie__titulo">Contacto</p>
+        <a href="https://wa.me/525643852908?text=Hola%2C%20vi%20la%20tienda%20Del%20Clic%20a%20la%20Firma%20y%20tengo%20una%20duda.">WhatsApp</a>
         <a href="tel:+525643852908">56 4385 2908</a>
         <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a>
         <span>La Paz, Estado de México</span>
       </div>
     </div>
     <div class="contenedor pie__marca" aria-hidden="true">
-      <p class="pie__nombre"><span>Del Clic</span> <span>a la Firma</span></p>
-      <svg class="pie__trazo" viewBox="40 618 526 122"><path pathLength="1" d="M52 700C96 640 152 616 158 650C164 690 92 738 92 706C92 668 206 640 232 662C250 678 214 712 240 710C276 706 296 650 330 652C356 654 318 706 350 704C392 700 402 672 440 672C486 672 508 686 552 662"/></svg>
+      <p class="pie__nombre">Del Clic a la&nbsp;Firma</p>
+      <svg class="pie__trazo" viewBox="40 618 526 122"><path d="M52 700C96 640 152 616 158 650C164 690 92 738 92 706C92 668 206 640 232 662C250 678 214 712 240 710C276 706 296 650 330 652C356 654 318 706 350 704C392 700 402 672 440 672C486 672 508 686 552 662"/></svg>
     </div>
-    <p class="contenedor pie__nota">La calculadora da información general y no sustituye la asesoría de un abogado. Los valores oficiales se revisan cuando cambian.</p>
+    <p class="contenedor pie__nota">Los contratos son modelos informativos y no sustituyen la asesoría de un abogado. Precios en pesos mexicanos. Claude es una marca de Anthropic; los ebooks sobre Claude son independientes y no oficiales. Las demás marcas que se mencionan, como ChatGPT, Uber o WhatsApp, son de sus dueños, que no patrocinan esta tienda.</p>
   </footer>
+
+  <div class="notificacion" id="notificacion" role="status"></div>
+  <!-- /zona:pie -->
 
   <!-- En el celular, el total siempre a la vista -->
   <a class="barra-total" id="barra-total" href="#resultado" hidden><span><span id="barra-rotulo">Total</span> <strong id="barra-monto"></strong></span><span class="barra-total__ver">Ver la cuenta</span></a>
 
-  <div class="notificacion" id="notificacion" role="status" aria-live="polite"></div>
 
-  <script src="js/finiquito.js?v=20270101" defer></script>
-  <script src="js/calculadora.js?v=20270101" defer></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54f48605f6f748f58bffc34a0dd0687d"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="js/comun.js?v=srs5xm" defer></script>
+  <script src="js/finiquito.js?v=srs5xm" defer></script>
+  <script src="js/calculadora.js?v=srs5xm" defer></script>
+  <!-- zona:visitas -->
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "54f48605f6f748f58bffc34a0dd0687d"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- /zona:visitas -->
 </body>
 </html>

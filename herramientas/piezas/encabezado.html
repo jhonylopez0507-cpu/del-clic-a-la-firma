@@ -1,0 +1,48 @@
+  <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-carrito" viewBox="0 0 24 24"><path d="M2.500 4h3l2.400 11.200h10.400L20.800 7H6.400"/><circle cx="9.400" cy="19.400" r="1.600"/><circle cx="16.800" cy="19.400" r="1.600"/></symbol>
+    <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M20 12H4M10.5 5.5 4 12l6.5 6.5"/></symbol>
+    <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-sigue" viewBox="0 0 24 24"><path d="M8 4.8v14.4L19.5 12z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+    <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 3.500v12M7 11l5 5 5-5M4 20.500h16"/></symbol>
+    <symbol id="i-pago" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 9.800h19M6.500 15h4"/></symbol>
+    <symbol id="i-ley" viewBox="0 0 24 24"><path d="M12 3v17M7 20.500h10M4 6.500h16M7 6.500 3.500 14h7zM17 6.500 13.500 14h7z"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M6 2.800h8.500L19 7.300v14H6zM14.300 2.800v4.700H19M9 12h7M9 15.500h7"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M12 21.500c4.500-5 7-8.600 7-12a7 7 0 0 0-14 0c0 3.400 2.500 7 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></symbol>
+    <symbol id="i-equis" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+    <symbol id="i-firma" viewBox="0 0 24 24"><path d="M3 20h18M5 15.500 15.500 5l3.500 3.500L8.500 19l-4.200.7z"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20.500l1.300-4.200A8.500 8.500 0 1 1 8.600 19.400z"/><path d="M9 8.500c.2 3.500 2.800 6.200 6.500 6.600l1-1.700-2.300-1.100-.9 1c-1.300-.5-2.300-1.500-2.900-2.800l1-.9-.9-2.300z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="logo" href="{{inicio}}">
+        <svg class="logo__simbolo" viewBox="14 10 176 176" aria-hidden="true"><path d="M52 18V30M29 27L38 36M75 27L66 36M22 49H35" stroke="#e8c67a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M52 46V134L74 114L89 148L108 140L93 107H122Z" fill="#fff3e0" stroke="#fff3e0" stroke-width="5" stroke-linejoin="round"/><path d="M99 144C108 172 128 176 139 152C150 126 162 122 157 145C153 166 166 165 181 143" stroke="#e8c67a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span class="logo__nombre">Del Clic a la Firma<span class="logo__lema">Derecho y desarrollo web</span></span>
+      </a>
+      <form class="buscador" id="buscador" action="{{raiz}}tienda/" method="get" role="search">
+        <label class="solo-lector" for="busqueda">Buscar en la tienda</label>
+        <input id="busqueda" name="buscar" type="search" placeholder="Renta, finiquito, pagaré…" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
+      </form>
+      <button class="encabezado__boton encabezado__lupa" type="button" id="abrir-buscador" aria-expanded="false" aria-controls="buscador" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
+      <a class="encabezado__boton encabezado__carrito" href="{{raiz}}carrito/"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg><span>Carrito</span> <span class="encabezado__cuenta" id="cuenta-carrito" hidden></span></a>
+    </div>
+    <nav class="menu" aria-label="Secciones">
+      <div class="contenedor menu__lista">
+        <a class="menu__enlace" href="{{raiz}}tienda/">Tienda</a>
+        <a class="menu__enlace" href="{{raiz}}contratos/">Contratos</a>
+        <a class="menu__enlace" href="{{raiz}}compendios/">Leyes</a>
+        <a class="menu__enlace" href="{{raiz}}ebooks/">Ebooks</a>
+        <a class="menu__enlace" href="{{raiz}}calculadora-de-finiquito">Calculadora</a>
+        <a class="menu__enlace" href="{{raiz}}pase-anual/">Pase anual</a>
+        <a class="menu__enlace" href="{{raiz}}autor/">Autor</a>
+      </div>
+    </nav>
+  </header>

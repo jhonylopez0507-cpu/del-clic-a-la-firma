@@ -4,6 +4,11 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
 
+  // Antes de publicar, arma las páginas de los productos con js/datos.js
+  "build": {
+    "command": "node herramientas/generar.js"
+  },
+
   // Los archivos de la página están en la raíz.
   // Lo que no debe publicarse está en .assetsignore
   "assets": {

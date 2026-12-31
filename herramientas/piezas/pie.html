@@ -1,0 +1,35 @@
+  <footer class="pie">
+    <div class="contenedor pie__columnas">
+      <div class="pie__cierre">
+        <p class="pie__frase">Leída que fue esta página, la firma su autor en el Estado de México.</p>
+        <p class="pie__autor"><a href="{{raiz}}autor/">Jonathan Lopez</a>{{cedula}}</p>
+      </div>
+      <nav class="pie__enlaces" aria-label="Tienda">
+        <p class="pie__titulo">Tienda</p>
+        <a href="{{raiz}}contratos/">Contratos y cartas</a>
+        <a href="{{raiz}}compendios/">Leyes explicadas</a>
+        <a href="{{raiz}}ebooks/">Ebooks</a>
+        <a href="{{raiz}}pase-anual/">Pase anual</a>
+        <a href="{{raiz}}calculadora-de-finiquito">Calculadora de finiquito</a>
+      </nav>
+      <nav class="pie__enlaces" aria-label="Avisos legales">
+        <p class="pie__titulo">Legal</p>
+        <a href="{{raiz}}avisos/#privacidad">Aviso de privacidad</a>
+        <a href="{{raiz}}avisos/#terminos">Términos y condiciones</a>
+        <a href="{{raiz}}avisos/#reembolsos">Facturas y reembolsos</a>
+      </nav>
+      <div class="pie__enlaces">
+        <p class="pie__titulo">Contacto</p>
+        {{enlace-whats}}<a href="tel:+{{whatsapp-tel}}">{{telefono}}</a>
+        <a href="mailto:{{correo}}">{{correo}}</a>
+        <span>La Paz, Estado de México</span>
+      </div>
+    </div>
+    <div class="contenedor pie__marca" aria-hidden="true">
+      <p class="pie__nombre">Del Clic a la&nbsp;Firma</p>
+      <svg class="pie__trazo" viewBox="40 618 526 122"><path d="M52 700C96 640 152 616 158 650C164 690 92 738 92 706C92 668 206 640 232 662C250 678 214 712 240 710C276 706 296 650 330 652C356 654 318 706 350 704C392 700 402 672 440 672C486 672 508 686 552 662"/></svg>
+    </div>
+    <p class="contenedor pie__nota">Los contratos son modelos informativos y no sustituyen la asesoría de un abogado. Precios en pesos mexicanos. Claude es una marca de Anthropic; los ebooks sobre Claude son independientes y no oficiales. Las demás marcas que se mencionan, como ChatGPT, Uber o WhatsApp, son de sus dueños, que no patrocinan esta tienda.</p>
+  </footer>
+
+  <div class="notificacion" id="notificacion" role="status"></div>

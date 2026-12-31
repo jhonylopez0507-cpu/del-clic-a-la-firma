@@ -1,7 +1,9 @@
 /* =========================================================
-   Funciones pequeñas que usa toda la tienda.
+   Funciones pequeñas que usan varias páginas.
    No tocan la página: reciben un dato y devuelven otro.
    ========================================================= */
+
+'use strict';
 
 // 1299 -> "$1,299"
 function formatoPeso(numero) {
@@ -42,27 +44,4 @@ function cantidadEnLetra(numero) {
   const de = numero && numero % 1000000 === 0 ? ' de' : '';
   const moneda = numero === 1 ? ' peso' : ' pesos';
   return partes.join(' ') + de + moneda + ' 00/100 M.N.';
-}
-
-// RFC de persona física (4 letras) o moral (3 letras)
-function esRfcValido(rfc) {
-  return /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(rfc);
-}
-
-function esCorreoValido(correo) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo);
-}
-
-// Dibujo de un código de barras de ejemplo (no sirve para pagar)
-function trazoDeBarras() {
-  let x = 4;
-  let semilla = 7;
-  let trazo = '';
-  while (x < 294) {
-    semilla = (semilla * 73 + 41) % 997;
-    const ancho = 1.6 + (semilla % 4) * 1.3;
-    trazo += `M${x.toFixed(1)} 0h${ancho.toFixed(1)}v78h-${ancho.toFixed(1)}z`;
-    x += ancho + 1.8 + (semilla % 3) * 1.5;
-  }
-  return trazo;
 }

@@ -1,0 +1,20 @@
+  <fieldset class="selector">
+    <legend>¿Quién se queda con el código?</legend>
+    <div class="selector__opciones">
+      <label><input type="radio" name="codigo" value="cliente" checked><span>El cliente</span></label>
+      <label><input type="radio" name="codigo" value="programador"><span>Quien lo programó</span></label>
+    </div>
+  </fieldset>
+  <div class="mesa">
+    <article class="hoja" aria-label="Muestra del contrato de página web">
+      <header class="hoja__cabeza">
+        <h3 class="hoja__titulo">Contrato de desarrollo de página web</h3>
+        <p class="hoja__folio">CDMX y Estado de México</p>
+      </header>
+      <p><strong>Carátula.</strong> Precio total: <mark>$18,000.00 (dieciocho mil pesos 00/100 M.N.)</mark>, <mark>más IVA</mark>. Rondas de cambios: <mark>2</mark>.</p>
+      <p><strong>TERCERA. Cambios y aceptación.</strong> El precio incluye las rondas de cambios de la carátula. Una ronda es una sola lista de ajustes dentro del alcance del Anexo A.</p>
+      <p data-codigo="cliente"><strong>QUINTA. Opción A.</strong> La página es una obra por encargo y remunerada, en términos del artículo 83 de la Ley Federal del Derecho de Autor. Los derechos patrimoniales sobre el código, el diseño y los demás materiales que el Desarrollador cree para este proyecto corresponden al Cliente, en exclusiva y para todo el mundo, a partir del pago total.</p>
+      <p data-codigo="programador" hidden><strong>QUINTA. Opción B.</strong> Como pacto en contrario al artículo 83 de la Ley Federal del Derecho de Autor, los derechos patrimoniales sobre el código, el diseño y los demás materiales que el Desarrollador cree para este proyecto le corresponden a él en todo momento.</p>
+    </article>
+  </div>
+  <p class="hoja__nota">Tu archivo trae las dos opciones y ustedes marcan una. Lo que va en amarillo es lo que tú llenas.</p>

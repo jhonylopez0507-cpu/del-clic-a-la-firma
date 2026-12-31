@@ -1,6 +1,17 @@
-# Encabezados de seguridad para toda la tienda (los lee Cloudflare)
+# Encabezados para toda la tienda (los lee Cloudflare)
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# El navegador guarda estos archivos para no volver a bajarlos.
+# Los estilos y el JavaScript llevan ?v= y cambian de clave solos
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

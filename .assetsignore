@@ -4,6 +4,8 @@
 .wrangler
 node_modules
 screenshots
+herramientas
+js/datos.js
 wrangler.jsonc
 README.md
 .assetsignore
