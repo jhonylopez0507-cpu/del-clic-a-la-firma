@@ -29,12 +29,12 @@
    ========================================================= */
 
 // Dirección de la página. Cuando compres tu dominio, cámbiala solo aquí.
-const SITIO = "https://del-clic-a-la-firma.jhony-lopez0507.workers.dev";
+const SITIO = "https://delclicalafirma.com";
 
 // Tu número de cédula. Vacío (""), se quita de todas las páginas
 const CEDULA = "12040015";
 
-const CORREO = "jonathan.lopez05@icloud.com";
+const CORREO = "contacto@delclicalafirma.com";
 const TELEFONO = "56 4385 2908";
 const WHATSAPP = "525643852908"; // con el 52 de México. Vacío (""), quita los botones de WhatsApp
 

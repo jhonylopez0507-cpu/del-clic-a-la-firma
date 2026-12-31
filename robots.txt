@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /carrito/
 
-Sitemap: https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/sitemap.xml
+Sitemap: https://delclicalafirma.com/sitemap.xml

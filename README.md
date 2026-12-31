@@ -2,9 +2,9 @@
 
 ## Descripción del proyecto
 
-**Ver la tienda:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev
+**Ver la tienda:** https://delclicalafirma.com
 
-**Usar la calculadora:** https://del-clic-a-la-firma.jhony-lopez0507.workers.dev/calculadora-de-finiquito
+**Usar la calculadora:** https://delclicalafirma.com/calculadora-de-finiquito
 
 Del Clic a la Firma es una tienda en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende contratos en Word listos para llenar, compendios de leyes y ebooks en PDF. También tiene una calculadora de finiquito gratis.
 
